@@ -742,10 +742,15 @@ export function initHoloCore(canvasEl, coordsEl) {
     syncLoopState();
   }
 
+  let resizeRafId = 0;
   const resizeObserver = typeof ResizeObserver !== 'undefined'
     ? new ResizeObserver(() => {
-        resize();
-        if (prefersReducedMotion) render();
+        if (resizeRafId) window.cancelAnimationFrame(resizeRafId);
+        resizeRafId = window.requestAnimationFrame(() => {
+          resizeRafId = 0;
+          resize();
+          if (prefersReducedMotion) render();
+        });
       })
     : null;
 
