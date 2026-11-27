@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-labelledby="orion-title">
+  <title id="orion-title">Orion Link — FTTH ISP CRM Architecture Banner</title>
+  <defs>
+    <linearGradient id="bg-orion" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#020307"/>
+      <stop offset="55%" stop-color="#040A17"/>
+      <stop offset="100%" stop-color="#071326"/>
+    </linearGradient>
+    <radialGradient id="glow-orion-cyan" cx="0.68" cy="0.46" r="0.45">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.16"/>
+      <stop offset="65%" stop-color="#8B2CF5" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#020307" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fiber-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00F0FF"/>
+      <stop offset="100%" stop-color="#8B2CF5"/>
+    </linearGradient>
+    <pattern id="grid-orion" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#00F0FF" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="420" fill="url(#bg-orion)"/>
+  <rect width="800" height="420" fill="url(#grid-orion)"/>
+  <rect width="800" height="420" fill="url(#glow-orion-cyan)"/>
+
+  <!-- Tactical Frame Hairline & Corner Brackets -->
+  <rect x="16" y="16" width="768" height="388" fill="none" stroke="#94A3B8" stroke-opacity="0.14" stroke-width="1"/>
+  <g fill="none" stroke="#00F0FF" stroke-width="2" stroke-opacity="0.72">
+    <path d="M 16 36 L 16 16 L 36 16"/>
+    <path d="M 764 16 L 784 16 L 784 36"/>
+    <path d="M 16 384 L 16 404 L 36 404"/>
+    <path d="M 764 404 L 784 404 L 784 384"/>
+  </g>
+
+  <!-- Top Telemetry Badges (top-right kept clear for HUD sector pill) -->
+  <rect x="40" y="34" width="232" height="28" fill="#070A13" stroke="#00F0FF" stroke-opacity="0.55"/>
+  <text x="54" y="53" fill="#00F0FF" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="12" font-weight="700" letter-spacing="1.6">FTTH ISP CRM // NOC CORE</text>
+
+  <rect x="286" y="34" width="240" height="28" fill="#070A13" stroke="#00FF9D" stroke-opacity="0.45"/>
+  <circle cx="302" cy="48" r="4" fill="#00FF9D"/>
+  <text x="314" y="52" fill="#00FF9D" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11.5" font-weight="600" letter-spacing="1">RX -18.4 dBm · 99.98% SLA</text>
+
+  <!-- FTTH Fiber Optic Distribution Topology -->
+  <g fill="none" stroke-width="2" stroke-linecap="round">
+    <path d="M 216 190 C 266 190, 268 130, 326 130" stroke="#00F0FF" stroke-opacity="0.78"/>
+    <path d="M 216 190 C 266 190, 268 250, 326 250" stroke="#8B2CF5" stroke-opacity="0.82"/>
+    <path d="M 446 130 C 492 130, 496 102, 548 102" stroke="#00FF9D" stroke-opacity="0.75"/>
+    <path d="M 446 130 C 492 130, 496 176, 548 176" stroke="#00FF9D" stroke-opacity="0.75"/>
+    <path d="M 446 250 C 492 250, 496 250, 548 250" stroke="#FF9E00" stroke-opacity="0.8" stroke-dasharray="5 4"/>
+    <line x1="386" y1="158" x2="386" y2="222" stroke="url(#fiber-grad)" stroke-opacity="0.4" stroke-dasharray="3 4"/>
+  </g>
+
+  <!-- OLT Hub -->
+  <g>
+    <polygon points="78,162 204,162 216,174 216,218 90,218 78,206" fill="#070A13" stroke="#00F0FF" stroke-width="2"/>
+    <circle cx="96" cy="184" r="4" fill="#00F0FF"/>
+    <text x="108" y="188" fill="#F8FAFC" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="700">OLT-CORE-01</text>
+    <text x="108" y="205" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-size="10.5">GPON 10G UPLINK</text>
+  </g>
+
+  <!-- NAP Splitter Boxes -->
+  <g>
+    <polygon points="326,104 434,104 446,116 446,156 338,156 326,144" fill="#0C101E" stroke="#00F0FF" stroke-width="1.8"/>
+    <text x="386" y="127" text-anchor="middle" fill="#00F0FF" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700">NAP-A4</text>
+    <text x="386" y="144" text-anchor="middle" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-size="10">16/16 PORTS</text>
+
+    <polygon points="326,224 434,224 446,236 446,276 338,276 326,264" fill="#0C101E" stroke="#8B2CF5" stroke-width="1.8"/>
+    <text x="386" y="247" text-anchor="middle" fill="#C084FC" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700">NAP-B7</text>
+    <text x="386" y="264" text-anchor="middle" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-size="10">CORRELATION</text>
+  </g>
+
+  <!-- Subscriber ONUs & Dispatch -->
+  <g>
+    <rect x="548" y="80" width="212" height="44" fill="#070A13" stroke="#00FF9D" stroke-opacity="0.65" stroke-width="1.5"/>
+    <circle cx="566" cy="102" r="4.5" fill="#00FF9D"/>
+    <text x="580" y="99" fill="#F8FAFC" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700">ONU-104 · ONLINE</text>
+    <text x="580" y="114" fill="#00FF9D" font-family="'JetBrains Mono', monospace" font-size="10">-18.4 dBm · 300 Mbps</text>
+
+    <rect x="548" y="154" width="212" height="44" fill="#070A13" stroke="#00FF9D" stroke-opacity="0.65" stroke-width="1.5"/>
+    <circle cx="566" cy="176" r="4.5" fill="#00FF9D"/>
+    <text x="580" y="173" fill="#F8FAFC" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700">ONU-209 · ONLINE</text>
+    <text x="580" y="188" fill="#00FF9D" font-family="'JetBrains Mono', monospace" font-size="10">-19.1 dBm · 500 Mbps</text>
+
+    <rect x="548" y="228" width="212" height="44" fill="#070A13" stroke="#FF9E00" stroke-opacity="0.8" stroke-width="1.5"/>
+    <circle cx="566" cy="250" r="4.5" fill="#FF9E00"/>
+    <text x="580" y="247" fill="#F8FAFC" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700">FIELD DISPATCH</text>
+    <text x="580" y="262" fill="#FF9E00" font-family="'JetBrains Mono', monospace" font-size="10">ATTENUATION ALERT</text>
+  </g>
+
+  <!-- Data Layer Pill -->
+  <rect x="440" y="346" width="320" height="28" fill="#070A13" stroke="#94A3B8" stroke-opacity="0.24"/>
+  <text x="600" y="364" text-anchor="middle" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="1">MYSQL 8 INNODB · 13 TABLES · RBAC 4 ROLES</text>
+
+  <!-- Title Footer -->
+  <text x="40" y="358" fill="#F8FAFC" font-family="'Space Grotesk', sans-serif" font-size="36" font-weight="700" letter-spacing="2">ORION LINK</text>
+  <text x="40" y="388" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="13">NODE.JS · EXPRESS 5 · MYSQL 8 INNODB · DOCKER</text>
+</svg>
