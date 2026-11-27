@@ -1,10 +1,14 @@
 /* ==========================================================================
-   PUNTO DE ENTRADA ESM — FASE 1 (ARQUITECTURA BASE)
+   PUNTO DE ENTRADA ESM — ORQUESTADOR PRINCIPAL DE PORTALES & MÓDULOS
    ========================================================================== */
 
-import { PORTFOLIO_DATA, renderTechIcon } from './data/portfolio-data.js';
-import { initI18n, TRANSLATIONS } from './data/i18n.js';
+import { PORTFOLIO_DATA } from './data/portfolio-data.js';
+import { initI18n } from './data/i18n.js';
 import { initCanvasWorld } from './engine/canvas-world.js';
+import { initPortalObserver } from './ui/portal-observer.js';
+import { initJumpOrbs } from './ui/jump-orbs.js';
+import { initProjectsShowcase } from './ui/projects-showcase.js';
+import { initOrblyssLife } from './ui/orblyss-life.js';
 
 function escapeHtml(text) {
   return String(text)
@@ -15,132 +19,135 @@ function escapeHtml(text) {
     .replaceAll("'", '&#39;');
 }
 
-function renderExperience(lang) {
-  const container = document.getElementById('experience-grid');
-  if (!container) return;
-
-  container.innerHTML = PORTFOLIO_DATA.experience
-    .map((item) => {
-      const company = lang === 'en' ? item.companyEn : item.companyEs;
-      const role = lang === 'en' ? item.roleEn : item.roleEs;
-      const desc = lang === 'en' ? item.descEn : item.descEs;
-      const tags = item.tags.map((tag) => `<span class="hud-tag">${escapeHtml(tag)}</span>`).join('');
-
-      return `
-        <article class="hud-card">
-          <span class="exp-meta">${escapeHtml(company)}</span>
-          <h3 class="exp-role">${escapeHtml(role)}</h3>
-          <p class="exp-desc">${escapeHtml(desc)}</p>
-          <div class="tag-row">${tags}</div>
-        </article>
-      `;
-    })
-    .join('');
+async function loadOptionalEngine(modulePath) {
+  try {
+    return await import(modulePath);
+  } catch {
+    return null;
+  }
 }
 
-function renderStackPreview(lang) {
-  const container = document.getElementById('stack-grid');
-  if (!container) return;
+function initExperienceSelector(initialLang = 'es') {
+  const listEl = document.getElementById('experience-list');
+  const badgeEl = document.getElementById('exp-status-badge');
+  const m1LabelEl = document.getElementById('exp-m1-label');
+  const m1ValEl = document.getElementById('exp-m1-val');
+  const m2LabelEl = document.getElementById('exp-m2-label');
+  const m2ValEl = document.getElementById('exp-m2-val');
+  const detailCompanyEl = document.getElementById('exp-detail-company');
+  const detailRoleEl = document.getElementById('exp-detail-role');
+  const detailDescEl = document.getElementById('exp-detail-desc');
+  const detailTagsEl = document.getElementById('exp-detail-tags');
 
-  container.innerHTML = PORTFOLIO_DATA.stackGroups
-    .map((group) => {
-      const title = lang === 'en' ? group.titleEn : group.titleEs;
-      const chips = group.items
-        .map(
-          (tech) => `
-          <span class="stack-chip" title="${escapeHtml(tech.name)} · ${tech.mastery}%">
-            ${renderTechIcon(tech.name)}
-            <span>${escapeHtml(tech.name)}</span>
-          </span>
-        `
-        )
-        .join('');
+  if (!listEl) return null;
 
-      return `
-        <article class="hud-card">
-          <h3 class="stack-group-title">${escapeHtml(title)}</h3>
-          <div class="stack-items-list">${chips}</div>
-        </article>
-      `;
-    })
-    .join('');
-}
+  let currentLang = initialLang === 'en' ? 'en' : 'es';
+  let activeExpId = PORTFOLIO_DATA.experience[0]?.id || null;
 
-function renderProjects(lang) {
-  const container = document.getElementById('projects-bento');
-  if (!container) return;
+  function updateInspector(exp, emitEvents = false) {
+    if (!exp) return;
 
-  const dict = TRANSLATIONS[lang] || TRANSLATIONS.es;
+    const badge = currentLang === 'en' ? exp.badgeEn : exp.badgeEs;
+    const company = currentLang === 'en' ? exp.companyEn : exp.companyEs;
+    const role = currentLang === 'en' ? exp.roleEn : exp.roleEs;
+    const desc = currentLang === 'en' ? exp.descEn : exp.descEs;
+    const m1Label = currentLang === 'en' ? exp.m1LabelEn : exp.m1LabelEs;
+    const m2Label = currentLang === 'en' ? exp.m2LabelEn : exp.m2LabelEs;
 
-  container.innerHTML = PORTFOLIO_DATA.projects
-    .map((project) => {
-      const title = lang === 'en' ? project.titleEn : project.titleEs;
-      const summary = lang === 'en' ? project.summaryEn : project.summaryEs;
-      const featuredClass = project.featured ? ' project-card--featured' : '';
-      const tags = project.tags.map((tag) => `<span class="hud-tag">${escapeHtml(tag)}</span>`).join('');
+    if (badgeEl) {
+      badgeEl.textContent = badge;
+      badgeEl.style.setProperty('--exp-accent', exp.color);
+    }
+    if (m1LabelEl) m1LabelEl.textContent = m1Label;
+    if (m1ValEl) m1ValEl.textContent = exp.m1Val;
+    if (m2LabelEl) m2LabelEl.textContent = m2Label;
+    if (m2ValEl) m2ValEl.textContent = exp.m2Val;
+    if (detailCompanyEl) detailCompanyEl.textContent = company;
+    if (detailRoleEl) detailRoleEl.textContent = role;
+    if (detailDescEl) detailDescEl.textContent = desc;
+    if (detailTagsEl) {
+      detailTagsEl.innerHTML = exp.tags.map((tag) => `<span class="hud-tag">${escapeHtml(tag)}</span>`).join('');
+    }
 
-      return `
-        <article class="hud-card project-card${featuredClass}">
-          <div class="project-banner">
-            <img src="${escapeHtml(project.image)}" alt="${escapeHtml(title)}" loading="lazy">
-          </div>
-          <div class="project-body">
-            <span class="project-badge">${escapeHtml(project.badge)}</span>
-            <h3 class="project-title">${escapeHtml(title)}</h3>
-            <p class="project-summary">${escapeHtml(summary)}</p>
+    if (emitEvents) {
+      window.dispatchEvent(
+        new CustomEvent('brand:expselect', {
+          detail: { id: exp.id, color: exp.color, layers: exp.layers }
+        })
+      );
+      window.dispatchEvent(
+        new CustomEvent('brand:sfx', {
+          detail: { type: 'exp', id: exp.id }
+        })
+      );
+    }
+  }
+
+  function renderList(lang = currentLang) {
+    currentLang = lang === 'en' ? 'en' : 'es';
+
+    listEl.innerHTML = PORTFOLIO_DATA.experience
+      .map((exp) => {
+        const isActive = exp.id === activeExpId;
+        const company = currentLang === 'en' ? exp.companyEn : exp.companyEs;
+        const role = currentLang === 'en' ? exp.roleEn : exp.roleEs;
+        const badge = currentLang === 'en' ? exp.badgeEn : exp.badgeEs;
+        const tags = exp.tags.map((tag) => `<span class="hud-tag">${escapeHtml(tag)}</span>`).join('');
+
+        return `
+          <button
+            type="button"
+            class="hud-card exp-selector-card${isActive ? ' is-active' : ''}"
+            data-exp-id="${escapeHtml(exp.id)}"
+            aria-pressed="${isActive}"
+            style="--exp-accent: ${escapeHtml(exp.color)};"
+          >
+            <span class="exp-meta">${escapeHtml(company)}</span>
+            <h3 class="exp-role">${escapeHtml(role)}</h3>
+            <span class="project-badge">${escapeHtml(badge)}</span>
             <div class="tag-row">${tags}</div>
-            <div class="sync-bar">
-              <div class="sync-bar-meta">
-                <span>${escapeHtml(dict.syncLabel)}</span>
-                <strong>${project.syncPercent}%</strong>
-              </div>
-              <div class="sync-bar-track">
-                <div class="sync-bar-fill" style="width: ${project.syncPercent}%"></div>
-              </div>
-            </div>
-            <div class="project-footer">
-              <a class="repo-link" href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer">
-                ${escapeHtml(dict.btnViewRepo)} ↗
-              </a>
-            </div>
-          </div>
-        </article>
-      `;
-    })
-    .join('');
-}
+          </button>
+        `;
+      })
+      .join('');
 
-function renderHobbies(lang) {
-  const container = document.getElementById('hobbies-grid');
-  if (!container) return;
+    const activeExp = PORTFOLIO_DATA.experience.find((item) => item.id === activeExpId) || PORTFOLIO_DATA.experience[0];
+    updateInspector(activeExp, false);
+  }
 
-  container.innerHTML = PORTFOLIO_DATA.hobbies
-    .map((hobby) => {
-      const label = lang === 'en' ? hobby.labelEn : hobby.labelEs;
-      const tag = lang === 'en' ? hobby.tagEn : hobby.tagEs;
-      const story = lang === 'en' ? hobby.storyEn : hobby.storyEs;
+  listEl.addEventListener('click', (event) => {
+    const card = event.target instanceof Element ? event.target.closest('[data-exp-id]') : null;
+    if (!card) return;
+    const nextId = card.getAttribute('data-exp-id');
+    const exp = PORTFOLIO_DATA.experience.find((item) => item.id === nextId);
+    if (!exp || exp.id === activeExpId) return;
 
-      return `
-        <article class="hud-card hobby-card">
-          <div class="hobby-media">
-            <img src="${escapeHtml(hobby.image)}" alt="${escapeHtml(label)}" loading="lazy">
-          </div>
-          <div class="hobby-body">
-            <span class="hobby-tag">${escapeHtml(tag)}</span>
-            <h3 class="hobby-title">${escapeHtml(label)}</h3>
-            <p class="hobby-story">${escapeHtml(story)}</p>
-          </div>
-        </article>
-      `;
-    })
-    .join('');
-}
+    activeExpId = exp.id;
+    listEl.querySelectorAll('[data-exp-id]').forEach((el) => {
+      const match = el.getAttribute('data-exp-id') === activeExpId;
+      el.classList.toggle('is-active', match);
+      el.setAttribute('aria-pressed', String(match));
+    });
 
-function renderAllDynamicSections(lang) {
-  renderExperience(lang);
-  renderStackPreview(lang);
-  renderProjects(lang);
-  renderHobbies(lang);
+    updateInspector(exp, true);
+  });
+
+  renderList(currentLang);
+
+  const initialExp = PORTFOLIO_DATA.experience.find((item) => item.id === activeExpId);
+  if (initialExp) {
+    window.dispatchEvent(
+      new CustomEvent('brand:expselect', {
+        detail: { id: initialExp.id, color: initialExp.color, layers: initialExp.layers }
+      })
+    );
+  }
+
+  return {
+    render(lang) {
+      renderList(lang);
+    }
+  };
 }
 
 function initMobileNav() {
@@ -148,30 +155,79 @@ function initMobileNav() {
   const navLinks = document.getElementById('nav-links');
   if (!toggleBtn || !navLinks) return;
 
+  function closeDrawer() {
+    navLinks.classList.remove('is-open');
+    toggleBtn.setAttribute('aria-expanded', 'false');
+  }
+
   toggleBtn.addEventListener('click', () => {
     const isOpen = navLinks.classList.toggle('is-open');
     toggleBtn.setAttribute('aria-expanded', String(isOpen));
   });
 
   navLinks.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('is-open');
-      toggleBtn.setAttribute('aria-expanded', 'false');
-    });
+    link.addEventListener('click', closeDrawer);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && navLinks.classList.contains('is-open')) {
+      closeDrawer();
+      toggleBtn.focus();
+    }
   });
 }
 
-function bootstrap() {
+async function bootstrap() {
   const langSelect = document.getElementById('lang-select');
   const initialLang = initI18n(langSelect);
 
   initCanvasWorld(document.getElementById('cyber-canvas'));
-  renderAllDynamicSections(initialLang);
+  const portalObserver = initPortalObserver();
+  const experienceController = initExperienceSelector(initialLang);
+  const jumpOrbsController = initJumpOrbs(initialLang);
+  const projectsController = initProjectsShowcase(initialLang);
+  const orblyssController = initOrblyssLife(initialLang);
   initMobileNav();
+
+  const [audioMod, holoMod, waveMod, isoMod] = await Promise.all([
+    loadOptionalEngine('./engine/audio-synth.js'),
+    loadOptionalEngine('./engine/holo-core.js'),
+    loadOptionalEngine('./engine/dataflow-wave.js'),
+    loadOptionalEngine('./engine/iso-scanner.js')
+  ]);
+
+  const sfxToggle = document.getElementById('sfx-toggle');
+  const sfxDot = document.getElementById('sfx-dot');
+  const sfxLabel = document.getElementById('sfx-label');
+
+  if (audioMod?.initAudioSynth) {
+    audioMod.initAudioSynth(sfxToggle, sfxDot, sfxLabel);
+  }
+  if (holoMod?.initHoloCore) {
+    holoMod.initHoloCore(document.getElementById('holo-core-canvas'), document.getElementById('poly-coords'));
+  }
+  if (waveMod?.initDataFlowWave) {
+    waveMod.initDataFlowWave(document.getElementById('dataflow-canvas'));
+  }
+  if (isoMod?.initIsoScanner) {
+    isoMod.initIsoScanner(document.getElementById('iso-scanner-canvas'));
+    const defaultExp = PORTFOLIO_DATA.experience[0];
+    if (defaultExp) {
+      window.dispatchEvent(
+        new CustomEvent('brand:expselect', {
+          detail: { id: defaultExp.id, color: defaultExp.color, layers: defaultExp.layers }
+        })
+      );
+    }
+  }
 
   window.addEventListener('brand:langchange', (event) => {
     const nextLang = event.detail?.lang === 'en' ? 'en' : 'es';
-    renderAllDynamicSections(nextLang);
+    experienceController?.render(nextLang);
+    jumpOrbsController?.render(nextLang);
+    projectsController?.render(nextLang);
+    orblyssController?.render(nextLang);
+    portalObserver?.refreshReveals();
   });
 }
 

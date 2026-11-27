@@ -26,7 +26,11 @@
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skipToMain">Saltar al contenido principal</a>
 
-  <!-- Motor Gráfico Interactivo de Fondo (Fase 2) -->
+  <!-- Orbes ambientales reactivos por portal -->
+  <div class="ambient-orb orb-primary" aria-hidden="true"></div>
+  <div class="ambient-orb orb-secondary" aria-hidden="true"></div>
+
+  <!-- Motor Gráfico Interactivo de Fondo (60 FPS) -->
   <canvas id="cyber-canvas" aria-hidden="true"></canvas>
 
   <!-- Header HUD Aerodinámico -->
@@ -40,6 +44,7 @@
       <nav aria-label="Navegación principal">
         <ul class="hud-nav-links" id="nav-links">
           <li><a class="hud-nav-link is-active" href="#hero" data-i18n="navHero">Inicio</a></li>
+          <li><a class="hud-nav-link" href="#profile" data-i18n="navProfile">Perfil</a></li>
           <li><a class="hud-nav-link" href="#experience" data-i18n="navExperience">Experiencia</a></li>
           <li><a class="hud-nav-link" href="#stack" data-i18n="navStack">Ecosistema</a></li>
           <li><a class="hud-nav-link" href="#projects" data-i18n="navProjects">Proyectos</a></li>
@@ -53,6 +58,17 @@
           <span>SYNC</span>
           <strong id="sync-percent">0%</strong>
         </span>
+
+        <button
+          type="button"
+          class="hud-sfx-btn"
+          id="sfx-toggle"
+          aria-pressed="false"
+          aria-label="Activar o desactivar sintetizador de audio"
+        >
+          <span class="sfx-dot" id="sfx-dot" aria-hidden="true"></span>
+          <span id="sfx-label">SFX: OFF</span>
+        </button>
 
         <label class="sr-only" for="lang-select">Idioma / Language</label>
         <select class="hud-lang-select" id="lang-select" aria-label="Seleccionar idioma">
@@ -75,14 +91,14 @@
       </div>
     </div>
 
-    <!-- Barra continua de sincronización (activada dinámicamente en Fase 3) -->
+    <!-- Barra continua de sincronización -->
     <div class="sync-rail" aria-hidden="true">
       <div class="sync-rail-fill" id="sync-progress-bar"></div>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- PORTAL 1: HERO & PERFIL EJECUTIVO -->
+    <!-- PORTAL 0: HERO & NÚCLEO HOLOGRÁFICO -->
     <section id="hero" class="portal-section portal-section--hero" data-portal-section="hero">
       <div class="container">
         <div class="hero-grid">
@@ -109,42 +125,33 @@
             </div>
           </article>
 
-          <aside class="hud-card portrait-panel" aria-label="Telemetría de perfil">
-            <div class="portrait-frame">
-              <img src="assets/img/Hnk.jpeg" alt="Fotografía profesional de Henrik Anderson Oloroso García">
-              <div class="portrait-overlay">
-                <span>GT // GTM-6</span>
-                <span>ID: ANDERSON-OLOROSO</span>
-              </div>
+          <aside class="hud-card portrait-panel holo-panel" aria-label="Núcleo holográfico 3D interactivo">
+            <div class="holo-panel-head">
+              <span class="font-mono holo-title" data-i18n="holoTitle">NÚCLEO HOLOGRÁFICO // 3D WIREFRAME</span>
+              <span class="font-mono holo-subtitle" data-i18n="holoSubtitle">ARRASTRA O DESPLAZA PARA ROTAR</span>
             </div>
 
-            <div class="telemetry-stats">
-              <div class="telemetry-stat">
-                <strong>51</strong>
-                <span data-i18n="statReposLabel">Repos GitHub</span>
-              </div>
-              <div class="telemetry-stat">
-                <strong>C1</strong>
-                <span data-i18n="statFocusLabel">Inglés Técnico</span>
-              </div>
-              <div class="telemetry-stat">
-                <strong>60 FPS</strong>
-                <span data-i18n="statModeLabel">Canvas Loop</span>
-              </div>
+            <div class="holo-canvas-wrap">
+              <canvas id="holo-core-canvas" aria-hidden="true"></canvas>
+            </div>
+
+            <div class="holo-coords-bar font-mono">
+              <span>POLY // 3D</span>
+              <code id="poly-coords">X: 0.00 | Y: 0.00 | Z: 0.00</code>
             </div>
           </aside>
         </div>
 
         <div class="hero-pillars">
-          <article class="hud-card pillar-card">
+          <article class="hud-card pillar-card" data-reveal>
             <h3 data-i18n="pillar1Title">APIs REST &amp; Capas ESM</h3>
             <p data-i18n="pillar1Desc">Arquitecturas modulares en Node.js y Express con validación de frontera, JWT y manejo centralizado de errores.</p>
           </article>
-          <article class="hud-card pillar-card">
+          <article class="hud-card pillar-card" data-reveal>
             <h3 data-i18n="pillar2Title">Datos SQL &amp; Vectoriales</h3>
             <p data-i18n="pillar2Desc">Modelado relacional normalizado en PostgreSQL / MySQL y recuperación semántica híbrida con Qdrant.</p>
           </article>
-          <article class="hud-card pillar-card">
+          <article class="hud-card pillar-card" data-reveal>
             <h3 data-i18n="pillar3Title">Docker, n8n &amp; Seguridad</h3>
             <p data-i18n="pillar3Desc">Stacks reproducibles con Docker Compose, automatización n8n y protección defensiva contra abusos.</p>
           </article>
@@ -152,57 +159,172 @@
       </div>
     </section>
 
-    <!-- EXPERIENCIA LABORAL -->
-    <section id="experience" class="portal-section" data-portal-section="hero">
+    <!-- PORTAL 1: PERFIL DE INGENIERÍA & FLUJO DE DATOS -->
+    <section id="profile" class="portal-section" data-portal-section="profile">
       <div class="container">
         <div class="hud-divider">
-          <span class="hud-divider-tag" data-i18n="expDivider">// PORTAL 01 · TRAYECTORIA OPERATIVA</span>
+          <span class="hud-divider-tag" data-i18n="profileDivider">// PORTAL 01 · IDENTIDAD &amp; TELEMETRÍA</span>
           <span class="hud-divider-line" aria-hidden="true"></span>
-          <span class="hud-divider-code">SEC-01 // EXPERIENCE</span>
+          <span class="hud-divider-code">SEC-01 // PROFILE</span>
         </div>
 
-        <header class="section-header">
+        <header class="section-header" data-reveal>
+          <h2 class="section-title" data-i18n="profileTitle">Perfil de Ingeniería</h2>
+          <p class="section-desc" data-i18n="profileDesc">Trayectoria técnica orientada a sistemas backend confiables, bases de datos bien modeladas e IA fundamentada.</p>
+        </header>
+
+        <div class="profile-grid">
+          <article class="hud-card profile-visual" data-reveal>
+            <div class="octagonal-frame">
+              <svg class="orbital-ring-svg" viewBox="0 0 320 320" aria-hidden="true">
+                <circle class="orbital-track" cx="160" cy="160" r="146" fill="none" stroke="rgba(0, 240, 255, 0.28)" stroke-width="1.5" stroke-dasharray="14 8"/>
+                <circle class="orbital-track-inner" cx="160" cy="160" r="134" fill="none" stroke="rgba(0, 102, 255, 0.35)" stroke-width="1" stroke-dasharray="5 10"/>
+              </svg>
+              <div class="octagonal-clip portrait-frame">
+                <img src="assets/img/Hnk.jpeg" alt="Fotografía profesional de Henrik Anderson Oloroso García">
+                <div class="portrait-overlay">
+                  <span>GT // GTM-6</span>
+                  <span>ID: ANDERSON-OLOROSO</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <aside class="hud-card profile-details" data-reveal>
+            <p class="profile-bio" data-i18n="profileBio">
+              Ingeniero en formación y técnico en desarrollo de software radicado en Ciudad de Guatemala con dominio de inglés C1. Me especializo en arquitecturas desacopladas por capas (routes → controllers → services → repositories), modelado relacional Data-First, búsqueda vectorial híbrida en Qdrant y automatización con n8n bajo prácticas sólidas de seguridad y pruebas reproducibles.
+            </p>
+
+            <div class="telemetry-stats">
+              <div class="telemetry-stat">
+                <strong data-i18n="profileLocationValue">Ciudad de Guatemala, Guatemala</strong>
+                <span data-i18n="profileLocationLabel">Ubicación</span>
+              </div>
+              <div class="telemetry-stat">
+                <strong>C1</strong>
+                <span data-i18n="profileEnglishLabel">Inglés Técnico</span>
+              </div>
+              <div class="telemetry-stat">
+                <strong>51</strong>
+                <span data-i18n="profileReposLabel">Repositorios GitHub</span>
+              </div>
+            </div>
+
+            <div class="dataflow-wrap">
+              <span class="font-mono dataflow-label" data-i18n="dataflowLabel">FLUJO DE DATOS EN TIEMPO REAL</span>
+              <canvas id="dataflow-canvas" aria-hidden="true"></canvas>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTAL 2: EXPERIENCIA LABORAL & INSPECTOR ISOMÉTRICO -->
+    <section id="experience" class="portal-section" data-portal-section="experience">
+      <div class="container">
+        <div class="hud-divider">
+          <span class="hud-divider-tag" data-i18n="expDivider">// PORTAL 02 · TRAYECTORIA OPERATIVA</span>
+          <span class="hud-divider-line" aria-hidden="true"></span>
+          <span class="hud-divider-code">SEC-02 // EXPERIENCE</span>
+        </div>
+
+        <header class="section-header" data-reveal>
           <h2 class="section-title" data-i18n="expTitle">Experiencia Laboral</h2>
           <p class="section-desc" data-i18n="expDesc">Participación activa en desarrollo backend, arquitectura de datos en tiempo real y coordinación ágil.</p>
         </header>
 
-        <div class="experience-grid" id="experience-grid"></div>
+        <div class="experience-layout">
+          <div class="experience-list" id="experience-list" data-reveal></div>
+
+          <aside class="hud-card exp-telemetry-panel" data-reveal>
+            <div class="exp-telemetry-head">
+              <span class="project-badge" id="exp-status-badge">ACTIVO // OMS BACKEND</span>
+              <span class="font-mono exp-inspector-label" data-i18n="expInspectorLabel">INSPECTOR ISOMÉTRICO DE CAPAS</span>
+            </div>
+
+            <div class="iso-canvas-wrap">
+              <canvas id="iso-scanner-canvas" aria-hidden="true"></canvas>
+            </div>
+
+            <div class="exp-detail-body">
+              <span class="exp-meta" id="exp-detail-company"></span>
+              <h3 class="exp-role" id="exp-detail-role"></h3>
+              <p class="exp-desc" id="exp-detail-desc"></p>
+              <div class="tag-row" id="exp-detail-tags"></div>
+            </div>
+
+            <div class="exp-metrics-grid">
+              <div class="telemetry-stat">
+                <strong id="exp-m1-val">Redis + WS</strong>
+                <span id="exp-m1-label">Tiempo Real &amp; Caché</span>
+              </div>
+              <div class="telemetry-stat">
+                <strong id="exp-m2-val">Docker + SQL</strong>
+                <span id="exp-m2-label">Despliegue &amp; Datos</span>
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
-    <!-- PORTAL 2: ECOSISTEMA TECNOLÓGICO (Base Fase 1 -> Jump Orbs en Fase 4) -->
+    <!-- PORTAL 3: ECOSISTEMA TECNOLÓGICO (JUMP ORBS & SVG METERS) -->
     <section id="stack" class="portal-section" data-portal-section="stack">
       <div class="container">
         <div class="hud-divider">
-          <span class="hud-divider-tag" data-i18n="stackDivider">// PORTAL 02 · ECOSISTEMA TECNOLÓGICO</span>
+          <span class="hud-divider-tag" data-i18n="stackDivider">// PORTAL 03 · ECOSISTEMA TECNOLÓGICO</span>
           <span class="hud-divider-line" aria-hidden="true"></span>
-          <span class="hud-divider-code">SEC-02 // TECH MATRIX</span>
+          <span class="hud-divider-code">SEC-03 // JUMP ORBS</span>
         </div>
 
-        <header class="section-header">
-          <h2 class="section-title" data-i18n="stackTitle">Stack &amp; Dominio Técnico</h2>
+        <header class="section-header" data-reveal>
+          <h2 class="section-title" data-i18n="stackTitle">Stack &amp; Jump Orbs</h2>
           <p class="section-desc" data-i18n="stackDesc">Herramientas consolidadas en repositorios públicos, bases de datos, contenedores e IA aplicada.</p>
         </header>
 
-        <div class="stack-grid" id="stack-grid"></div>
+        <div class="stack-meters-grid" id="stack-meters" data-reveal></div>
+
+        <div class="hud-filters" id="stack-filters" role="group" aria-label="Filtrar tecnologías por categoría"></div>
+
+        <div class="stack-orbs-grid" id="stack-orbs-grid" data-reveal></div>
+
+        <div class="hud-card orb-telemetry-readout" id="orb-telemetry-readout" aria-live="polite" data-reveal></div>
       </div>
     </section>
 
-    <!-- PORTAL 3: BENTO GRID DE PROYECTOS (12 REPOSITORIOS REALES) -->
+    <!-- PORTAL 4: CUBIERTA DE MANDO HOLOGRÁFICA (14 PROYECTOS GITHUB) -->
     <section id="projects" class="portal-section" data-portal-section="projects">
       <div class="container">
         <div class="hud-divider">
-          <span class="hud-divider-tag" data-i18n="projectsDivider">// PORTAL 03 · REPOSITORIOS GITHUB</span>
+          <span class="hud-divider-tag" data-i18n="projectsDivider">// PORTAL 04 · CUBIERTA DE MANDO HOLOGRÁFICA</span>
           <span class="hud-divider-line" aria-hidden="true"></span>
-          <span class="hud-divider-code">SEC-03 // BENTO ARCHIVE</span>
+          <span class="hud-divider-code">SEC-04 // TRIPTYCH DECK</span>
         </div>
 
-        <header class="section-header">
-          <h2 class="section-title" data-i18n="projectsTitle">Proyectos Destacados (12)</h2>
+        <header class="section-header" data-reveal>
+          <h2 class="section-title" data-i18n="projectsTitle">Proyectos Destacados (14)</h2>
           <p class="section-desc" data-i18n="projectsDesc">Soluciones reales extraídas de mi GitHub: APIs REST, sistemas RAG, criptografía aplicada y bases de datos.</p>
         </header>
 
-        <div class="projects-bento" id="projects-bento"></div>
+        <div class="hud-filters" id="project-filters" role="group" aria-label="Filtrar proyectos por categoría"></div>
+
+        <div class="triptych-deck" data-reveal>
+          <div class="triptych-stage" id="triptych-stage">
+            <div class="triptych-slot triptych-slot--prev" id="triptych-prev"></div>
+            <div class="triptych-slot triptych-slot--main" id="triptych-main"></div>
+            <div class="triptych-slot triptych-slot--next" id="triptych-next"></div>
+          </div>
+
+          <div class="triptych-controls">
+            <button type="button" class="hud-btn hud-btn--ghost" id="triptych-prev-btn" data-i18n="btnPrevProject">Anterior</button>
+            <button type="button" class="hud-btn hud-btn--ghost" id="triptych-next-btn" data-i18n="btnNextProject">Siguiente</button>
+          </div>
+        </div>
+
+        <div class="sector-matrix-wrap" data-reveal>
+          <span class="font-mono sector-matrix-heading" data-i18n="sectorMatrixLabel">MATRIZ DE SECTORES (14 REPOSITORIOS)</span>
+          <div class="sector-matrix" id="sector-matrix"></div>
+        </div>
 
         <div style="margin-top: 28px; display: flex; justify-content: center;">
           <a class="hud-btn hud-btn--ghost" href="https://github.com/Anderson-Oloroso?tab=repositories" target="_blank" rel="noopener noreferrer" data-i18n="btnMoreGithub">
@@ -212,35 +334,51 @@
       </div>
     </section>
 
-    <!-- PORTAL 4: VIDA FUERA DEL CÓDIGO -->
+    <!-- PORTAL 5: NÚCLEO ORBLYSS (VIDA FUERA DEL CÓDIGO) -->
     <section id="life" class="portal-section" data-portal-section="life">
       <div class="container">
         <div class="hud-divider">
-          <span class="hud-divider-tag" data-i18n="lifeDivider">// PORTAL 04 · MÁS ALLÁ DEL CÓDIGO</span>
+          <span class="hud-divider-tag" data-i18n="lifeDivider">// PORTAL 05 · NÚCLEO ORBLYSS</span>
           <span class="hud-divider-line" aria-hidden="true"></span>
-          <span class="hud-divider-code">SEC-04 // HUMAN SYNC</span>
+          <span class="hud-divider-code">SEC-05 // ORBLYSS CORE</span>
         </div>
 
-        <header class="section-header">
+        <header class="section-header" data-reveal>
           <h2 class="section-title" data-i18n="lifeTitle">Mi Vida Fuera del Código</h2>
           <p class="section-desc" data-i18n="lifeDesc">Disciplina física, estrategia en equipo y espacios de claridad mental que sostienen mi ritmo técnico.</p>
         </header>
 
-        <div class="hobbies-grid" id="hobbies-grid"></div>
+        <div class="orblyss-layout">
+          <div class="hud-card orblyss-ring-panel" data-reveal>
+            <div class="orblyss-ring" id="orblyss-ring"></div>
+            <p class="orblyss-hint font-mono" data-i18n="orblyssHint">Selecciona un satélite para sintonizar la escena</p>
+          </div>
+
+          <article class="hud-card life-photo-stage" id="life-photo-stage" data-reveal>
+            <div class="life-photo-media">
+              <img id="life-photo-img" src="assets/img/hobbies/futsal.jpg" alt="Futsal" loading="lazy">
+            </div>
+            <div class="life-photo-copy">
+              <span class="hobby-tag" id="life-tag">Deporte &amp; Sincronización</span>
+              <h3 class="hobby-title" id="life-title">Futsal</h3>
+              <p class="hobby-story" id="life-desc">Espacios dinámicos, toma de decisiones rápida y coordinación milimétrica en equipo.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- PORTAL 5: CONTACTO -->
+    <!-- PORTAL 6: CONTACTO -->
     <section id="contact" class="portal-section" data-portal-section="life">
       <div class="container">
         <div class="hud-divider">
-          <span class="hud-divider-tag" data-i18n="contactDivider">// PORTAL 05 · CANALES DIRECTOS</span>
+          <span class="hud-divider-tag" data-i18n="contactDivider">// PORTAL 06 · CANALES DIRECTOS</span>
           <span class="hud-divider-line" aria-hidden="true"></span>
-          <span class="hud-divider-code">SEC-05 // UPLINK</span>
+          <span class="hud-divider-code">SEC-06 // UPLINK</span>
         </div>
 
         <div class="contact-layout">
-          <article class="hud-card">
+          <article class="hud-card" data-reveal>
             <h2 class="section-title" data-i18n="contactTitle">Contacto &amp; Colaboración</h2>
             <p class="section-desc" data-i18n="contactDesc">Abierto a posiciones Backend, Datos, DevOps o Ciberseguridad, y proyectos de ingeniería a medida.</p>
             <div class="hero-actions" style="margin-top: 22px;">
@@ -249,7 +387,7 @@
             </div>
           </article>
 
-          <aside class="hud-card">
+          <aside class="hud-card" data-reveal>
             <div class="contact-channels">
               <a class="channel-tile" href="mailto:o.and871@gmail.com">
                 <span class="channel-label" data-i18n="contactEmailLabel">Correo Directo</span>
@@ -273,6 +411,39 @@
       </div>
     </section>
   </main>
+
+  <!-- Modal de Inspección de Proyecto -->
+  <div class="project-modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="project-modal-backdrop" data-modal-close></div>
+    <div class="hud-card project-modal-dialog">
+      <div class="project-modal-header">
+        <span class="project-badge" id="modal-sector"></span>
+        <button type="button" class="hud-btn hud-btn--ghost project-modal-close" id="modal-close" data-i18n="modalCloseLabel">Cerrar</button>
+      </div>
+      <div class="project-modal-banner">
+        <img id="modal-banner" src="" alt="">
+      </div>
+      <div class="project-modal-body">
+        <h3 class="project-modal-title" id="modal-title"></h3>
+        <p class="project-modal-desc" id="modal-desc"></p>
+        <div class="project-modal-block">
+          <span class="modal-section-label font-mono" data-i18n="modalArchLabel">ARQUITECTURA DEL SISTEMA</span>
+          <p class="project-modal-arch" id="modal-arch"></p>
+        </div>
+        <div class="project-modal-diagram" id="modal-diagram-wrap" hidden>
+          <span class="modal-section-label font-mono" data-i18n="modalDiagramLabel">DIAGRAMA TÉCNICO DE ARQUITECTURA</span>
+          <img id="modal-diagram-img" src="" alt="" loading="lazy">
+        </div>
+        <div class="project-modal-block">
+          <span class="modal-section-label font-mono" data-i18n="modalStackLabel">STACK TECNOLÓGICO</span>
+          <div class="stack-items-list" id="modal-stack"></div>
+        </div>
+      </div>
+      <div class="project-modal-footer">
+        <a class="hud-btn hud-btn--primary" id="modal-repo" href="#" target="_blank" rel="noopener noreferrer">Ver Repositorio ↗</a>
+      </div>
+    </div>
+  </div>
 
   <footer class="hud-footer">
     <div class="container hud-footer-inner">

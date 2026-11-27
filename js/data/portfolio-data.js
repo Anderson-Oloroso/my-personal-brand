@@ -2,46 +2,63 @@
    DATOS REALES DEL PORTAFOLIO — HENRIK ANDERSON OLOROSO GARCÍA
    ========================================================================== */
 
+const FALLBACK_TECH_GLYPH =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/></svg>';
+
 export const TECH_ICONS = {
   'Node.js': '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" loading="lazy">',
-  'Express': '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt="Express" style="filter: invert(1);" loading="lazy">',
-  'JavaScript': '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" loading="lazy">',
-  'TypeScript': '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript" loading="lazy">',
-  'Python': '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" loading="lazy">',
-  'PostgreSQL': '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" loading="lazy">',
+  Express: '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt="Express" style="filter: invert(1);" loading="lazy">',
+  'Express 5': '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt="Express 5" style="filter: invert(1);" loading="lazy">',
+  JavaScript: '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" loading="lazy">',
+  TypeScript: '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript" loading="lazy">',
+  Python: '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" loading="lazy">',
+  PostgreSQL: '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" loading="lazy">',
   'PL/pgSQL': '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-plain.svg" alt="PL/pgSQL" loading="lazy">',
-  'MySQL': '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" loading="lazy">',
-  'Qdrant': '<svg viewBox="0 0 24 24" fill="none" stroke="#FF007A" stroke-width="2"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7"/><circle cx="12" cy="12" r="3" fill="#00F0FF" stroke="none"/></svg>',
-  'MongoDB': '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB" loading="lazy">',
-  'Docker': '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker" loading="lazy">',
-  'Git': '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" loading="lazy">',
-  'GitHub': '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>',
-  'Postman': '<svg viewBox="0 0 24 24" fill="none" stroke="#FF6C37" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12l6-4-2 6-4-2z" fill="#FF6C37" stroke="none"/></svg>',
-  'Bruno': '<svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8"/></svg>',
-  'JWT & Security': '<svg viewBox="0 0 24 24" fill="none" stroke="#00FF88" stroke-width="2"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><circle cx="12" cy="11" r="2.2" fill="#00F0FF" stroke="none"/></svg>',
-  'HTML5': '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" loading="lazy">',
-  'CSS3': '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" loading="lazy">',
-  'n8n': '<svg viewBox="0 0 24 24" fill="#EA4B71"><circle cx="12" cy="4.5" r="2.6"/><circle cx="5" cy="13" r="2.6"/><circle cx="19" cy="13" r="2.6"/><circle cx="12" cy="19.5" r="2.6"/></svg>',
-  'Gemini API': '<svg viewBox="0 0 24 24" fill="none" stroke="#00F0FF" stroke-width="2"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z"/></svg>',
+  MySQL: '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" loading="lazy">',
+  MongoDB: '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB" loading="lazy">',
+  Redis: '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg" alt="Redis" loading="lazy">',
+  Docker: '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker" loading="lazy">',
+  Git: '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" loading="lazy">',
+  Firebase: '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" alt="Firebase" loading="lazy">',
+  HTML5: '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" loading="lazy">',
+  CSS3: '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" loading="lazy">',
+  'C++': '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++" loading="lazy">',
+  Qdrant: '<svg viewBox="0 0 24 24" fill="none" stroke="#FF007A" stroke-width="2" aria-hidden="true"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7"/><circle cx="12" cy="12" r="3" fill="#00F0FF" stroke="none"/></svg>',
+  GitHub: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>',
+  Postman: '<svg viewBox="0 0 24 24" fill="none" stroke="#FF6C37" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l6-4-2 6-4-2z" fill="#FF6C37" stroke="none"/></svg>',
+  Bruno: '<svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8"/></svg>',
+  'JWT & Security': '<svg viewBox="0 0 24 24" fill="none" stroke="#00FF88" stroke-width="2" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><circle cx="12" cy="11" r="2.2" fill="#00F0FF" stroke="none"/></svg>',
+  JWT: '<svg viewBox="0 0 24 24" fill="none" stroke="#00FF88" stroke-width="2" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><circle cx="12" cy="11" r="2.2" fill="#00F0FF" stroke="none"/></svg>',
+  Security: '<svg viewBox="0 0 24 24" fill="none" stroke="#00FF88" stroke-width="2" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/></svg>',
+  n8n: '<svg viewBox="0 0 24 24" fill="#EA4B71" aria-hidden="true"><circle cx="12" cy="4.5" r="2.6"/><circle cx="5" cy="13" r="2.6"/><circle cx="19" cy="13" r="2.6"/><circle cx="12" cy="19.5" r="2.6"/></svg>',
+  'Gemini API': '<svg viewBox="0 0 24 24" fill="none" stroke="#00F0FF" stroke-width="2" aria-hidden="true"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z"/></svg>',
+  Gemini: '<svg viewBox="0 0 24 24" fill="none" stroke="#00F0FF" stroke-width="2" aria-hidden="true"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z"/></svg>',
   'Prompt Engineering': '<img src="assets/img/ia.svg" alt="Prompt Engineering" loading="lazy">',
-  'C++': '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++" loading="lazy">'
+  WebSockets: '<svg viewBox="0 0 24 24" fill="none" stroke="#00F0FF" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7V15M4 12a8 8 0 0 1 8-8"/></svg>'
 };
 
 export function renderTechIcon(techName) {
-  return TECH_ICONS[techName] || '';
+  return TECH_ICONS[techName] || FALLBACK_TECH_GLYPH;
 }
 
 export const PORTFOLIO_DATA = {
   profile: {
     name: 'Henrik Anderson Oloroso García',
     handle: 'Anderson-Oloroso',
-    location: 'Ciudad de Guatemala, Guatemala',
+    locationEs: 'Ciudad de Guatemala, Guatemala',
+    locationEn: 'Guatemala City, Guatemala',
+    englishLevel: 'C1',
+    repoCount: 51,
     roleEs: 'Técnico en Desarrollo de Software · Backend, Datos & Ciberseguridad',
     roleEn: 'Software Development Technician · Backend, Data & Cybersecurity',
     summaryEs:
       'Construyo APIs REST modulares en Node.js y Express, bases de datos relacionales normalizadas (PostgreSQL / MySQL), entornos reproducibles con Docker Compose y asistentes RAG conectados a Qdrant, Google Gemini y n8n con seguridad en la frontera.',
     summaryEn:
       'I build modular REST APIs in Node.js and Express, normalized relational databases (PostgreSQL / MySQL), reproducible Docker Compose stacks, and grounded RAG assistants powered by Qdrant, Google Gemini, and n8n with boundary security.',
+    bioEs:
+      'Ingeniero en formación y técnico en desarrollo de software radicado en Ciudad de Guatemala con dominio de inglés C1. Me especializo en arquitecturas desacopladas por capas (routes → controllers → services → repositories), modelado relacional Data-First, búsqueda vectorial híbrida en Qdrant y automatización con n8n bajo prácticas sólidas de seguridad y pruebas reproducibles.',
+    bioEn:
+      'Software development technician and backend specialist based in Guatemala City with C1 English fluency. I focus on layered decoupled architectures (routes → controllers → services → repositories), Data-First relational modeling, hybrid vector retrieval in Qdrant, and n8n automation reinforced with boundary security and reproducible testing.',
     githubUrl: 'https://github.com/Anderson-Oloroso',
     linkedinUrl: 'https://linkedin.com/in/Anderson-oloroso',
     email: 'o.and871@gmail.com',
@@ -51,88 +68,286 @@ export const PORTFOLIO_DATA = {
 
   experience: [
     {
-      id: 'campuslands-gt',
-      companyEs: 'Campuslands GT · 2026 — En desarrollo',
-      companyEn: 'Campuslands GT · 2026 — In progress',
-      roleEs: 'Desarrollador Backend & Scrum Máster',
-      roleEn: 'Backend Developer & Scrum Master',
-      descEs:
-        'Desarrollo backend y gestión ágil de Alba, plataforma de salud y adherencia farmacológica para adultos mayores, cuidadores y personal médico. Servicios en Firebase, recordatorios dinámicos, detección de caídas y vinculación de roles por código QR.',
-      descEn:
-        'Backend development and agile leadership for Alba, a health and medication adherence platform for older adults, caregivers, and medical staff. Firebase services, dynamic reminders, fall detection, and QR role pairing.',
-      tags: ['Node.js', 'Firebase', 'QR Auth', 'Scrum']
-    },
-    {
       id: 'softplus',
       companyEs: 'SoftPlus · 2026 — En desarrollo',
       companyEn: 'SoftPlus · 2026 — In progress',
       roleEs: 'Desarrollador Backend — OMS',
       roleEn: 'Backend Developer — OMS',
+      badgeEs: 'ACTIVO // OMS BACKEND',
+      badgeEn: 'ACTIVE // OMS BACKEND',
+      color: '#00F0FF',
+      layers: ['Routes & Validation', 'OMS Core Services', 'Redis + WebSockets', 'SQL & Docker Stack'],
+      m1LabelEs: 'Tiempo Real & Caché',
+      m1LabelEn: 'Real-Time & Cache',
+      m1Val: 'Redis + WS',
+      m2LabelEs: 'Despliegue & Datos',
+      m2LabelEn: 'Deploy & Data',
+      m2Val: 'Docker + SQL',
       descEs:
-        'OMS Backend (sistema de gestión de órdenes): diseño y normalización de base de datos, validaciones estrictas, manejo centralizado de errores, Redis, WebSocket en tiempo real, despliegue con Docker y pruebas a la medida de cada servicio.',
+        'OMS Backend (sistema de gestión de órdenes): diseño y normalización de base de datos, validaciones estrictas de frontera, manejo centralizado de errores, Redis, WebSockets en tiempo real, despliegue reproducible con Docker y pruebas a la medida de cada servicio.',
       descEn:
-        'OMS Backend (Order Management System): custom API architecture, database normalization, strict input validation, centralized error handling, Redis, real-time WebSockets, Docker deployment, and tailored service testing.',
+        'OMS Backend (Order Management System): relational schema normalization, strict boundary validation, centralized error handling, Redis caching, real-time WebSockets, reproducible Docker deployment, and tailored service testing.',
       tags: ['Node.js', 'Redis', 'WebSockets', 'Docker']
+    },
+    {
+      id: 'alba',
+      companyEs: 'Campuslands GT · 2026 — En desarrollo',
+      companyEn: 'Campuslands GT · 2026 — In progress',
+      roleEs: 'Desarrollador Backend & Scrum Máster — ALBA',
+      roleEn: 'Backend Developer & Scrum Master — ALBA',
+      badgeEs: 'SALUD & AGILE // ALBA',
+      badgeEn: 'HEALTH & AGILE // ALBA',
+      color: '#00FF88',
+      layers: ['QR Role Pairing', 'Firebase Auth', 'Medication Alerts', 'Scrum Sprint Sync'],
+      m1LabelEs: 'Vinculación Segura',
+      m1LabelEn: 'Secure Pairing',
+      m1Val: 'QR + Roles',
+      m2LabelEs: 'Motor Clínico',
+      m2LabelEn: 'Clinical Engine',
+      m2Val: 'Firebase RT',
+      descEs:
+        'Desarrollo backend y coordinación ágil de ALBA, plataforma de salud y adherencia farmacológica para adultos mayores, cuidadores y personal médico. Servicios en Firebase, recordatorios dinámicos, detección de caídas y vinculación de roles por código QR.',
+      descEn:
+        'Backend engineering and agile Scrum leadership for ALBA, a health and medication adherence platform serving older adults, caregivers, and medical staff. Firebase services, dynamic reminders, fall detection, and QR role pairing.',
+      tags: ['Node.js', 'Firebase', 'QR Auth', 'Scrum']
+    },
+    {
+      id: 'mindef',
+      companyEs: 'Ministerio de la Defensa Nacional · Práctica Supervisada',
+      companyEn: 'Ministry of National Defense · Supervised Internship',
+      roleEs: 'Practicante Técnico en Desarrollo & Soporte',
+      roleEn: 'Software Development & Technical Support Intern',
+      badgeEs: 'COMPLETADO // SECTOR PÚBLICO',
+      badgeEn: 'COMPLETED // PUBLIC SECTOR',
+      color: '#FF5E00',
+      layers: ['Infraestructura TI', 'Control de Inventario', 'Soporte Operativo', 'Documentación'],
+      m1LabelEs: 'Cumplimiento',
+      m1LabelEn: 'Completion',
+      m1Val: '100%',
+      m2LabelEs: 'Ubicación',
+      m2LabelEn: 'Location',
+      m2Val: 'Guatemala',
+      descEs:
+        'Práctica supervisada en infraestructura tecnológica institucional: soporte técnico operativo, mantenimiento preventivo y correctivo, sistematización de registros internos y documentación estructurada de procedimientos.',
+      descEn:
+        'Supervised technical internship in institutional IT operations: hands-on technical support, preventive and corrective maintenance, internal record systematization, and structured operational documentation.',
+      tags: ['Soporte TI', 'Sistemas', 'SQL', 'Documentación']
     }
   ],
 
-  stackGroups: [
+  stackMeters: [
     {
       id: 'backend',
-      titleEs: 'Backend & Lenguajes',
-      titleEn: 'Backend & Languages',
-      items: [
-        { name: 'Node.js', mastery: 92 },
-        { name: 'Express', mastery: 90 },
-        { name: 'JavaScript', mastery: 92 },
-        { name: 'Python', mastery: 85 },
-        { name: 'TypeScript', mastery: 76 }
-      ]
+      labelEs: 'Backend & APIs',
+      labelEn: 'Backend & APIs',
+      percent: 90,
+      color: '#00F0FF'
     },
     {
-      id: 'databases',
-      titleEs: 'Bases de Datos & Búsqueda Vectorial',
-      titleEn: 'Databases & Vector Search',
-      items: [
-        { name: 'PostgreSQL', mastery: 90 },
-        { name: 'PL/pgSQL', mastery: 86 },
-        { name: 'MySQL', mastery: 90 },
-        { name: 'Qdrant', mastery: 84 },
-        { name: 'MongoDB', mastery: 78 }
-      ]
+      id: 'data',
+      labelEs: 'Datos & Vectorial',
+      labelEn: 'Data & Vector',
+      percent: 89,
+      color: '#00FF88'
     },
     {
-      id: 'devops-sec',
-      titleEs: 'DevOps, Seguridad & Calidad',
-      titleEn: 'DevOps, Security & QA',
-      items: [
-        { name: 'Docker', mastery: 88 },
-        { name: 'JWT & Security', mastery: 86 },
-        { name: 'Git', mastery: 90 },
-        { name: 'GitHub', mastery: 90 },
-        { name: 'Bruno', mastery: 85 },
-        { name: 'Postman', mastery: 88 }
-      ]
+      id: 'devops',
+      labelEs: 'DevOps & IA Aplicada',
+      labelEn: 'DevOps & Applied AI',
+      percent: 86,
+      color: '#FF007A'
+    }
+  ],
+
+  stackItems: [
+    {
+      id: 'nodejs',
+      name: 'Node.js',
+      category: 'backend',
+      mastery: 92,
+      color: '#00FF88',
+      noteEs: 'Runtime principal v20+ ESM para APIs de alta concurrencia y servicios modulares.',
+      noteEn: 'Primary v20+ ESM runtime for high-concurrency REST APIs and modular services.'
     },
     {
-      id: 'ai-front',
-      titleEs: 'IA Aplicada, Automatización & Frontend',
-      titleEn: 'Applied AI, Automation & Frontend',
-      items: [
-        { name: 'n8n', mastery: 86 },
-        { name: 'Gemini API', mastery: 85 },
-        { name: 'Prompt Engineering', mastery: 90 },
-        { name: 'HTML5', mastery: 92 },
-        { name: 'CSS3', mastery: 88 },
-        { name: 'C++', mastery: 70 }
-      ]
+      id: 'express',
+      name: 'Express',
+      category: 'backend',
+      mastery: 90,
+      color: '#00F0FF',
+      noteEs: 'Enrutamiento desacoplado, middlewares de seguridad, DTOs y manejo centralizado de errores.',
+      noteEn: 'Decoupled routing, boundary security middlewares, DTOs, and centralized error handling.'
+    },
+    {
+      id: 'javascript',
+      name: 'JavaScript',
+      category: 'backend',
+      mastery: 92,
+      color: '#FFD600',
+      noteEs: 'ES Modules nativos en backend y frontend Vanilla sin dependencias innecesarias.',
+      noteEn: 'Native ES Modules across backend services and zero-bloat Vanilla frontend engines.'
+    },
+    {
+      id: 'python',
+      name: 'Python',
+      category: 'backend',
+      mastery: 85,
+      color: '#38BDF8',
+      noteEs: 'Automatización, criptografía aplicada (Fernet/SHA-256) y lógica de datos.',
+      noteEn: 'Automation scripting, applied cryptography (Fernet/SHA-256), and structured data logic.'
+    },
+    {
+      id: 'typescript',
+      name: 'TypeScript',
+      category: 'backend',
+      mastery: 78,
+      color: '#3B82F6',
+      noteEs: 'Tipado estricto para contratos de servicios y mantenibilidad de código.',
+      noteEn: 'Strict static typing for service contracts and long-term maintainability.'
+    },
+    {
+      id: 'jwt-security',
+      name: 'JWT & Security',
+      category: 'backend',
+      mastery: 86,
+      color: '#00FF88',
+      noteEs: 'Autenticación stateless, bcrypt, RBAC, CORS, express-validator y express-rate-limit.',
+      noteEn: 'Stateless auth, bcrypt hashing, RBAC, CORS, express-validator, and rate limiting.'
+    },
+    {
+      id: 'postgresql',
+      name: 'PostgreSQL',
+      category: 'data',
+      mastery: 90,
+      color: '#00F0FF',
+      noteEs: 'Modelado relacional normalizado, separación ddl/dml/dql e índices analíticos.',
+      noteEn: 'Normalized relational modeling, strict ddl/dml/dql separation, and query indexing.'
+    },
+    {
+      id: 'plpgsql',
+      name: 'PL/pgSQL',
+      category: 'data',
+      mastery: 86,
+      color: '#38BDF8',
+      noteEs: 'Procedimientos almacenados, funciones transaccionales y triggers de integridad.',
+      noteEn: 'Stored procedures, transactional routines, and data integrity triggers.'
+    },
+    {
+      id: 'mysql',
+      name: 'MySQL',
+      category: 'data',
+      mastery: 90,
+      color: '#FF5E00',
+      noteEs: 'Connection Pools con mysql2, transacciones ACID y consultas parametrizadas.',
+      noteEn: 'Connection pools with mysql2, ACID transactions, and parameterized queries.'
+    },
+    {
+      id: 'qdrant',
+      name: 'Qdrant',
+      category: 'data',
+      mastery: 85,
+      color: '#FF007A',
+      noteEs: 'Búsqueda semántica vectorial con filtrado híbrido por payload en sistemas RAG.',
+      noteEn: 'Semantic vector retrieval with hybrid payload filtering for grounded RAG pipelines.'
+    },
+    {
+      id: 'mongodb',
+      name: 'MongoDB',
+      category: 'data',
+      mastery: 80,
+      color: '#10B981',
+      noteEs: 'Persistencia documental y memoria conversacional para asistentes de IA.',
+      noteEn: 'Document persistence and conversational memory stores for AI assistants.'
+    },
+    {
+      id: 'redis',
+      name: 'Redis',
+      category: 'data',
+      mastery: 82,
+      color: '#EF4444',
+      noteEs: 'Caché en memoria, estados efímeros y soporte para eventos en tiempo real.',
+      noteEn: 'In-memory caching, ephemeral state, and real-time event coordination.'
+    },
+    {
+      id: 'docker',
+      name: 'Docker',
+      category: 'devops',
+      mastery: 88,
+      color: '#00F0FF',
+      noteEs: 'Contenerización reproducible con Dockerfile y Docker Compose multi-servicio.',
+      noteEn: 'Reproducible multi-service container orchestration via Dockerfile and Docker Compose.'
+    },
+    {
+      id: 'n8n',
+      name: 'n8n',
+      category: 'devops',
+      mastery: 86,
+      color: '#FF007A',
+      noteEs: 'Orquestación de flujos webhook, pipelines RAG versionados y bots empresariales.',
+      noteEn: 'Webhook workflow orchestration, versioned RAG pipelines, and enterprise bots.'
+    },
+    {
+      id: 'gemini',
+      name: 'Gemini API',
+      category: 'devops',
+      mastery: 85,
+      color: '#7000FF',
+      noteEs: 'Embeddings gemini-embedding-001 (@google/genai) y prompts con rol inalterable.',
+      noteEn: 'gemini-embedding-001 (@google/genai) embeddings and immutable system-role prompts.'
+    },
+    {
+      id: 'git',
+      name: 'Git',
+      category: 'devops',
+      mastery: 90,
+      color: '#FF5E00',
+      noteEs: 'Flujo Gitflow por ramas de feature, integración limpia e historial trazable.',
+      noteEn: 'Clean Gitflow branching, atomic commits, and traceable release history.'
+    },
+    {
+      id: 'bruno',
+      name: 'Bruno',
+      category: 'devops',
+      mastery: 86,
+      color: '#FFD600',
+      noteEs: 'Colecciones HTTP versionadas junto al código fuente para pruebas reproducibles.',
+      noteEn: 'Git-friendly HTTP request collections alongside source code for repeatable API testing.'
+    },
+    {
+      id: 'postman',
+      name: 'Postman',
+      category: 'devops',
+      mastery: 88,
+      color: '#FF5E00',
+      noteEs: 'Validación de contratos REST, variables de entorno y suites de endpoints.',
+      noteEn: 'REST contract verification, environment variables, and endpoint test suites.'
     }
   ],
 
   projects: [
     {
+      id: 'orion-link-backend',
+      sectorCode: 'SEC-01',
+      badge: 'Backend & Telemetry',
+      categories: ['backend', 'databases', 'security'],
+      titleEs: 'OrionLink — Backend de Enlaces y Analítica',
+      titleEn: 'OrionLink — Link & Telemetry Backend',
+      summaryEs:
+        'Servicio backend modular en Node.js y Express orientado a gestión de enlaces cortos, métricas de acceso, validación estricta de rutas y persistencia segura.',
+      summaryEn:
+        'Modular Node.js and Express backend engineered for short-link management, access telemetry, strict route validation, and secure persistence.',
+      architectureEs:
+        'Arquitectura por capas (routes → controllers → services → repositories) con saneamiento de parámetros, códigos HTTP semánticos y protección de frontera.',
+      architectureEn:
+        'Layered architecture (routes → controllers → services → repositories) with input sanitization, semantic HTTP status contracts, and boundary protection.',
+      tags: ['Node.js', 'Express', 'PostgreSQL', 'Security'],
+      image: 'assets/img/projects/orion-link.svg',
+      repoUrl: 'https://github.com/Anderson-Oloroso/orion-link-backend',
+      syncPercent: 100
+    },
+    {
       id: 'qtrail',
-      featured: true,
+      sectorCode: 'SEC-02',
       badge: 'RAG & Vector Search',
       categories: ['backend', 'databases', 'ai'],
       titleEs: 'QTrail — Notas con Búsqueda Semántica Híbrida',
@@ -142,9 +357,9 @@ export const PORTFOLIO_DATA = {
       summaryEn:
         'Layered Express 5 REST API powered by Qdrant vector storage and gemini-embedding-001 (@google/genai) embeddings with hybrid payload filtering.',
       architectureEs:
-        'Separación estricta routes -> controllers -> services -> repositories con manejo centralizado de errores y búsqueda semántica indexada.',
+        'Separación estricta routes → controllers → services → repositories con manejo centralizado de errores y búsqueda semántica indexada.',
       architectureEn:
-        'Strict layered architecture (routes -> controllers -> services -> repositories) with centralized error handling and indexed semantic search.',
+        'Strict layered architecture (routes → controllers → services → repositories) with centralized error handling and indexed semantic search.',
       tags: ['Node.js', 'Express 5', 'Qdrant', 'Gemini API'],
       image: 'assets/img/projects/qtrail.svg',
       repoUrl: 'https://github.com/Anderson-Oloroso/qtrail',
@@ -152,9 +367,9 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: 'minerva-backend',
-      featured: true,
+      sectorCode: 'SEC-03',
       badge: 'Backend & Docker',
-      categories: ['backend', 'databases', 'devops'],
+      categories: ['backend', 'databases', 'devops', 'security'],
       titleEs: 'Minerva Lib — API Empresarial de Biblioteca y Ventas',
       titleEn: 'Minerva Lib — Enterprise Library & Sales API',
       summaryEs:
@@ -167,12 +382,33 @@ export const PORTFOLIO_DATA = {
         'MySQL connection pools, boundary validation via express-validator, versioned Bruno HTTP test collections, and containerized deployment.',
       tags: ['Node.js', 'MySQL', 'JWT', 'Docker'],
       image: 'assets/img/projects/minerva-lib.svg',
+      diagram: 'assets/img/projects/minerva-diagram.png',
       repoUrl: 'https://github.com/Anderson-Oloroso/minerva-backend',
       syncPercent: 100
     },
     {
+      id: 'karenflix-backend',
+      sectorCode: 'SEC-04',
+      badge: 'Media Catalog API',
+      categories: ['backend', 'databases', 'security'],
+      titleEs: 'KarenFlix — API de Catálogo Multimedia y Reseñas',
+      titleEn: 'KarenFlix — Media Catalog & Reviews API',
+      summaryEs:
+        'Backend REST para gestión de catálogo audiovisual, reseñas, calificaciones ponderadas y autenticación por roles con persistencia documental.',
+      summaryEn:
+        'REST backend for audiovisual catalog management, user reviews, weighted ratings, and role-based authentication with document persistence.',
+      architectureEs:
+        'Controladores desacoplados, middlewares JWT, agregaciones de ranking en base de datos y pruebas HTTP reproducibles.',
+      architectureEn:
+        'Decoupled controllers, JWT middlewares, database ranking aggregations, and repeatable HTTP contract tests.',
+      tags: ['Node.js', 'Express', 'MongoDB', 'JWT'],
+      image: 'assets/img/projects/karenflix.svg',
+      repoUrl: 'https://github.com/Anderson-Oloroso/karenflix-backend',
+      syncPercent: 100
+    },
+    {
       id: 'tessa',
-      featured: false,
+      sectorCode: 'SEC-05',
       badge: 'AI Agent & RAG',
       categories: ['ai', 'databases'],
       titleEs: 'Tessa — Asistente Virtual RAG para Tech Solutions',
@@ -182,7 +418,7 @@ export const PORTFOLIO_DATA = {
       summaryEn:
         'Enterprise n8n chatbot enforcing an immutable system role, Qdrant semantic retrieval, Google Gemini LLM, and MongoDB conversation memory.',
       architectureEs:
-        'Pipeline RAG con fundamentación estricta sobre catálogo y reglas de negocio en Qdrant para evitar alucinaciones fuera de contexto.',
+        'Pipeline RAG con fundamentación estricta sobre catálogo y reglas de negocio en Qdrant para evitar respuestas fuera de contexto.',
       architectureEn:
         'Grounded RAG pipeline retrieving verified product and policy context from Qdrant to prevent out-of-domain hallucinations.',
       tags: ['n8n', 'Qdrant', 'Gemini', 'MongoDB'],
@@ -192,7 +428,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: 'lueurfle-n8n-rag',
-      featured: false,
+      sectorCode: 'SEC-06',
       badge: 'Infra RAG & n8n',
       categories: ['ai', 'devops', 'databases'],
       titleEs: 'Lueurfle RAG — Pipeline Vectorial Desacoplado',
@@ -212,7 +448,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: 'master-pass',
-      featured: false,
+      sectorCode: 'SEC-07',
       badge: 'Cybersecurity',
       categories: ['security', 'backend'],
       titleEs: 'MasterPass — Gestor Criptográfico de Contraseñas',
@@ -232,7 +468,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: 'node-express-core',
-      featured: false,
+      sectorCode: 'SEC-08',
       badge: 'Architecture',
       categories: ['backend', 'security', 'devops'],
       titleEs: 'Node Express Core — Patrones Backend y Seguridad',
@@ -252,7 +488,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: 'nexo-bot',
-      featured: false,
+      sectorCode: 'SEC-09',
       badge: 'AI Frontend ESM',
       categories: ['ai', 'backend'],
       titleEs: 'Nexo-Bot — Interfaz Modular para Google Gemini',
@@ -260,7 +496,7 @@ export const PORTFOLIO_DATA = {
       summaryEs:
         'Cliente web ligero en Vanilla JS ES Modules conectado a la API REST de Google Gemini con renderizado Markdown sanitizado y esquema BYOK.',
       summaryEn:
-        'Lightweight Vanilla JS ES Modules web client consuming the Google Gemini REST API with sanitized Markdown rendering and BYOK key safety.',
+        'Lightweight Vanilla JS ES Modules web app consuming the Google Gemini REST API with sanitized Markdown rendering and BYOK key safety.',
       architectureEs:
         'Cero credenciales en el repositorio: almacenamiento local de llave en navegador y módulos desacoplados sin frameworks pesados.',
       architectureEn:
@@ -272,7 +508,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: 'tech-zone',
-      featured: false,
+      sectorCode: 'SEC-10',
       badge: 'PostgreSQL',
       categories: ['databases'],
       titleEs: 'TechZone — Ingeniería Relacional en PostgreSQL',
@@ -291,8 +527,8 @@ export const PORTFOLIO_DATA = {
       syncPercent: 100
     },
     {
-      id: 'countries-rate-limit',
-      featured: false,
+      id: 'countries-express-rate-limit',
+      sectorCode: 'SEC-11',
       badge: 'API & Rate Limit',
       categories: ['backend', 'security', 'devops'],
       titleEs: 'Countries API — Control de Tráfico y Validación',
@@ -312,7 +548,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: 'proyecto-tutorbot',
-      featured: false,
+      sectorCode: 'SEC-12',
       badge: 'n8n & Telegram',
       categories: ['ai', 'devops'],
       titleEs: 'TutorBot — Automatización de Tutorías en Telegram',
@@ -332,7 +568,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: 'hydra-gym',
-      featured: false,
+      sectorCode: 'SEC-13',
       badge: 'Node.js & MySQL',
       categories: ['backend', 'databases'],
       titleEs: 'HYDRA GYM — Sistema Modular de Gestión',
@@ -352,7 +588,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: 'inventario-tienda',
-      featured: false,
+      sectorCode: 'SEC-14',
       badge: 'Python App',
       categories: ['backend'],
       titleEs: 'Sistema de Gestión de Inventario — Python',
@@ -379,9 +615,12 @@ export const PORTFOLIO_DATA = {
       labelEn: 'Futsal',
       tagEs: 'Deporte & Sincronización',
       tagEn: 'Sport & Synchronization',
-      storyEs: 'Espacios dinámicos, toma de decisiones rápida y trabajo en equipo.',
-      storyEn: 'Dynamic spaces, fast decision-making, and teamwork.',
-      image: 'assets/img/hobbies/futsal.jpg'
+      storyEs: 'Espacios dinámicos, toma de decisiones rápida y coordinación milimétrica en equipo.',
+      storyEn: 'Dynamic spaces, rapid decision-making, and tight squad coordination.',
+      image: 'assets/img/hobbies/futsal.jpg',
+      color: '#00F0FF',
+      glyphSvg:
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="12,7 16,10 14.5,15 9.5,15 8,10"/></svg>'
     },
     {
       id: 'codm',
@@ -389,9 +628,12 @@ export const PORTFOLIO_DATA = {
       labelEn: 'Call of Duty: Mobile',
       tagEs: 'Estrategia & Reflejos',
       tagEn: 'Strategy & Reflexes',
-      storyEs: 'Coordinación táctica, reflejos bajo presión y visión de escuadra.',
-      storyEn: 'Tactical coordination, reflexes under pressure, and squad vision.',
-      image: 'assets/img/hobbies/codm.jpg'
+      storyEs: 'Coordinación táctica, reflejos bajo presión y comunicación clara de escuadra.',
+      storyEn: 'Tactical coordination, sharp reflexes under pressure, and clear squad comms.',
+      image: 'assets/img/hobbies/codm.jpg',
+      color: '#FF007A',
+      glyphSvg:
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>'
     },
     {
       id: 'calisthenics',
@@ -399,9 +641,12 @@ export const PORTFOLIO_DATA = {
       labelEn: 'Calisthenics',
       tagEs: 'Disciplina & Control',
       tagEn: 'Discipline & Control',
-      storyEs: 'Control corporal, constancia diaria y progresión técnica.',
-      storyEn: 'Body control, daily consistency, and progressive skill mastery.',
-      image: 'assets/img/hobbies/calisthenics.jpg'
+      storyEs: 'Control corporal, constancia diaria y progresión técnica de fuerza.',
+      storyEn: 'Body control, daily consistency, and progressive strength mastery.',
+      image: 'assets/img/hobbies/calisthenics.jpg',
+      color: '#00FF88',
+      glyphSvg:
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M8 7v10M16 7v10M6 17h4M14 17h4"/></svg>'
     },
     {
       id: 'reading',
@@ -409,9 +654,12 @@ export const PORTFOLIO_DATA = {
       labelEn: 'Reading',
       tagEs: 'Perspectiva & Profundidad',
       tagEn: 'Perspective & Depth',
-      storyEs: 'Nuevas perspectivas, criterio técnico y aprendizaje continuo.',
-      storyEn: 'New perspectives, technical rigor, and continuous learning.',
-      image: 'assets/img/hobbies/reading.jpg'
+      storyEs: 'Nuevas perspectivas, criterio técnico y aprendizaje continuo fuera de la rutina.',
+      storyEn: 'Fresh perspectives, engineering judgment, and continuous deep learning.',
+      image: 'assets/img/hobbies/reading.jpg',
+      color: '#FFD600',
+      glyphSvg:
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H12v16H5.5A2.5 2.5 0 0 0 3 22V6.5z"/><path d="M21 6.5A2.5 2.5 0 0 0 18.5 4H12v16h6.5A2.5 2.5 0 0 1 21 22V6.5z"/></svg>'
     },
     {
       id: 'walking',
@@ -419,9 +667,12 @@ export const PORTFOLIO_DATA = {
       labelEn: 'Walking',
       tagEs: 'Claridad & Enfoque',
       tagEn: 'Clarity & Focus',
-      storyEs: 'Movimiento pausado para ordenar ideas complejas de arquitectura.',
-      storyEn: 'Paced movement to untangle and structure complex architecture ideas.',
-      image: 'assets/img/hobbies/walking.jpg'
+      storyEs: 'Movimiento pausado para ordenar ideas complejas de arquitectura y diseño.',
+      storyEn: 'Paced movement to untangle and structure complex architecture decisions.',
+      image: 'assets/img/hobbies/walking.jpg',
+      color: '#38BDF8',
+      glyphSvg:
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="12,3 20,19 12,15 4,19"/></svg>'
     },
     {
       id: 'family',
@@ -430,8 +681,11 @@ export const PORTFOLIO_DATA = {
       tagEs: 'Vínculos & Equilibrio',
       tagEn: 'Bonds & Balance',
       storyEs: 'El equilibrio real entre el desarrollo de software y las personas que importan.',
-      storyEn: 'Real balance between software engineering and the people who matter.',
-      image: 'assets/img/hobbies/family.jpg'
+      storyEn: 'Authentic balance between software engineering and the people who matter.',
+      image: 'assets/img/hobbies/family.jpg',
+      color: '#FF5E00',
+      glyphSvg:
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 19c0-2.8 2.2-5 5-5s5 2.2 5 5M11 19c0-2.8 2.2-5 5-5s5 2.2 5 5"/></svg>'
     },
     {
       id: 'nature',
@@ -439,9 +693,12 @@ export const PORTFOLIO_DATA = {
       labelEn: 'Nature',
       tagEs: 'Calma & Observación',
       tagEn: 'Calm & Observation',
-      storyEs: 'Desconexión consciente, calma y observación fuera de las pantallas.',
-      storyEn: 'Intentional disconnection, calm, and observation away from screens.',
-      image: 'assets/img/hobbies/nature.jpg'
+      storyEs: 'Desconexión consciente, calma y observación activa lejos de las pantallas.',
+      storyEn: 'Intentional disconnection, stillness, and keen observation away from screens.',
+      image: 'assets/img/hobbies/nature.jpg',
+      color: '#10B981',
+      glyphSvg:
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l6 8h-3l4 6H5l4-6H6l6-8zM12 17v4"/></svg>'
     },
     {
       id: 'adventure',
@@ -449,9 +706,12 @@ export const PORTFOLIO_DATA = {
       labelEn: 'Adrenaline Adventures',
       tagEs: 'Reto & Energía',
       tagEn: 'Challenge & Energy',
-      storyEs: 'Superación de límites, energía y retos fuera de la zona cómoda.',
-      storyEn: 'Pushing limits, high energy, and challenges outside the comfort zone.',
-      image: 'assets/img/hobbies/adventure.jpg'
+      storyEs: 'Superación de límites, energía alta y retos fuera de la zona cómoda.',
+      storyEn: 'Pushing limits, high energy, and bold challenges outside the comfort zone.',
+      image: 'assets/img/hobbies/adventure.jpg',
+      color: '#A855F7',
+      glyphSvg:
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="13,2 4,14 11,14 10,22 20,10 13,10"/></svg>'
     }
   ]
 };

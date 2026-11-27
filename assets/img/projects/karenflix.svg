@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-labelledby="karenflix-title">
+  <title id="karenflix-title">KarenFlix — Media &amp; Reviews REST API Architecture Banner</title>
+  <defs>
+    <linearGradient id="bg-kf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#020307"/>
+      <stop offset="55%" stop-color="#0C0518"/>
+      <stop offset="100%" stop-color="#1A092B"/>
+    </linearGradient>
+    <radialGradient id="glow-kf" cx="0.65" cy="0.45" r="0.48">
+      <stop offset="0%" stop-color="#E100FF" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#9333EA" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#020307" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="kf-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E100FF"/>
+      <stop offset="100%" stop-color="#00F0FF"/>
+    </linearGradient>
+    <pattern id="grid-kf" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M 38 0 L 0 0 0 38" fill="none" stroke="#E100FF" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="420" fill="url(#bg-kf)"/>
+  <rect width="800" height="420" fill="url(#grid-kf)"/>
+  <rect width="800" height="420" fill="url(#glow-kf)"/>
+
+  <!-- Tactical Frame & Corner Brackets -->
+  <rect x="16" y="16" width="768" height="388" fill="none" stroke="#94A3B8" stroke-opacity="0.14" stroke-width="1"/>
+  <g fill="none" stroke="#E100FF" stroke-width="2" stroke-opacity="0.72">
+    <path d="M 16 36 L 16 16 L 36 16"/>
+    <path d="M 764 16 L 784 16 L 784 36"/>
+    <path d="M 16 384 L 16 404 L 36 404"/>
+    <path d="M 764 404 L 784 404 L 784 384"/>
+  </g>
+
+  <!-- Top HUD Badges (top-right kept clear for HUD sector pill) -->
+  <rect x="40" y="34" width="232" height="28" fill="#070A13" stroke="#E100FF" stroke-opacity="0.58"/>
+  <text x="54" y="53" fill="#E100FF" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="12" font-weight="700" letter-spacing="1.6">MEDIA REST API // MYSQL 8</text>
+
+  <rect x="286" y="34" width="238" height="28" fill="#070A13" stroke="#00F0FF" stroke-opacity="0.5"/>
+  <circle cx="302" cy="48" r="4" fill="#00F0FF"/>
+  <text x="314" y="52" fill="#00F0FF" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="11.5" font-weight="600" letter-spacing="1">SQL TRIGGERS · DOCKER COMPOSE</text>
+
+  <!-- Left Catalog Ranking Stack -->
+  <g>
+    <rect x="54" y="96" width="254" height="52" fill="#070A13" stroke="#E100FF" stroke-opacity="0.6" stroke-width="1.6"/>
+    <text x="72" y="118" fill="#E100FF" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">#01 · ANIME CATALOG</text>
+    <text x="72" y="136" fill="#F8FAFC" font-family="'JetBrains Mono', monospace" font-size="11.5">SCORE 9.8 · 1.4K REVIEWS</text>
+    <rect x="266" y="112" width="28" height="20" fill="#00FF9D" fill-opacity="0.16" stroke="#00FF9D" stroke-width="1"/>
+    <text x="280" y="126" text-anchor="middle" fill="#00FF9D" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700">9.8</text>
+
+    <rect x="54" y="162" width="254" height="52" fill="#070A13" stroke="#9333EA" stroke-opacity="0.65" stroke-width="1.6"/>
+    <text x="72" y="184" fill="#C084FC" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">#02 · SERIES INDEX</text>
+    <text x="72" y="202" fill="#F8FAFC" font-family="'JetBrains Mono', monospace" font-size="11.5">SCORE 9.5 · REACTIONS API</text>
+    <rect x="266" y="178" width="28" height="20" fill="#00F0FF" fill-opacity="0.16" stroke="#00F0FF" stroke-width="1"/>
+    <text x="280" y="192" text-anchor="middle" fill="#00F0FF" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700">9.5</text>
+
+    <rect x="54" y="228" width="254" height="52" fill="#070A13" stroke="#00F0FF" stroke-opacity="0.55" stroke-width="1.6"/>
+    <text x="72" y="250" fill="#00F0FF" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">#03 · CINEMA ARCHIVE</text>
+    <text x="72" y="268" fill="#F8FAFC" font-family="'JetBrains Mono', monospace" font-size="11.5">SCORE 9.4 · TOP RANKING</text>
+    <rect x="266" y="244" width="28" height="20" fill="#E100FF" fill-opacity="0.16" stroke="#E100FF" stroke-width="1"/>
+    <text x="280" y="258" text-anchor="middle" fill="#E100FF" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700">9.4</text>
+  </g>
+
+  <!-- Pipeline Connectors -->
+  <g fill="none" stroke-width="2">
+    <path d="M 308 122 H 362 L 382 188 H 426" stroke="url(#kf-line)" stroke-opacity="0.8"/>
+    <path d="M 308 188 H 426" stroke="#9333EA" stroke-opacity="0.85"/>
+    <path d="M 308 254 H 362 L 382 188" stroke="#00F0FF" stroke-opacity="0.7" stroke-dasharray="5 4"/>
+    <line x1="574" y1="188" x2="618" y2="188" stroke="#00FF9D" stroke-width="2"/>
+  </g>
+
+  <!-- MySQL Triggers Engine Block -->
+  <polygon points="426,144 562,144 574,156 574,232 438,232 426,220" fill="#0C101E" stroke="#E100FF" stroke-width="2"/>
+  <text x="500" y="176" text-anchor="middle" fill="#F8FAFC" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700">MYSQL 8 ENGINE</text>
+  <text x="500" y="196" text-anchor="middle" fill="#E100FF" font-family="'JetBrains Mono', monospace" font-size="11">AFTER_REVIEW_TRIG</text>
+  <text x="500" y="214" text-anchor="middle" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-size="10">RANKING AUTO-SYNC</text>
+
+  <!-- Security & Swagger Output Node -->
+  <rect x="618" y="136" width="142" height="104" fill="#070A13" stroke="#00FF9D" stroke-opacity="0.68" stroke-width="1.6"/>
+  <text x="689" y="162" text-anchor="middle" fill="#00FF9D" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700">REST GATEWAY</text>
+  <line x1="636" y1="174" x2="742" y2="174" stroke="#94A3B8" stroke-opacity="0.2"/>
+  <text x="689" y="194" text-anchor="middle" fill="#F8FAFC" font-family="'JetBrains Mono', monospace" font-size="10.5">JWT + PASSPORT</text>
+  <text x="689" y="211" text-anchor="middle" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-size="10.5">SWAGGER OPENAPI</text>
+  <text x="689" y="228" text-anchor="middle" fill="#00F0FF" font-family="'JetBrains Mono', monospace" font-size="10.5">RATE LIMITING</text>
+
+  <!-- Container Pill -->
+  <rect x="444" y="346" width="316" height="28" fill="#070A13" stroke="#94A3B8" stroke-opacity="0.24"/>
+  <text x="602" y="364" text-anchor="middle" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="1">EXPRESS · MYSQL2/PROMISE · DOCKER COMPOSE</text>
+
+  <!-- Title Footer -->
+  <text x="40" y="358" fill="#F8FAFC" font-family="'Space Grotesk', sans-serif" font-size="36" font-weight="700" letter-spacing="2">KARENFLIX</text>
+  <text x="40" y="388" fill="#94A3B8" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="13">MEDIA &amp; REVIEWS REST API · MYSQL 8 · TRIGGERS · DOCKER COMPOSE</text>
+</svg>

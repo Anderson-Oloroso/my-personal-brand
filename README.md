@@ -1,21 +1,31 @@
-# Henrik Anderson Oloroso García — Personal Brand & Cyber-Rhythm Portfolio
+# Henrik Anderson Oloroso García — Personal Brand & Orbital HUD Portfolio
 
-> Portafolio profesional y marca personal de **Henrik Anderson Oloroso García (`Anderson-Oloroso`)**, construido con HTML5 semántico, CSS3 moderno (tokens dinámicos por portales, Glassmorphism HUD, `clip-path` biselado) y Vanilla JavaScript ES Modules con motor `<canvas>` 2D a 60 FPS en modo **Dark-Only**.
+> Portafolio profesional y marca personal de **Henrik Anderson Oloroso García (`Anderson-Oloroso`)**, construido con HTML5 semántico, CSS3 moderno (tokens dinámicos por 6 portales, negro abisal `#020307`, Glassmorphism HUD con `backdrop-filter: blur(20px)`, `clip-path` biselado) y Vanilla JavaScript ES Modules con motores `<canvas>` 2D/3D volumétricos a 60 FPS en modo **Dark-Only**.
 
 ---
 
 ## Objetivo
 
-Fusionar la claridad ejecutiva de un perfil técnico orientado a **Backend (Node.js/Express), Bases de Datos (PostgreSQL/MySQL/Qdrant), DevOps (Docker) y Ciberseguridad / IA aplicada (n8n + RAG)** con una interfaz inmersiva inspirada en estéticas HUD futuristas y físicas arcade rítmicas, manteniendo cero dependencias externas de runtime y contraste de lectura óptimo.
+Presentar el perfil ejecutivo y técnico de ingeniería en **Backend (Node.js/Express), Bases de Datos (PostgreSQL/MySQL/Qdrant), DevOps (Docker) y Ciberseguridad / IA aplicada (n8n + RAG)** mediante una experiencia visual madura de alto contraste, con animaciones físicas y volumétricas en tiempo real y cero dependencias externas de runtime.
 
 ---
 
-## Tecnologías
+## Tecnologías & Motores Visuales
 
-- **HTML5 Semántico:** jerarquía única de `<h1>`, metadatos OpenGraph completos y secciones estructuradas por portales.
-- **CSS3 Moderno (Dark-Only):** Custom Properties (`#06080F` fondo espacial, `#0D1220` HUD con `backdrop-filter: blur(12px)`), CSS Grid / Bento Grid, cortes biselados `clip-path` y paleta dinámica por sección.
-- **Vanilla JavaScript (ESM):** arquitectura modular (`data/`, `engine/`, `ui/`), internacionalización bilingüe (`ES` / `EN`) persistente en `localStorage` y motor gráfico `<canvas>` 2D optimizado a 60 FPS.
-- **Tipografía:** `Orbitron`, `Space Grotesk` y `Fira Code`.
+- **HTML5 Semántico:** jerarquía única de `<h1>`, metadatos OpenGraph completos y 6 Portales HUD (`Hero`, `Perfil`, `Experiencia`, `Ecosistema`, `Proyectos`, `Vida & Contacto`).
+- **CSS3 Moderno (Dark-Only `#020307`):** Custom Properties dinámicas mutando entre 6 paletas de Portal, orbes volumétricos difuminados (`blur(140px)`), reflejo especular reactivo al cursor, Tríptico Holográfico con perspectiva 3D y anillo radial *Orblyss*.
+- **Motores `<canvas>` 60 FPS (`js/engine/`):**
+  - `canvas-world.js`: Cuadrícula en perspectiva infinita + polvo espacial con paralaje + cubo con físicas parabólicas y salto predictivo.
+  - `holo-core.js`: Cristal 3D volumétrico sombreado con algoritmo del pintor, núcleo de plasma y doble anillo giroscópico orbital.
+  - `dataflow-wave.js`: Espectro de telemetría multi-armónico con pulsos de datos en tiempo real.
+  - `iso-scanner.js`: Pila isométrica 3D de 3 capas arquitectónicas con plano láser volumétrico reactivo al rol seleccionado.
+  - `audio-synth.js`: Sintetizador opt-in (`SFX: OFF` por defecto) con Web Audio API.
+- **Módulos UI Interactivo (`js/ui/`):**
+  - `portal-observer.js`: Barra de sincronización continua (`0%–100%`), `IntersectionObserver` por portales y *scroll reveal*.
+  - `jump-orbs.js`: Medidores SVG circulares, filtros por dominio y *Jump Orbs* concéntricos con ondas expansivas.
+  - `projects-showcase.js`: **Tríptico Holográfico Interactivo**, Matriz de **14 Sectores (repositorios reales de GitHub)** y modal técnico de arquitectura.
+  - `orblyss-life.js`: Anillo radial cromático de 8 intereses personales con proyección fotográfica cruzada.
+- **Internacionalización:** Soporte bilingüe completo (`ES` / `EN`) persistente en `localStorage`.
 
 ---
 
@@ -23,7 +33,7 @@ Fusionar la claridad ejecutiva de un perfil técnico orientado a **Backend (Node
 
 ```text
 my-personal-brand/
-├── index.html                  # Documento principal semántico y portales HUD
+├── index.html                  # Documento principal semántico y 6 Portales HUD
 ├── README.md
 ├── .gitignore
 ├── assets/
@@ -35,20 +45,28 @@ my-personal-brand/
 │       ├── ia.svg
 │       ├── tutorbot.jpg
 │       ├── hobbies/            # 8 fotografías reales
-│       └── projects/           # Banners SVG y diagramas locales
+│       └── projects/           # Banners SVG y diagramas locales (14 proyectos)
 ├── css/
-│   ├── tokens.css              # Variables Dark-Only y paletas de portales
-│   ├── base.css                # Reset, tipografía y canvas de fondo
-│   ├── layout.css              # Header HUD, barra de sincronización y Bento Grid
-│   └── components.css          # Tarjetas biseladas, botones y barras HUD
+│   ├── tokens.css              # Tokens negro abisal Dark-Only y 6 paletas de Portal
+│   ├── base.css                # Reset, orbes ambientales, scroll reveal y canvas base
+│   ├── layout.css              # Header HUD, Tríptico 3D, Orblyss Ring y layout responsivo
+│   └── components.css          # Tarjetas especulares, Jump Orbs, modales y barras HUD
 └── js/
     ├── main.js                 # Orquestador ESM principal
     ├── data/
-    │   ├── portfolio-data.js   # Perfil, experiencia, stack, 12 proyectos GitHub y hobbies
+    │   ├── portfolio-data.js   # Perfil, 3 experiencias, 18 skills, 14 repos GitHub y 8 hobbies
     │   └── i18n.js             # Traducción ES / EN
     ├── engine/
-    │   └── canvas-world.js     # Grid en perspectiva + partículas + cubo con físicas 60 FPS
+    │   ├── canvas-world.js     # Perspectiva infinita + cubo con físicas 60 FPS
+    │   ├── holo-core.js        # Cristal volumétrico 3D + anillos orbitales
+    │   ├── dataflow-wave.js    # Onda armónica de telemetría en vivo
+    │   ├── iso-scanner.js      # Stack isométrico 3D con láser volumétrico
+    │   └── audio-synth.js      # Web Audio API opt-in (hover, click, orb, portal, switch)
     └── ui/
+        ├── portal-observer.js  # Progreso 0-100%, mutación de portales y reflejo especular
+        ├── jump-orbs.js        # Medidores SVG y Jump Orbs interactivos
+        ├── projects-showcase.js# Tríptico Holográfico, Matriz 14 Sectores y Modal Técnico
+        └── orblyss-life.js     # Anillo radial cromático de 8 intereses + fotos reales
 ```
 
 ---
@@ -73,8 +91,10 @@ Abrir luego `http://localhost:8095` en el navegador.
 
 - `main` — Base estable de producción.
 - `develop` — Rama de integración continua por fases.
-- `feat/fase-1-base-tokens` — Arquitectura HTML5, CSS Dark-Only, i18n y catálogo de 12 repositorios.
-- `feat/fase-2-canvas-world` — Motor `<canvas>` 2D a 60 FPS con grid en perspectiva y cubo con físicas reales.
+- `feat/fase-1-base-tokens` — Arquitectura base HTML5, CSS y catálogo inicial.
+- `feat/fase-2-canvas-world` — Motor `<canvas>` 2D de perspectiva y cubo con físicas.
+- `fix/svg-banner-labels` y `fix/responsive-header-and-icons` — Ajustes de banners SVG y responsividad del header.
+- `feat/mature-orbital-redesign` — Rediseño negro abisal `#020307`, motores volumétricos 3D (`holo-core`, `dataflow-wave`, `iso-scanner`), `Jump Orbs`, `Tríptico Holográfico` (14 repositorios), anillo `Orblyss` y audio Web Audio API opt-in.
 
 ---
 
