@@ -8,6 +8,7 @@ import { initCanvasWorld } from './engine/canvas-world.js';
 import { initPortalObserver } from './ui/portal-observer.js';
 import { initJumpOrbs } from './ui/jump-orbs.js';
 import { initProjectsShowcase } from './ui/projects-showcase.js';
+import { initGithubChart } from './ui/github-chart.js';
 import { initOrblyssLife } from './ui/orblyss-life.js';
 
 function escapeHtml(text) {
@@ -186,6 +187,7 @@ async function bootstrap() {
   const experienceController = initExperienceSelector(initialLang);
   const jumpOrbsController = initJumpOrbs(initialLang);
   const projectsController = initProjectsShowcase(initialLang);
+  const githubChartController = initGithubChart(initialLang);
   const orblyssController = initOrblyssLife(initialLang);
   initMobileNav();
 
@@ -226,6 +228,7 @@ async function bootstrap() {
     experienceController?.render(nextLang);
     jumpOrbsController?.render(nextLang);
     projectsController?.render(nextLang);
+    githubChartController?.render(nextLang);
     orblyssController?.render(nextLang);
     portalObserver?.refreshReveals();
   });
