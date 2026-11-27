@@ -4,6 +4,7 @@
 
 import { PORTFOLIO_DATA, renderTechIcon } from './data/portfolio-data.js';
 import { initI18n, TRANSLATIONS } from './data/i18n.js';
+import { initCanvasWorld } from './engine/canvas-world.js';
 
 function escapeHtml(text) {
   return String(text)
@@ -164,6 +165,7 @@ function bootstrap() {
   const langSelect = document.getElementById('lang-select');
   const initialLang = initI18n(langSelect);
 
+  initCanvasWorld(document.getElementById('cyber-canvas'));
   renderAllDynamicSections(initialLang);
   initMobileNav();
 
