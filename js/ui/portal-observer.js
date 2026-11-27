@@ -12,16 +12,19 @@ export function initPortalObserver() {
   let currentSectionId = portalSections[0]?.id || 'hero';
   let hasSettledInitial = false;
   let scrollRafPending = false;
+  let scrollableHeight = 1;
+
+  function recomputeScrollableHeight() {
+    scrollableHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  }
 
   function updateScrollProgress() {
     scrollRafPending = false;
-    const doc = document.documentElement;
-    const scrollable = Math.max(1, doc.scrollHeight - window.innerHeight);
-    const ratio = Math.min(1, Math.max(0, window.scrollY / scrollable));
+    const ratio = Math.min(1, Math.max(0, window.scrollY / scrollableHeight));
     const pct = Math.round(ratio * 100);
 
     if (progressBar) {
-      progressBar.style.width = `${pct}%`;
+      progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
     if (syncPercent) {
       syncPercent.textContent = `${pct}%`;
@@ -118,23 +121,49 @@ export function initPortalObserver() {
     portalSections.forEach((sec) => sectionObserver.observe(sec));
   }
 
-  // Scroll reveals ([data-reveal]) — immediate pass + observer so nothing stays stuck hidden
-  let revealObserver = null;
+  let sectionViewObserver = null;
+  if ('IntersectionObserver' in window && portalSections.length) {
+    sectionViewObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          entry.target.classList.toggle('is-in-view', entry.isIntersecting);
+        }
+      },
+      { rootMargin: '120px 0px', threshold: 0 }
+    );
 
-  function revealVisibleImmediate() {
-    const thresholdY = window.innerHeight * 1.08;
-    document.querySelectorAll('[data-reveal]:not(.is-revealed)').forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top <= thresholdY) {
-        el.classList.add('is-revealed');
-        revealObserver?.unobserve(el);
+    const viewH = window.innerHeight || 900;
+    portalSections.forEach((sec) => {
+      const rect = sec.getBoundingClientRect();
+      if (rect.bottom >= -120 && rect.top <= viewH + 120) {
+        sec.classList.add('is-in-view');
       }
+      sectionViewObserver.observe(sec);
     });
   }
 
+  // Scroll reveals ([data-reveal]) — tracked via Set so loop stops once all revealed
+  let revealObserver = null;
+  const pendingReveals = new Set(document.querySelectorAll('[data-reveal]:not(.is-revealed)'));
+
+  function revealVisibleImmediate() {
+    if (!pendingReveals.size) return;
+    const thresholdY = window.innerHeight * 1.08;
+    for (const el of pendingReveals) {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= thresholdY) {
+        el.classList.add('is-revealed');
+        pendingReveals.delete(el);
+        revealObserver?.unobserve(el);
+      }
+    }
+  }
+
   function refreshReveals() {
-    const targets = document.querySelectorAll('[data-reveal]:not(.is-revealed)');
-    if (!targets.length) return;
+    document.querySelectorAll('[data-reveal]:not(.is-revealed)').forEach((el) => {
+      pendingReveals.add(el);
+    });
+    if (!pendingReveals.size) return;
 
     revealVisibleImmediate();
 
@@ -145,6 +174,7 @@ export function initPortalObserver() {
             for (const entry of entries) {
               if (entry.isIntersecting) {
                 entry.target.classList.add('is-revealed');
+                pendingReveals.delete(entry.target);
                 revealObserver?.unobserve(entry.target);
               }
             }
@@ -152,15 +182,29 @@ export function initPortalObserver() {
           { threshold: 0.01, rootMargin: '80px 0px' }
         );
       }
-      document.querySelectorAll('[data-reveal]:not(.is-revealed)').forEach((el) => {
+      for (const el of pendingReveals) {
         revealObserver.observe(el);
-      });
+      }
     } else {
-      targets.forEach((el) => el.classList.add('is-revealed'));
+      for (const el of pendingReveals) {
+        el.classList.add('is-revealed');
+      }
+      pendingReveals.clear();
     }
   }
 
+  let activeGlareCard = null;
+  let activeGlareRect = null;
+  let glareRafId = 0;
+  let pendingClientX = 0;
+  let pendingClientY = 0;
+
+  function invalidateGlareRect() {
+    activeGlareRect = null;
+  }
+
   function handleScroll() {
+    invalidateGlareRect();
     if (!scrollRafPending) {
       scrollRafPending = true;
       window.requestAnimationFrame(() => {
@@ -171,27 +215,66 @@ export function initPortalObserver() {
     }
   }
 
+  function handlePointerOver(event) {
+    const card = event.target instanceof Element ? event.target.closest('.hud-card') : null;
+    if (card !== activeGlareCard) {
+      activeGlareCard = card;
+      activeGlareRect = card ? card.getBoundingClientRect() : null;
+    }
+  }
+
   function handlePointerMove(event) {
     const card = event.target instanceof Element ? event.target.closest('.hud-card') : null;
     if (!card) return;
-    const rect = card.getBoundingClientRect();
-    const x = Math.max(0, Math.min(rect.width, event.clientX - rect.left));
-    const y = Math.max(0, Math.min(rect.height, event.clientY - rect.top));
-    card.style.setProperty('--mx', `${Math.round(x)}px`);
-    card.style.setProperty('--my', `${Math.round(y)}px`);
+    if (card !== activeGlareCard) {
+      activeGlareCard = card;
+      activeGlareRect = card.getBoundingClientRect();
+    }
+    pendingClientX = event.clientX;
+    pendingClientY = event.clientY;
+    if (!glareRafId) {
+      glareRafId = window.requestAnimationFrame(() => {
+        glareRafId = 0;
+        if (!activeGlareCard) return;
+        const rect = activeGlareRect || activeGlareCard.getBoundingClientRect();
+        activeGlareRect = rect;
+        const x = Math.max(0, Math.min(rect.width, pendingClientX - rect.left));
+        const y = Math.max(0, Math.min(rect.height, pendingClientY - rect.top));
+        activeGlareCard.style.setProperty('--mx', `${Math.round(x)}px`);
+        activeGlareCard.style.setProperty('--my', `${Math.round(y)}px`);
+      });
+    }
   }
 
-  window.addEventListener('scroll', handleScroll, { passive: true });
-  window.addEventListener('resize', () => {
+  function handleResize() {
+    invalidateGlareRect();
+    recomputeScrollableHeight();
     updateScrollProgress();
     evaluateBestSection();
     revealVisibleImmediate();
-  }, { passive: true });
+  }
+
+  const bodyResizeObserver = typeof ResizeObserver !== 'undefined'
+    ? new ResizeObserver(() => {
+        recomputeScrollableHeight();
+      })
+    : null;
+  if (bodyResizeObserver && document.body) {
+    bodyResizeObserver.observe(document.body);
+  }
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  window.addEventListener('resize', handleResize, { passive: true });
+  document.addEventListener('pointerover', handlePointerOver, { passive: true });
   document.addEventListener('pointermove', handlePointerMove, { passive: true });
   window.addEventListener('brand:langchange', () => {
-    window.requestAnimationFrame(refreshReveals);
+    window.requestAnimationFrame(() => {
+      recomputeScrollableHeight();
+      refreshReveals();
+    });
   });
 
+  recomputeScrollableHeight();
   updateScrollProgress();
   highlightNavLink(currentSectionId, currentPortal);
   refreshReveals();
@@ -204,8 +287,13 @@ export function initPortalObserver() {
     refreshReveals,
     destroy() {
       sectionObserver?.disconnect();
+      sectionViewObserver?.disconnect();
       revealObserver?.disconnect();
+      bodyResizeObserver?.disconnect();
+      if (glareRafId) window.cancelAnimationFrame(glareRafId);
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleResize);
+      document.removeEventListener('pointerover', handlePointerOver);
       document.removeEventListener('pointermove', handlePointerMove);
     }
   };

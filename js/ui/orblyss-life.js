@@ -72,8 +72,14 @@ export function initOrblyssLife(initialLang = 'es') {
     const svgRadius = 152;
     const step = 360 / total;
     const tetherEnd = polarToCartesian(200, 200, svgRadius, activeIndex * step);
+    const tetherGlowEl = document.getElementById('orblyss-tether-glow');
     const tetherEl = document.getElementById('orblyss-tether');
     const tetherDotEl = document.getElementById('orblyss-tether-dot');
+    if (tetherGlowEl) {
+      tetherGlowEl.setAttribute('x2', tetherEnd.x.toFixed(2));
+      tetherGlowEl.setAttribute('y2', tetherEnd.y.toFixed(2));
+      tetherGlowEl.setAttribute('stroke', hobby.color);
+    }
     if (tetherEl) {
       tetherEl.setAttribute('x2', tetherEnd.x.toFixed(2));
       tetherEl.setAttribute('y2', tetherEnd.y.toFixed(2));
@@ -158,18 +164,21 @@ export function initOrblyssLife(initialLang = 'es') {
     ringEl.innerHTML = `
       <div class="orblyss-orbit-track">
         <svg class="orblyss-svg" viewBox="0 0 400 400" aria-hidden="true">
-          <defs>
-            <filter id="orblyss-glow">
-              <feGaussianBlur stdDeviation="3.5" result="blur"/>
-              <feMerge>
-                <feMergeNode in="blur"/>
-                <feMergeNode in="SourceGraphic"/>
-              </feMerge>
-            </filter>
-          </defs>
           <circle cx="200" cy="200" r="152" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="1"/>
           <circle cx="200" cy="200" r="106" fill="none" stroke="rgba(148,163,184,0.14)" stroke-dasharray="4 6" stroke-width="1"/>
           ${arcsMarkup}
+          <line
+            id="orblyss-tether-glow"
+            class="orblyss-tether"
+            x1="200"
+            y1="200"
+            x2="${tetherEnd.x.toFixed(2)}"
+            y2="${tetherEnd.y.toFixed(2)}"
+            stroke="${escapeHtml(activeHobby.color)}"
+            stroke-width="6"
+            stroke-opacity="0.28"
+            stroke-linecap="round"
+          />
           <line
             id="orblyss-tether"
             class="orblyss-tether"
@@ -178,9 +187,8 @@ export function initOrblyssLife(initialLang = 'es') {
             x2="${tetherEnd.x.toFixed(2)}"
             y2="${tetherEnd.y.toFixed(2)}"
             stroke="${escapeHtml(activeHobby.color)}"
-            stroke-width="2.5"
+            stroke-width="2.4"
             stroke-linecap="round"
-            filter="url(#orblyss-glow)"
           />
           <circle id="orblyss-tether-dot" cx="${tetherEnd.x.toFixed(2)}" cy="${tetherEnd.y.toFixed(2)}" r="5" fill="${escapeHtml(activeHobby.color)}" />
         </svg>
@@ -230,6 +238,7 @@ export function initOrblyssLife(initialLang = 'es') {
     modalEl.hidden = false;
     modalEl.classList.add('is-open');
     document.body.style.overflow = 'hidden';
+    window.dispatchEvent(new CustomEvent('brand:modalstate', { detail: { open: true } }));
     modalCloseBtn?.focus();
     window.dispatchEvent(new CustomEvent('brand:sfx', { detail: { type: 'orb', id: hobbies[activeIndex]?.id } }));
   }
@@ -240,6 +249,7 @@ export function initOrblyssLife(initialLang = 'es') {
     modalEl.classList.remove('is-open');
     modalEl.hidden = true;
     document.body.style.overflow = '';
+    window.dispatchEvent(new CustomEvent('brand:modalstate', { detail: { open: false } }));
     if (lastFocusedEl) {
       lastFocusedEl.focus();
       lastFocusedEl = null;

@@ -1,30 +1,15 @@
 /* ==========================================================================
-   DATAFLOW WAVE ENGINE — VOLUMETRIC TELEMETRY SPECTRUM
+   DATAFLOW WAVE LAYER — ESPECTRO TELEMÉTRICO UNIFICADO DE ALTO RENDIMIENTO
    ========================================================================== */
 
 const TAU = Math.PI * 2;
+const STEPS = 64;
 const DEFAULT_PRIMARY = [0, 240, 255];
 const DEFAULT_SECONDARY = [139, 44, 245];
 const WHITE_RGB = [248, 250, 252];
 
-function parseRgbCssVar(varName, fallback) {
-  const raw = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
-  if (!raw) return [...fallback];
-  const parts = raw.split(',').map((n) => Number.parseInt(n.trim(), 10));
-  if (parts.length === 3 && parts.every((n) => Number.isFinite(n))) {
-    return parts;
-  }
-  return [...fallback];
-}
-
 function lerp(a, b, t) {
   return a + (b - a) * t;
-}
-
-function lerpRgb(out, target, t) {
-  out[0] = lerp(out[0], target[0], t);
-  out[1] = lerp(out[1], target[1], t);
-  out[2] = lerp(out[2], target[2], t);
 }
 
 function mixRgb(a, b, t) {
@@ -35,32 +20,9 @@ function rgba(rgb, alpha) {
   return `rgba(${Math.round(rgb[0])}, ${Math.round(rgb[1])}, ${Math.round(rgb[2])}, ${alpha.toFixed(3)})`;
 }
 
-export function initDataFlowWave(canvasEl) {
-  if (!canvasEl) return null;
-  const ctx = canvasEl.getContext('2d', { alpha: true });
-  if (!ctx) return null;
-
-  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let prefersReducedMotion = motionQuery.matches;
-
-  let width = 320;
-  let height = 140;
-  let dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-  let primaryRgb = parseRgbCssVar('--accent-primary-rgb', DEFAULT_PRIMARY);
-  let secondaryRgb = parseRgbCssVar('--accent-secondary-rgb', DEFAULT_SECONDARY);
-  let targetPrimaryRgb = [...primaryRgb];
-  let targetSecondaryRgb = [...secondaryRgb];
-
-  function refreshPortalColors() {
-    targetPrimaryRgb = parseRgbCssVar('--accent-primary-rgb', DEFAULT_PRIMARY);
-    const cssSecondary = parseRgbCssVar('--accent-secondary-rgb', DEFAULT_SECONDARY);
-    const isHero = document.documentElement.dataset.portal === 'hero';
-    targetSecondaryRgb = isHero ? mixRgb(cssSecondary, DEFAULT_SECONDARY, 0.55) : cssSecondary;
-  }
-
-  refreshPortalColors();
-  secondaryRgb = [...targetSecondaryRgb];
+export function createDataFlowLayer() {
+  let primaryRgb = [...DEFAULT_PRIMARY];
+  let secondaryRgb = [...DEFAULT_SECONDARY];
 
   const pointer = {
     x: 0.5,
@@ -70,7 +32,19 @@ export function initDataFlowWave(canvasEl) {
 
   let time = 0;
 
-  // 3 harmonic wave definitions (subtle fullscreen ambient spectrum)
+  // Pre-allocated coordinate buffers (zero per-frame array allocations)
+  const xs = new Float32Array(STEPS + 1);
+  const ys = new Float32Array(STEPS + 1);
+  const envelopeWeights = new Float32Array(STEPS + 1);
+  for (let i = 0; i <= STEPS; i += 1) {
+    envelopeWeights[i] = 0.25 + 0.75 * Math.sin((Math.PI * i) / STEPS);
+  }
+
+  let cachedWidth = 0;
+  let cachedHeight = 0;
+  let cachedColorKey = '';
+  const cachedGradients = [null, null, null];
+
   const harmonics = [
     {
       ampRatio: 0.11,
@@ -110,7 +84,6 @@ export function initDataFlowWave(canvasEl) {
     }
   ];
 
-  // Bright traveling pulses riding along the primary crest
   const dataPulses = [
     { u: 0.12, speed: 0.24, size: 4.2, tail: 0.09 },
     { u: 0.46, speed: 0.31, size: 5.0, tail: 0.11 },
@@ -118,20 +91,34 @@ export function initDataFlowWave(canvasEl) {
     { u: 0.31, speed: -0.17, size: 3.5, tail: 0.07 }
   ];
 
-  function resize() {
-    width = Math.max(1, window.innerWidth);
-    height = Math.max(1, window.innerHeight);
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function ensureLayoutCache(ctx, width, height, baselineY) {
+    if (width !== cachedWidth) {
+      cachedWidth = width;
+      for (let i = 0; i <= STEPS; i += 1) {
+        xs[i] = (i / STEPS) * width;
+      }
+    }
 
-    canvasEl.width = Math.floor(width * dpr);
-    canvasEl.height = Math.floor(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const key = `${Math.round(primaryRgb[0])},${Math.round(primaryRgb[1])},${Math.round(primaryRgb[2])}|${Math.round(secondaryRgb[0])},${Math.round(secondaryRgb[1])},${Math.round(secondaryRgb[2])}`;
+    if (height !== cachedHeight || key !== cachedColorKey) {
+      cachedHeight = height;
+      cachedColorKey = key;
+      const gradTop = baselineY - height * 0.34;
+      for (let h = 0; h < harmonics.length; h += 1) {
+        const wave = harmonics[h];
+        const color = mixRgb(primaryRgb, secondaryRgb, wave.colorMix);
+        const grad = ctx.createLinearGradient(0, gradTop, 0, height);
+        grad.addColorStop(0, rgba(color, wave.fillAlphaTop));
+        grad.addColorStop(0.58, rgba(color, wave.fillAlphaTop * 0.28));
+        grad.addColorStop(1, rgba(color, 0));
+        cachedGradients[h] = grad;
+      }
+    }
   }
 
-  function evaluateWaveY(wave, u, baselineY) {
-    // Smooth Hann-like edge taper so waves merge gracefully at horizontal borders
-    const envelope = Math.sin(Math.PI * u);
-    const amp = height * wave.ampRatio * (0.25 + 0.75 * envelope);
+  function evaluateWaveY(wave, u, height, baselineY, envWeight) {
+    const envelope = envWeight ?? (0.25 + 0.75 * Math.sin(Math.PI * u));
+    const amp = height * wave.ampRatio * envelope;
 
     const h1 = Math.sin(u * TAU * wave.freq1 + time * wave.speed1 + wave.phase);
     const h2 = 0.48 * Math.sin(u * TAU * wave.freq2 + time * wave.speed2 + wave.phase * 1.4);
@@ -146,27 +133,24 @@ export function initDataFlowWave(canvasEl) {
     return baselineY - (h1 + h2 + h3) * amp * 0.62 - resonance;
   }
 
-  function drawTelemetryGrid(baselineY) {
-    const hairlines = [-0.28, -0.14, 0, 0.14, 0.28];
+  function drawTelemetryGrid(ctx, width, height, baselineY) {
+    const hairlines = [-0.28, -0.14, 0.14, 0.28];
     ctx.lineWidth = 1;
-
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.075)';
+    ctx.beginPath();
     for (let i = 0; i < hairlines.length; i += 1) {
       const y = Math.round(baselineY + height * hairlines[i]) + 0.5;
-      const isCenter = hairlines[i] === 0;
-      ctx.strokeStyle = isCenter
-        ? rgba(primaryRgb, 0.16)
-        : rgba([148, 163, 184], 0.075);
-
-      ctx.beginPath();
       ctx.moveTo(0, y);
       ctx.lineTo(width, y);
-      ctx.stroke();
     }
+    ctx.stroke();
 
-    // Subtle vertical tick markers along the baseline
-    const tickCount = Math.max(8, Math.floor(width / 36));
-    ctx.strokeStyle = rgba(primaryRgb, 0.14);
+    const centerY = Math.round(baselineY) + 0.5;
+    const tickCount = Math.max(8, Math.floor(width / 42));
+    ctx.strokeStyle = rgba(primaryRgb, 0.15);
     ctx.beginPath();
+    ctx.moveTo(0, centerY);
+    ctx.lineTo(width, centerY);
     for (let i = 1; i < tickCount; i += 1) {
       const x = Math.round((i / tickCount) * width) + 0.5;
       const tickHalf = i % 4 === 0 ? 5 : 2.5;
@@ -176,247 +160,116 @@ export function initDataFlowWave(canvasEl) {
     ctx.stroke();
   }
 
-  function drawHarmonicWave(wave, baselineY) {
-    const steps = Math.max(48, Math.min(140, Math.round(width / 4)));
-    const color = mixRgb(primaryRgb, secondaryRgb, wave.colorMix);
-
-    const points = new Array(steps + 1);
-    for (let i = 0; i <= steps; i += 1) {
-      const u = i / steps;
-      points[i] = {
-        x: u * width,
-        y: evaluateWaveY(wave, u, baselineY)
-      };
+  function drawHarmonicWave(ctx, waveIndex, wave, width, height, baselineY) {
+    for (let i = 0; i <= STEPS; i += 1) {
+      const u = i / STEPS;
+      ys[i] = evaluateWaveY(wave, u, height, baselineY, envelopeWeights[i]);
     }
 
-    // Vertical translucent gradient fill down to bottom edge
-    const fillGrad = ctx.createLinearGradient(0, baselineY - height * 0.34, 0, height);
-    fillGrad.addColorStop(0, rgba(color, wave.fillAlphaTop));
-    fillGrad.addColorStop(0.58, rgba(color, wave.fillAlphaTop * 0.28));
-    fillGrad.addColorStop(1, rgba(color, 0));
+    const color = mixRgb(primaryRgb, secondaryRgb, wave.colorMix);
 
     ctx.beginPath();
     ctx.moveTo(0, height);
-    ctx.lineTo(points[0].x, points[0].y);
-    for (let i = 1; i <= steps; i += 1) {
-      ctx.lineTo(points[i].x, points[i].y);
+    for (let i = 0; i <= STEPS; i += 1) {
+      ctx.lineTo(xs[i], ys[i]);
     }
     ctx.lineTo(width, height);
     ctx.closePath();
-    ctx.fillStyle = fillGrad;
+    ctx.fillStyle = cachedGradients[waveIndex];
     ctx.fill();
 
-    // Glowing crest stroke
     ctx.beginPath();
-    ctx.moveTo(points[0].x, points[0].y);
-    for (let i = 1; i <= steps; i += 1) {
-      ctx.lineTo(points[i].x, points[i].y);
+    ctx.moveTo(xs[0], ys[0]);
+    for (let i = 1; i <= STEPS; i += 1) {
+      ctx.lineTo(xs[i], ys[i]);
     }
     ctx.strokeStyle = rgba(color, wave.strokeAlpha);
     ctx.lineWidth = wave.lineWidth;
     ctx.stroke();
   }
 
-  function drawCrestPulses(primaryWave, baselineY) {
+  function drawCrestPulses(ctx, primaryWave, width, height, baselineY) {
+    const tailSegments = 3;
     for (let i = 0; i < dataPulses.length; i += 1) {
       const p = dataPulses[i];
       const dir = Math.sign(p.speed) || 1;
       const pulseColor = i === 1 ? WHITE_RGB : i % 2 === 0 ? primaryRgb : secondaryRgb;
 
-      // Tail hugging the exact harmonic crest
-      const tailSamples = 10;
-      for (let s = 0; s < tailSamples; s += 1) {
-        const t0 = s / tailSamples;
-        const t1 = (s + 1) / tailSamples;
+      for (let s = 0; s < tailSegments; s += 1) {
+        const t0 = s / tailSegments;
+        const t1 = (s + 1) / tailSegments;
         const u0 = p.u - dir * p.tail * t0;
         const u1 = p.u - dir * p.tail * t1;
         if (u0 < 0 || u0 > 1 || u1 < 0 || u1 > 1) continue;
 
-        const x0 = u0 * width;
-        const y0 = evaluateWaveY(primaryWave, u0, baselineY);
-        const x1 = u1 * width;
-        const y1 = evaluateWaveY(primaryWave, u1, baselineY);
-
-        ctx.strokeStyle = rgba(primaryRgb, (1 - t0) * 0.72);
-        ctx.lineWidth = Math.max(1, 3.0 * (1 - t0));
+        ctx.strokeStyle = rgba(primaryRgb, (1 - t0) * 0.65);
+        ctx.lineWidth = Math.max(1, 2.8 * (1 - t0));
         ctx.beginPath();
-        ctx.moveTo(x0, y0);
-        ctx.lineTo(x1, y1);
+        ctx.moveTo(u0 * width, evaluateWaveY(primaryWave, u0, height, baselineY));
+        ctx.lineTo(u1 * width, evaluateWaveY(primaryWave, u1, height, baselineY));
         ctx.stroke();
       }
 
       const px = p.u * width;
-      const py = evaluateWaveY(primaryWave, p.u, baselineY);
-      const auraRadius = p.size * 3.2;
+      const py = evaluateWaveY(primaryWave, p.u, height, baselineY);
 
-      const aura = ctx.createRadialGradient(px, py, 0, px, py, auraRadius);
-      aura.addColorStop(0, rgba(WHITE_RGB, 0.95));
-      aura.addColorStop(0.3, rgba(pulseColor, 0.85));
-      aura.addColorStop(1, rgba(primaryRgb, 0));
-
-      ctx.fillStyle = aura;
+      ctx.fillStyle = rgba(pulseColor, 0.24);
       ctx.beginPath();
-      ctx.arc(px, py, auraRadius, 0, TAU);
+      ctx.arc(px, py, p.size * 2.8, 0, TAU);
+      ctx.fill();
+
+      ctx.fillStyle = rgba(pulseColor, 0.58);
+      ctx.beginPath();
+      ctx.arc(px, py, p.size * 1.45, 0, TAU);
+      ctx.fill();
+
+      ctx.fillStyle = rgba(WHITE_RGB, 0.92);
+      ctx.beginPath();
+      ctx.arc(px, py, p.size * 0.62, 0, TAU);
       ctx.fill();
     }
   }
 
-  function render() {
-    if (width <= 0 || height <= 0) return;
-    ctx.clearRect(0, 0, width, height);
-
-    const baselineY = height * 0.62;
-    ctx.save();
-    ctx.globalAlpha = 0.28;
-    drawTelemetryGrid(baselineY);
-
-    for (let i = 0; i < harmonics.length; i += 1) {
-      drawHarmonicWave(harmonics[i], baselineY);
-    }
-
-    drawCrestPulses(harmonics[harmonics.length - 1], baselineY);
-    ctx.restore();
-  }
-
-  let rafId = 0;
-  let lastTime = performance.now();
-  let isIntersecting = true;
-  let isRunning = false;
-
-  function step(dt) {
-    time += dt;
-    const colorLerp = Math.min(1, dt * 5);
-    lerpRgb(primaryRgb, targetPrimaryRgb, colorLerp);
-    lerpRgb(secondaryRgb, targetSecondaryRgb, colorLerp);
-
-    const targetStrength = pointer.active ? 1 : 0;
-    pointer.strength = lerp(pointer.strength, targetStrength, Math.min(1, dt * 6));
-
-    for (let i = 0; i < dataPulses.length; i += 1) {
-      const p = dataPulses[i];
-      p.u += p.speed * dt;
-      if (p.u > 1.08) p.u = -0.08;
-      else if (p.u < -0.08) p.u = 1.08;
-    }
-  }
-
-  function loop(now) {
-    if (!isRunning) return;
-    const dt = Math.min(Math.max((now - lastTime) / 1000, 0), 0.05);
-    lastTime = now;
-
-    step(dt);
-    render();
-
-    if (!prefersReducedMotion) {
-      rafId = window.requestAnimationFrame(loop);
-    } else {
-      isRunning = false;
-    }
-  }
-
-  function syncLoopState() {
-    const shouldRun = isIntersecting && !document.hidden;
-    if (!shouldRun) {
-      isRunning = false;
-      window.cancelAnimationFrame(rafId);
-      return;
-    }
-
-    if (prefersReducedMotion) {
-      isRunning = false;
-      window.cancelAnimationFrame(rafId);
-      primaryRgb = [...targetPrimaryRgb];
-      secondaryRgb = [...targetSecondaryRgb];
-      render();
-      return;
-    }
-
-    if (!isRunning) {
-      isRunning = true;
-      lastTime = performance.now();
-      rafId = window.requestAnimationFrame(loop);
-    }
-  }
-
-  function handlePointerMove(event) {
-    pointer.active = true;
-    pointer.x = Math.max(0, Math.min(1, event.clientX / Math.max(window.innerWidth, 1)));
-  }
-
-  function handlePointerLeave() {
-    pointer.active = false;
-  }
-
-  function handlePortalChange() {
-    refreshPortalColors();
-    if (prefersReducedMotion) {
-      primaryRgb = [...targetPrimaryRgb];
-      secondaryRgb = [...targetSecondaryRgb];
-      render();
-    }
-  }
-
-  function handleMotionChange(event) {
-    prefersReducedMotion = event.matches;
-    syncLoopState();
-  }
-
-  let resizeRafId = 0;
-  const resizeObserver = typeof ResizeObserver !== 'undefined'
-    ? new ResizeObserver(() => {
-        if (resizeRafId) window.cancelAnimationFrame(resizeRafId);
-        resizeRafId = window.requestAnimationFrame(() => {
-          resizeRafId = 0;
-          resize();
-          if (prefersReducedMotion) render();
-        });
-      })
-    : null;
-
-  if (resizeObserver) {
-    resizeObserver.observe(canvasEl);
-  } else {
-    window.addEventListener('resize', resize, { passive: true });
-  }
-
-  const intersectionObserver = typeof IntersectionObserver !== 'undefined'
-    ? new IntersectionObserver(
-        (entries) => {
-          const entry = entries[0];
-          isIntersecting = Boolean(entry && entry.isIntersecting);
-          syncLoopState();
-        },
-        { threshold: 0.05 }
-      )
-    : null;
-
-  if (intersectionObserver) {
-    intersectionObserver.observe(canvasEl);
-  }
-
-  window.addEventListener('pointermove', handlePointerMove, { passive: true });
-  document.addEventListener('pointerleave', handlePointerLeave, { passive: true });
-  window.addEventListener('brand:portalchange', handlePortalChange);
-  document.addEventListener('visibilitychange', syncLoopState);
-  motionQuery.addEventListener('change', handleMotionChange);
-
-  resize();
-  syncLoopState();
-
   return {
-    refreshPortalColors: handlePortalChange,
-    destroy() {
-      isRunning = false;
-      window.cancelAnimationFrame(rafId);
-      if (resizeObserver) resizeObserver.disconnect();
-      else window.removeEventListener('resize', resize);
-      if (intersectionObserver) intersectionObserver.disconnect();
-      window.removeEventListener('pointermove', handlePointerMove);
-      document.removeEventListener('pointerleave', handlePointerLeave);
-      window.removeEventListener('brand:portalchange', handlePortalChange);
-      document.removeEventListener('visibilitychange', syncLoopState);
-      motionQuery.removeEventListener('change', handleMotionChange);
+    setColors(nextPrimary, nextSecondary) {
+      primaryRgb = nextPrimary;
+      secondaryRgb = nextSecondary;
+    },
+
+    setPointer(normX, active) {
+      pointer.active = active;
+      pointer.x = Math.max(0, Math.min(1, normX * 0.5 + 0.5));
+    },
+
+    step(dt, reducedMotion = false) {
+      if (reducedMotion) return;
+      time += dt;
+      const targetStrength = pointer.active ? 1 : 0;
+      pointer.strength = lerp(pointer.strength, targetStrength, Math.min(1, dt * 6));
+
+      for (let i = 0; i < dataPulses.length; i += 1) {
+        const p = dataPulses[i];
+        p.u += p.speed * dt;
+        if (p.u > 1.08) p.u = -0.08;
+        else if (p.u < -0.08) p.u = 1.08;
+      }
+    },
+
+    render(ctx, width, height) {
+      if (!ctx || width <= 0 || height <= 0) return;
+      const baselineY = height * 0.56;
+      ensureLayoutCache(ctx, width, height, baselineY);
+
+      ctx.save();
+      ctx.globalAlpha = 0.30;
+      drawTelemetryGrid(ctx, width, height, baselineY);
+
+      for (let i = 0; i < harmonics.length; i += 1) {
+        drawHarmonicWave(ctx, i, harmonics[i], width, height, baselineY);
+      }
+
+      drawCrestPulses(ctx, harmonics[harmonics.length - 1], width, height, baselineY);
+      ctx.restore();
     }
   };
 }

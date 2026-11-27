@@ -81,7 +81,9 @@ export function initIsoScanner(canvasEl) {
 
   let width = 320;
   let height = 280;
-  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  let cacheFloorGlowKey = '';
+  let cachedFloorGlowGrad = null;
 
   let primaryRgb = parseRgbCssVar('--accent-primary-rgb', DEFAULT_PRIMARY);
   let secondaryRgb = parseRgbCssVar('--accent-secondary-rgb', DEFAULT_SECONDARY);
@@ -128,7 +130,7 @@ export function initIsoScanner(canvasEl) {
     const rect = canvasEl.getBoundingClientRect();
     width = Math.max(1, Math.round(rect.width || canvasEl.clientWidth || 320));
     height = Math.max(1, Math.round(rect.height || canvasEl.clientHeight || 280));
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
     canvasEl.width = Math.floor(width * dpr);
     canvasEl.height = Math.floor(height * dpr);
@@ -190,20 +192,22 @@ export function initIsoScanner(canvasEl) {
       ctx.stroke();
     }
 
-    // Traveling data packets along vertical conduits
+    // Traveling data packets along vertical conduits (concentric circles, zero radialGradient)
+    const outerPacketColor = rgba(laserRgb, 0.34);
+    const corePacketColor = rgba(WHITE_RGB, 0.92);
     for (let i = 0; i < beamPackets.length; i += 1) {
       const p = beamPackets[i];
       const py = lerp(topY, bottomY, p.u);
       const pt = isoProject(cx, py, rx, ry, p.xFrac * 0.5, p.yFrac * 0.5, 0);
 
-      const glow = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, 7);
-      glow.addColorStop(0, rgba(WHITE_RGB, 0.92));
-      glow.addColorStop(0.38, rgba(laserRgb, 0.78));
-      glow.addColorStop(1, rgba(laserRgb, 0));
-
-      ctx.fillStyle = glow;
+      ctx.fillStyle = outerPacketColor;
       ctx.beginPath();
-      ctx.arc(pt.x, pt.y, 7, 0, TAU);
+      ctx.arc(pt.x, pt.y, 6.5, 0, TAU);
+      ctx.fill();
+
+      ctx.fillStyle = corePacketColor;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, 2.5, 0, TAU);
       ctx.fill();
     }
   }
@@ -262,22 +266,22 @@ export function initIsoScanner(canvasEl) {
     ctx.fillStyle = topGrad;
     ctx.fill();
 
-    // Inner circuit trace grid etched on top diamond
+    // Inner circuit trace grid etched on top diamond (batched into single path)
     ctx.strokeStyle = rgba(accent, 0.22 + activeBoost * 0.36);
     ctx.lineWidth = 0.85;
+    ctx.beginPath();
     for (let g = -0.5; g <= 0.5; g += 0.5) {
       const a0 = isoProject(cx, cy, rx * 0.72, ry * 0.72, -0.5, g);
       const a1 = isoProject(cx, cy, rx * 0.72, ry * 0.72, 0.5, g);
       const b0 = isoProject(cx, cy, rx * 0.72, ry * 0.72, g, -0.5);
       const c1 = isoProject(cx, cy, rx * 0.72, ry * 0.72, g, 0.5);
 
-      ctx.beginPath();
       ctx.moveTo(a0.x, a0.y);
       ctx.lineTo(a1.x, a1.y);
       ctx.moveTo(b0.x, b0.y);
       ctx.lineTo(c1.x, c1.y);
-      ctx.stroke();
     }
+    ctx.stroke();
 
     // Crisp outer edges + front vertical spine
     ctx.strokeStyle = rgba(mixRgb(accent, WHITE_RGB, activeBoost * 0.45), 0.48 + activeBoost * 0.45);
@@ -376,16 +380,20 @@ export function initIsoScanner(canvasEl) {
     const thickness = Math.max(10, rx * 0.18);
     const stackGap = Math.min(height * 0.23, rx * 0.72);
 
-    // Subtle floor projection shadow below stack
+    // Subtle floor projection shadow below stack (cached)
     const floorY = cy + stackGap + thickness + ry * 1.15;
-    const floorGlow = ctx.createRadialGradient(cx, floorY, 2, cx, floorY, rx * 1.3);
-    floorGlow.addColorStop(0, rgba(laserRgb, 0.2));
-    floorGlow.addColorStop(0.55, rgba(secondaryRgb, 0.09));
-    floorGlow.addColorStop(1, 'rgba(2, 3, 7, 0)');
+    const floorKey = `${Math.round(laserRgb[0])},${Math.round(laserRgb[1])},${Math.round(laserRgb[2])}|${Math.round(secondaryRgb[0])},${Math.round(secondaryRgb[1])},${Math.round(secondaryRgb[2])}|${Math.round(rx)}`;
+    if (!cachedFloorGlowGrad || cacheFloorGlowKey !== floorKey) {
+      cacheFloorGlowKey = floorKey;
+      cachedFloorGlowGrad = ctx.createRadialGradient(0, 0, 2, 0, 0, rx * 1.3);
+      cachedFloorGlowGrad.addColorStop(0, rgba(laserRgb, 0.2));
+      cachedFloorGlowGrad.addColorStop(0.55, rgba(secondaryRgb, 0.09));
+      cachedFloorGlowGrad.addColorStop(1, 'rgba(2, 3, 7, 0)');
+    }
     ctx.save();
     ctx.translate(cx, floorY);
     ctx.scale(1, 0.42);
-    ctx.fillStyle = floorGlow;
+    ctx.fillStyle = cachedFloorGlowGrad;
     ctx.beginPath();
     ctx.arc(0, 0, rx * 1.3, 0, TAU);
     ctx.fill();
@@ -417,6 +425,7 @@ export function initIsoScanner(canvasEl) {
   let rafId = 0;
   let lastTime = performance.now();
   let isIntersecting = true;
+  let isModalOpen = false;
   let isRunning = false;
   let sparkTimer = 0;
 
@@ -481,7 +490,7 @@ export function initIsoScanner(canvasEl) {
   }
 
   function syncLoopState() {
-    const shouldRun = isIntersecting && !document.hidden;
+    const shouldRun = isIntersecting && !document.hidden && !isModalOpen;
     if (!shouldRun) {
       isRunning = false;
       window.cancelAnimationFrame(rafId);
@@ -588,8 +597,14 @@ export function initIsoScanner(canvasEl) {
     intersectionObserver.observe(canvasEl);
   }
 
+  function handleModalState(event) {
+    isModalOpen = Boolean(event?.detail?.open);
+    syncLoopState();
+  }
+
   window.addEventListener('brand:expselect', handleExpSelect);
   window.addEventListener('brand:portalchange', handlePortalChange);
+  window.addEventListener('brand:modalstate', handleModalState);
   document.addEventListener('visibilitychange', syncLoopState);
   motionQuery.addEventListener('change', handleMotionChange);
 
@@ -606,6 +621,7 @@ export function initIsoScanner(canvasEl) {
       if (intersectionObserver) intersectionObserver.disconnect();
       window.removeEventListener('brand:expselect', handleExpSelect);
       window.removeEventListener('brand:portalchange', handlePortalChange);
+      window.removeEventListener('brand:modalstate', handleModalState);
       document.removeEventListener('visibilitychange', syncLoopState);
       motionQuery.removeEventListener('change', handleMotionChange);
     }
