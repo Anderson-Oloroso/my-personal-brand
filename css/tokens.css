@@ -1,0 +1,85 @@
+/* ==========================================================================
+   TOKENS DE DISEÑO — DARK-ONLY CYBER-RHYTHM / HUD PORTALS
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Tipografías */
+  --font-display: 'Orbitron', system-ui, sans-serif;
+  --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, monospace;
+
+  /* Superficies Base (Dark-Only) */
+  --bg-void: #06080F;
+  --bg-hud: rgba(13, 18, 32, 0.78);
+  --bg-hud-solid: #0D1220;
+  --bg-hud-elevated: rgba(19, 27, 46, 0.88);
+  --bg-hud-glass: rgba(13, 18, 32, 0.68);
+  --hud-blur: 12px;
+
+  /* Tipografía de Alto Contraste */
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+
+  /* Bordes y Líneas */
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-hud: rgba(var(--accent-primary-rgb), 0.34);
+  --border-hud-strong: rgba(var(--accent-primary-rgb), 0.72);
+
+  /* Paleta Dinámica por Portal (Default: Portal 1 — Hero / Backend) */
+  --accent-primary: #00F0FF;
+  --accent-secondary: #0066FF;
+  --accent-primary-rgb: 0, 240, 255;
+  --accent-secondary-rgb: 0, 102, 255;
+  --accent-glow: rgba(0, 240, 255, 0.35);
+
+  /* Cortes Biselados HUD */
+  --clip-hud-sm: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  --clip-hud-md: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  --clip-hud-lg: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
+
+  /* Dimensiones y Ritmo */
+  --nav-height: 72px;
+  --container-max: 1200px;
+  --ease-cyber: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-portal: 0.55s var(--ease-cyber);
+  --transition-fast: 0.22s var(--ease-cyber);
+}
+
+/* Portal 1: Hero / Backend */
+:root[data-portal="hero"] {
+  --accent-primary: #00F0FF;
+  --accent-secondary: #0066FF;
+  --accent-primary-rgb: 0, 240, 255;
+  --accent-secondary-rgb: 0, 102, 255;
+  --accent-glow: rgba(0, 240, 255, 0.35);
+}
+
+/* Portal 2: Stack / Jump Orbs */
+:root[data-portal="stack"] {
+  --accent-primary: #00FF88;
+  --accent-secondary: #FFD600;
+  --accent-primary-rgb: 0, 255, 136;
+  --accent-secondary-rgb: 255, 214, 0;
+  --accent-glow: rgba(0, 255, 136, 0.35);
+}
+
+/* Portal 3: Proyectos / DevOps */
+:root[data-portal="projects"] {
+  --accent-primary: #FF007A;
+  --accent-secondary: #7000FF;
+  --accent-primary-rgb: 255, 0, 122;
+  --accent-secondary-rgb: 112, 0, 255;
+  --accent-glow: rgba(255, 0, 122, 0.35);
+}
+
+/* Portal 4 & 5: Vida / Contacto */
+:root[data-portal="life"] {
+  --accent-primary: #FF5E00;
+  --accent-secondary: #00F0FF;
+  --accent-primary-rgb: 255, 94, 0;
+  --accent-secondary-rgb: 0, 240, 255;
+  --accent-glow: rgba(255, 94, 0, 0.35);
+}
