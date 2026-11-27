@@ -13,13 +13,13 @@
   /* Superficies Obsidiana Profunda (Dark-Only) */
   --bg-void: #020307;
   --bg-deep: #04060D;
-  --bg-surface: rgba(7, 10, 19, 0.80);
-  --bg-surface-elevated: rgba(12, 16, 30, 0.90);
+  --bg-surface: rgba(8, 12, 22, 0.90);
+  --bg-surface-elevated: rgba(12, 17, 32, 0.94);
   --bg-hud: var(--bg-surface);
   --bg-hud-solid: var(--bg-deep);
   --bg-hud-elevated: var(--bg-surface-elevated);
-  --bg-hud-glass: rgba(7, 10, 19, 0.65);
-  --hud-blur: 20px;
+  --bg-hud-glass: rgba(7, 10, 19, 0.72);
+  --hud-blur: 8px;
 
   /* Tipografía de Alto Contraste */
   --text-primary: #F8FAFC;

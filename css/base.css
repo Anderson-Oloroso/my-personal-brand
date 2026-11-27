@@ -149,15 +149,13 @@ textarea {
   border: 0;
 }
 
-/* Orbs Ambientales Difusos (blur 140px, deriva orgánica continua) */
+/* Orbs Ambientales Difusos (gradiente radial suave acelerado por GPU, sin blur costoso) */
 .ambient-orb {
   position: fixed;
   border-radius: 50%;
   pointer-events: none;
   z-index: 0;
-  filter: blur(140px);
-  -webkit-filter: blur(140px);
-  will-change: transform, opacity;
+  will-change: transform;
   transition: background var(--transition-portal);
 }
 
@@ -168,8 +166,9 @@ textarea {
   height: clamp(320px, 42vw, 620px);
   background: radial-gradient(
     circle,
-    rgba(var(--accent-primary-rgb), 0.16) 0%,
-    rgba(var(--accent-primary-rgb), 0.04) 55%,
+    rgba(var(--accent-primary-rgb), 0.14) 0%,
+    rgba(var(--accent-primary-rgb), 0.06) 35%,
+    rgba(var(--accent-primary-rgb), 0.015) 68%,
     transparent 76%
   );
   animation: orb-drift-primary 22s ease-in-out infinite alternate;
@@ -182,8 +181,9 @@ textarea {
   height: clamp(300px, 38vw, 560px);
   background: radial-gradient(
     circle,
-    rgba(var(--accent-secondary-rgb), 0.15) 0%,
-    rgba(var(--accent-secondary-rgb), 0.04) 55%,
+    rgba(var(--accent-secondary-rgb), 0.14) 0%,
+    rgba(var(--accent-secondary-rgb), 0.06) 35%,
+    rgba(var(--accent-secondary-rgb), 0.015) 68%,
     transparent 76%
   );
   animation: orb-drift-secondary 26s ease-in-out infinite alternate;
@@ -192,36 +192,29 @@ textarea {
 @keyframes orb-drift-primary {
   0% {
     transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.85;
   }
   50% {
     transform: translate3d(4vw, 6vh, 0) scale(1.08);
-    opacity: 1;
   }
   100% {
     transform: translate3d(-2vw, 10vh, 0) scale(0.95);
-    opacity: 0.78;
   }
 }
 
 @keyframes orb-drift-secondary {
   0% {
     transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.80;
   }
   50% {
     transform: translate3d(-5vw, -5vh, 0) scale(1.1);
-    opacity: 0.96;
   }
   100% {
     transform: translate3d(3vw, -9vh, 0) scale(0.92);
-    opacity: 0.75;
   }
 }
 
-/* Motores Canvas de Fondo 60 FPS */
-#cyber-canvas,
-#dataflow-canvas {
+/* Motor Canvas Unificado de Fondo 60 FPS */
+#cyber-canvas {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -270,6 +263,7 @@ main,
 [data-reveal].is-revealed {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
 }
 
 /* Respeto Estricto a Preferencia de Movimiento Reducido */

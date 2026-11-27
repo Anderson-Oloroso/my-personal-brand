@@ -1,6 +1,6 @@
 # Henrik Anderson Oloroso García — Personal Brand & Orbital HUD Portfolio
 
-> Portafolio profesional y marca personal de **Henrik Anderson Oloroso García (`Anderson-Oloroso`)**, construido con HTML5 semántico, CSS3 moderno (tokens dinámicos por 6 portales, negro abisal `#020307`, Glassmorphism HUD con `backdrop-filter: blur(20px)`, `clip-path` biselado) y Vanilla JavaScript ES Modules con motores `<canvas>` 2D/3D volumétricos a 60 FPS en modo **Dark-Only**.
+> Portafolio profesional y marca personal de **Henrik Anderson Oloroso García (`Anderson-Oloroso`)**, construido con HTML5 semántico, CSS3 moderno (tokens dinámicos por 6 portales, negro abisal `#020307`, Glassmorphism HUD con gradientes especulares optimizados en GPU, `clip-path` biselado) y Vanilla JavaScript ES Modules con motor `<canvas>` unificado a 60 FPS en modo **Dark-Only**.
 
 ---
 
@@ -13,18 +13,17 @@ Presentar el perfil ejecutivo y técnico en **Backend (Node.js/Express), Bases d
 ## Tecnologías & Motores Visuales
 
 - **HTML5 Semántico:** jerarquía única de `<h1>`, metadatos OpenGraph completos y 6 Portales HUD (`Hero`, `Perfil`, `Experiencia`, `Ecosistema`, `Proyectos`, `Vida & Contacto`).
-- **CSS3 Moderno (Dark-Only `#020307`):** Custom Properties dinámicas mutando entre 6 paletas de Portal, orbes volumétricos difuminados (`blur(140px)`), reflejo especular reactivo al cursor, Tríptico Holográfico con perspectiva 3D y anillo radial *Orblyss*.
+- **CSS3 Moderno (Dark-Only `#020307`):** Custom Properties dinámicas mutando entre 6 paletas de Portal, orbes ambientales por gradiente radial sin filtros costosos de CPU/GPU, pausa automática de animaciones CSS fuera de viewport (`.is-in-view`), barra `scaleX()` en compositor GPU, Tríptico Holográfico con perspectiva 3D y anillo radial *Orblyss*.
 - **Motores `<canvas>` 60 FPS (`js/engine/`):**
-  - `canvas-world.js`: Cuadrícula en perspectiva infinita + polvo espacial con paralaje + cubo con físicas parabólicas y salto predictivo.
-  - `holo-core.js`: Cristal 3D volumétrico sombreado con algoritmo del pintor, núcleo de plasma y doble anillo giroscópico orbital.
-  - `dataflow-wave.js`: Espectro de telemetría multi-armónico con pulsos de datos en tiempo real.
+  - `canvas-world.js`: Canvas unificado de fondo con DPR adaptativo, cuadrícula en perspectiva infinita, polvo con sprites cacheados y cubo con físicas parabólicas + salto predictivo.
+  - `dataflow-wave.js`: Capa de flujo de telemetría multi-armónico (`createDataFlowLayer`) con buffers tipados `Float32Array` y pulsos de datos integrados en `#cyber-canvas`.
+  - `holo-core.js`: Cristal 3D volumétrico sombreado con algoritmo del pintor, rotaciones precomputadas, núcleo de plasma y doble anillo giroscópico orbital.
   - `iso-scanner.js`: Pila isométrica 3D de 3 capas arquitectónicas con plano láser volumétrico reactivo al rol seleccionado.
   - `audio-synth.js`: Sintetizador opt-in (`SFX: OFF` por defecto) con Web Audio API.
 - **Módulos UI Interactivo (`js/ui/`):**
-  - `portal-observer.js`: Barra de sincronización continua (`0%–100%`), `IntersectionObserver` por portales y *scroll reveal*.
-  - `jump-orbs.js`: Medidores SVG circulares, filtros por dominio y *Jump Orbs* concéntricos con ondas expansivas.
+  - `portal-observer.js`: Barra de sincronización continua (`0%–100%` vía `scaleX`), `IntersectionObserver` por portales, activación de `.is-in-view` y *scroll reveal*.
+  - `jump-orbs.js`: Medidores SVG circulares, filtros por dominio y *Jump Orbs* concéntricos con ondas expansivas bajo demanda.
   - `projects-showcase.js`: **Tríptico Holográfico Interactivo**, Matriz de **14 Sectores (repositorios reales de GitHub)** y modal técnico de arquitectura.
-  - `github-chart.js`: Gráfica SVG interactiva de líneas con las **2,419 contribuciones** mensuales reales en GitHub.
   - `orblyss-life.js`: Anillo radial cromático de 8 intereses personales con galería modal fotográfica.
 - **Internacionalización:** Soporte bilingüe completo (`ES` / `EN`) persistente en `localStorage`.
 
@@ -55,16 +54,16 @@ my-personal-brand/
 └── js/
     ├── main.js                 # Orquestador ESM principal
     ├── data/
-    │   ├── portfolio-data.js   # Perfil, 3 experiencias, 18 skills, 14 repos GitHub y 8 hobbies
+    │   ├── portfolio-data.js   # Perfil, 2 experiencias, 18 skills, 14 repos GitHub y 8 hobbies
     │   └── i18n.js             # Traducción ES / EN
     ├── engine/
-    │   ├── canvas-world.js     # Perspectiva infinita + cubo con físicas 60 FPS
+    │   ├── canvas-world.js     # Canvas unificado con DPR adaptativo + cubo con físicas 60 FPS
     │   ├── holo-core.js        # Cristal volumétrico 3D + anillos orbitales
-    │   ├── dataflow-wave.js    # Onda armónica de telemetría en vivo
+    │   ├── dataflow-wave.js    # Capa de onda armónica integrada en #cyber-canvas
     │   ├── iso-scanner.js      # Stack isométrico 3D con láser volumétrico
     │   └── audio-synth.js      # Web Audio API opt-in (hover, click, orb, portal, switch)
     └── ui/
-        ├── portal-observer.js  # Progreso 0-100%, mutación de portales y reflejo especular
+        ├── portal-observer.js  # Progreso scaleX, mutación de portales, .is-in-view y reflejo
         ├── jump-orbs.js        # Medidores SVG y Jump Orbs interactivos
         ├── projects-showcase.js# Tríptico Holográfico, Matriz 14 Sectores y Modal Técnico
         └── orblyss-life.js     # Anillo radial cromático de 8 intereses + fotos reales
@@ -96,6 +95,8 @@ Abrir luego `http://localhost:8095` en el navegador.
 - `feat/fase-2-canvas-world` — Motor `<canvas>` 2D de perspectiva y cubo con físicas.
 - `fix/svg-banner-labels` y `fix/responsive-header-and-icons` — Ajustes de banners SVG y responsividad del header.
 - `feat/mature-orbital-redesign` — Rediseño negro abisal `#020307`, motores volumétricos 3D (`holo-core`, `dataflow-wave`, `iso-scanner`), `Jump Orbs`, `Tríptico Holográfico` (14 repositorios), anillo `Orblyss` y audio Web Audio API opt-in.
+- `fix/fps-optimization-and-cleanup` — Consolidación a canvas único, eliminación de blurs costosos de GPU, pausa por viewport/modal, eliminación de `Disponible` y retiro de gráfica GitHub hacia el perfil `Anderson-Oloroso`.
+- `release/v1.0.0` y `release/v1.1.0` — Cortes de lanzamiento versionados.
 
 ---
 

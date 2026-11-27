@@ -132,8 +132,9 @@ export function initJumpOrbs(initialLang = 'es') {
   function triggerShockwave(btnEl) {
     if (!btnEl) return;
     btnEl.classList.remove('is-pulsing');
-    void btnEl.offsetWidth;
-    btnEl.classList.add('is-pulsing');
+    window.requestAnimationFrame(() => {
+      btnEl.classList.add('is-pulsing');
+    });
   }
 
   function renderOrbs() {
