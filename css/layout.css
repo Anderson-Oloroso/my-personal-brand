@@ -742,13 +742,11 @@
     align-items: stretch;
     gap: 6px;
     padding: 16px;
-    background: rgba(4, 6, 13, 0.96);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border-bottom: 1px solid var(--border-hud);
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.72);
+    background: rgba(4, 6, 13, 0.98);
+    border-bottom: 1px solid var(--border-hud-strong);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.85);
     display: none;
-    z-index: 59;
+    z-index: 65;
   }
 
   .hud-nav-links.is-open,
