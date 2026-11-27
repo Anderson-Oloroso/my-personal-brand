@@ -83,9 +83,9 @@ function renderProjects(lang) {
         <article class="hud-card project-card${featuredClass}">
           <div class="project-banner">
             <img src="${escapeHtml(project.image)}" alt="${escapeHtml(title)}" loading="lazy">
-            <span class="project-badge">${escapeHtml(project.badge)}</span>
           </div>
           <div class="project-body">
+            <span class="project-badge">${escapeHtml(project.badge)}</span>
             <h3 class="project-title">${escapeHtml(title)}</h3>
             <p class="project-summary">${escapeHtml(summary)}</p>
             <div class="tag-row">${tags}</div>
