@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <defs>
+    <linearGradient id="bg-ts" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06080F"/>
+      <stop offset="100%" stop-color="#190B24"/>
+    </linearGradient>
+    <pattern id="grid-ts" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#FF007A" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="420" fill="url(#bg-ts)"/>
+  <rect width="800" height="420" fill="url(#grid-ts)"/>
+  <g stroke="#FF007A" stroke-width="2" fill="none" opacity="0.65">
+    <path d="M120 200 H260 L300 150 H480 L520 200 H670"/>
+    <path d="M300 200 L340 255 H500 L540 200" stroke="#00F0FF" stroke-dasharray="6 4"/>
+  </g>
+  <g fill="#0D1220" stroke-width="2">
+    <rect x="85" y="170" width="110" height="60" rx="4" stroke="#00F0FF"/>
+    <rect x="315" y="120" width="145" height="60" rx="4" stroke="#FF007A"/>
+    <rect x="315" y="225" width="145" height="60" rx="4" stroke="#00FF88"/>
+    <rect x="575" y="170" width="135" height="60" rx="4" stroke="#7000FF"/>
+  </g>
+  <text x="140" y="205" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="13" font-weight="700">N8N FLOW</text>
+  <text x="387" y="155" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="13" font-weight="700">GEMINI LLM</text>
+  <text x="387" y="260" text-anchor="middle" fill="#00FF88" font-family="monospace" font-size="13" font-weight="700">QDRANT RAG</text>
+  <text x="642" y="205" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="13" font-weight="700">MONGODB</text>
+  <rect x="40" y="34" width="215" height="28" fill="#0D1220" stroke="#FF007A" stroke-opacity="0.55"/>
+  <text x="54" y="53" fill="#FF007A" font-family="monospace" font-size="13" font-weight="700" letter-spacing="2">AGENT RAG // SYSTEM</text>
+  <text x="40" y="366" fill="#F8FAFC" font-family="sans-serif" font-size="34" font-weight="700" letter-spacing="2">TESSA AI</text>
+  <text x="40" y="392" fill="#94A3B8" font-family="monospace" font-size="14">GUARDED SYSTEM PROMPT · VECTOR CATALOG · MEMORY</text>
+</svg>
