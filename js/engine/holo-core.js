@@ -500,12 +500,16 @@ export function initHoloCore(canvasEl, coordsEl) {
     if (width <= 0 || height <= 0) return;
     ctx.clearRect(0, 0, width, height);
 
+    const isWide = width >= 960;
     const minDim = Math.min(width, height);
-    const centerX = width * 0.5;
-    const centerY = height * 0.45;
-    const radius = minDim * 0.25;
+    const centerX = isWide ? width * 0.74 : width * 0.5;
+    const centerY = isWide ? height * 0.45 : height * 0.40;
+    const radius = isWide ? Math.min(width * 0.19, height * 0.27) : minDim * 0.24;
     const fov = minDim * 2.1;
     const pulse = 0.5 + 0.5 * Math.sin(elapsed * 2.4);
+
+    ctx.save();
+    ctx.globalAlpha = isWide ? 0.92 : 0.42;
 
     // Subtle ambient aura behind crystal
     const ambient = ctx.createRadialGradient(centerX, centerY, 4, centerX, centerY, radius * 2.1);
@@ -603,6 +607,8 @@ export function initHoloCore(canvasEl, coordsEl) {
     for (let i = 0; i < ringDatas.length; i += 1) {
       drawOrbitalLayer(ringDatas[i], true);
     }
+
+    ctx.restore();
   }
 
   let rafId = 0;
@@ -666,8 +672,10 @@ export function initHoloCore(canvasEl, coordsEl) {
     }
   }
 
+  const pointerTarget = canvasEl.closest('#hero') || canvasEl;
+
   function updatePointerFromEvent(event) {
-    const rect = canvasEl.getBoundingClientRect();
+    const rect = pointerTarget.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     const nx = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2));
     const ny = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - 0.5) * 2));
@@ -775,10 +783,10 @@ export function initHoloCore(canvasEl, coordsEl) {
     intersectionObserver.observe(canvasEl);
   }
 
-  canvasEl.addEventListener('pointermove', updatePointerFromEvent, { passive: true });
+  pointerTarget.addEventListener('pointermove', updatePointerFromEvent, { passive: true });
+  pointerTarget.addEventListener('pointerleave', handlePointerLeave, { passive: true });
   canvasEl.addEventListener('pointerdown', handlePointerDown, { passive: true });
   window.addEventListener('pointerup', handlePointerUp, { passive: true });
-  canvasEl.addEventListener('pointerleave', handlePointerLeave, { passive: true });
   window.addEventListener('brand:portalchange', handlePortalChange);
   document.addEventListener('visibilitychange', syncLoopState);
   motionQuery.addEventListener('change', handleMotionChange);
@@ -794,10 +802,10 @@ export function initHoloCore(canvasEl, coordsEl) {
       if (resizeObserver) resizeObserver.disconnect();
       else window.removeEventListener('resize', resize);
       if (intersectionObserver) intersectionObserver.disconnect();
-      canvasEl.removeEventListener('pointermove', updatePointerFromEvent);
+      pointerTarget.removeEventListener('pointermove', updatePointerFromEvent);
+      pointerTarget.removeEventListener('pointerleave', handlePointerLeave);
       canvasEl.removeEventListener('pointerdown', handlePointerDown);
       window.removeEventListener('pointerup', handlePointerUp);
-      canvasEl.removeEventListener('pointerleave', handlePointerLeave);
       window.removeEventListener('brand:portalchange', handlePortalChange);
       document.removeEventListener('visibilitychange', syncLoopState);
       motionQuery.removeEventListener('change', handleMotionChange);

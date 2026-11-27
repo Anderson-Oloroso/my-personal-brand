@@ -25,8 +25,6 @@ export const TRANSLATIONS = {
     heroSummary: PORTFOLIO_DATA.profile.summaryEs,
     btnExploreProjects: 'Explorar Proyectos',
     btnDownloadCv: 'Descargar CV',
-    holoTitle: 'NÚCLEO HOLOGRÁFICO // 3D WIREFRAME',
-    holoSubtitle: 'ARRASTRA O DESPLAZA PARA ROTAR',
     pillar1Title: 'APIs REST & Capas ESM',
     pillar1Desc:
       'Arquitecturas modulares en Node.js y Express con validación de frontera, JWT y manejo centralizado de errores.',
@@ -37,8 +35,8 @@ export const TRANSLATIONS = {
     pillar3Desc:
       'Stacks reproducibles con Docker Compose, automatización n8n y protección defensiva contra abusos.',
 
-    profileDivider: '// PORTAL 01 · IDENTIDAD & TELEMETRÍA',
-    profileTitle: 'Perfil de Ingeniería',
+    profileDivider: '// PORTAL 01 · IDENTIDAD & PERFIL',
+    profileTitle: 'Perfil Profesional',
     profileDesc:
       'Trayectoria técnica orientada a sistemas backend confiables, bases de datos bien modeladas e IA fundamentada.',
     profileBio: PORTFOLIO_DATA.profile.bioEs,
@@ -46,7 +44,6 @@ export const TRANSLATIONS = {
     profileLocationValue: PORTFOLIO_DATA.profile.locationEs,
     profileEnglishLabel: 'Inglés Técnico',
     profileReposLabel: 'Repositorios GitHub',
-    dataflowLabel: 'FLUJO DE DATOS EN TIEMPO REAL',
 
     expDivider: '// PORTAL 02 · TRAYECTORIA OPERATIVA',
     expTitle: 'Experiencia Laboral',
@@ -94,16 +91,19 @@ export const TRANSLATIONS = {
       'Disciplina física, estrategia en equipo y espacios de claridad mental que sostienen mi ritmo técnico.',
     orblyssCoreTitle: 'ORBLYSS',
     orblyssCoreSubtitle: 'BALANCE HUMANO',
-    orblyssHint: 'Selecciona un satélite para sintonizar la escena',
+    orblyssHint: 'Pasa el cursor sobre un icono para identificarlo · Haz clic para abrir su galería',
+    lifeModalPrev: 'Anterior',
+    lifeModalNext: 'Siguiente',
 
     contactDivider: '// PORTAL 06 · CANALES DIRECTOS',
     contactTitle: 'Contacto & Colaboración',
     contactDesc:
-      'Abierto a posiciones Backend, Datos, DevOps o Ciberseguridad, y proyectos de ingeniería a medida.',
+      'Abierto a posiciones Backend, Datos, DevOps o Ciberseguridad, y desarrollo de software a medida.',
     contactEmailLabel: 'Correo Directo',
     contactCvLabel: 'Currículum Vitae',
     contactCvValue: 'Descargar PDF Actualizado',
-    footerRole: 'Henrik Anderson Oloroso García · HTML5, CSS3 Dark-Only & Vanilla JS ESM'
+    footerLocation: '© 2026 · Ciudad de Guatemala',
+    footerTop: '↑ Inicio'
   },
   en: {
     skipToMain: 'Skip to main content',
@@ -123,8 +123,6 @@ export const TRANSLATIONS = {
     heroSummary: PORTFOLIO_DATA.profile.summaryEn,
     btnExploreProjects: 'Explore Projects',
     btnDownloadCv: 'Download CV',
-    holoTitle: 'HOLOGRAPHIC CORE // 3D WIREFRAME',
-    holoSubtitle: 'DRAG OR SCROLL TO ROTATE',
     pillar1Title: 'REST APIs & ESM Layers',
     pillar1Desc:
       'Modular Node.js and Express architectures with boundary validation, JWT auth, and centralized error handling.',
@@ -135,8 +133,8 @@ export const TRANSLATIONS = {
     pillar3Desc:
       'Reproducible Docker Compose stacks, n8n workflow automation, and defensive rate-limit protection.',
 
-    profileDivider: '// PORTAL 01 · IDENTITY & TELEMETRY',
-    profileTitle: 'Engineering Profile',
+    profileDivider: '// PORTAL 01 · IDENTITY & PROFILE',
+    profileTitle: 'Professional Profile',
     profileDesc:
       'Technical background focused on dependable backend systems, normalized databases, and grounded AI.',
     profileBio: PORTFOLIO_DATA.profile.bioEn,
@@ -144,12 +142,11 @@ export const TRANSLATIONS = {
     profileLocationValue: PORTFOLIO_DATA.profile.locationEn,
     profileEnglishLabel: 'Technical English',
     profileReposLabel: 'GitHub Repositories',
-    dataflowLabel: 'REAL-TIME DATAFLOW WAVE',
 
     expDivider: '// PORTAL 02 · FIELD EXPERIENCE',
     expTitle: 'Work Experience',
     expDesc:
-      'Hands-on backend engineering, real-time data architecture, and agile team leadership.',
+      'Hands-on backend development, real-time data architecture, and agile team leadership.',
     expInspectorLabel: 'ISOMETRIC LAYER INSPECTOR',
     expSelectPrompt: 'Select an experience role to inspect its layer stack',
 
@@ -167,7 +164,7 @@ export const TRANSLATIONS = {
     projectsDivider: '// PORTAL 04 · HOLOGRAPHIC COMMAND DECK',
     projectsTitle: 'Featured Projects (14)',
     projectsDesc:
-      'Real engineering solutions from GitHub: REST APIs, RAG pipelines, applied cryptography, and SQL.',
+      'Real software solutions from GitHub: REST APIs, RAG pipelines, applied cryptography, and SQL.',
     projFilterAll: 'All (14)',
     projFilterBackend: 'Backend',
     projFilterDatabases: 'Databases',
@@ -189,19 +186,22 @@ export const TRANSLATIONS = {
     lifeDivider: '// PORTAL 05 · ORBLYSS CORE',
     lifeTitle: 'Life Outside Code',
     lifeDesc:
-      'Physical discipline, team strategy, and mental clarity routines that fuel consistent engineering.',
+      'Physical discipline, team strategy, and mental clarity routines that sustain my technical rhythm.',
     orblyssCoreTitle: 'ORBLYSS',
     orblyssCoreSubtitle: 'HUMAN BALANCE',
-    orblyssHint: 'Select a satellite to tune into the scene',
+    orblyssHint: 'Hover any orbiting icon to identify it · Click to open its photo showcase',
+    lifeModalPrev: 'Previous',
+    lifeModalNext: 'Next',
 
     contactDivider: '// PORTAL 06 · DIRECT CHANNELS',
     contactTitle: 'Contact & Collaboration',
     contactDesc:
-      'Open to Backend, Data, DevOps, or Cybersecurity roles and custom software engineering projects.',
+      'Open to Backend, Data, DevOps, or Cybersecurity roles and custom software development projects.',
     contactEmailLabel: 'Direct Email',
     contactCvLabel: 'Resume / CV',
     contactCvValue: 'Download Updated PDF',
-    footerRole: 'Henrik Anderson Oloroso García · HTML5, Dark-Only CSS3 & Vanilla JS ESM'
+    footerLocation: '© 2026 · Guatemala City',
+    footerTop: '↑ Top'
   }
 };
 

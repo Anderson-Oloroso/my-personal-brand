@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NÚCLEO ORBLYSS — VIDA FUERA DEL CÓDIGO (ANILLO RADIAL + ESCENA FOTOGRÁFICA)
+   NÚCLEO ORBLYSS — ÓRBITA ROTATORIA, TOOLTIP EN HOVER Y MODAL FOTOGRÁFICO
    ========================================================================== */
 
 import { PORTFOLIO_DATA } from '../data/portfolio-data.js';
@@ -31,17 +31,72 @@ function describeArc(cx, cy, radius, startAngle, endAngle) {
 
 export function initOrblyssLife(initialLang = 'es') {
   const ringEl = document.getElementById('orblyss-ring');
-  const stageEl = document.getElementById('life-photo-stage');
-  const photoImgEl = document.getElementById('life-photo-img') || stageEl?.querySelector('img');
-  const tagEl = document.getElementById('life-tag');
-  const titleEl = document.getElementById('life-title');
-  const descEl = document.getElementById('life-desc');
+  const modalEl = document.getElementById('life-modal');
+  const modalCloseBtn = document.getElementById('life-modal-close');
+  const modalImgEl = document.getElementById('life-modal-img');
+  const modalTagEl = document.getElementById('life-modal-tag');
+  const modalTitleEl = document.getElementById('life-modal-title');
+  const modalDescEl = document.getElementById('life-modal-desc');
+  const modalIndexEl = document.getElementById('life-modal-index');
+  const modalPrevBtn = document.getElementById('life-modal-prev');
+  const modalNextBtn = document.getElementById('life-modal-next');
 
-  if (!ringEl || !stageEl) return null;
+  if (!ringEl) return null;
 
   const hobbies = PORTFOLIO_DATA.hobbies;
   let currentLang = initialLang === 'en' ? 'en' : 'es';
   let activeIndex = 0;
+  let isModalOpen = false;
+  let lastFocusedEl = null;
+
+  function syncCoreDisplay() {
+    const hobby = hobbies[activeIndex];
+    if (!hobby) return;
+    const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.es;
+    const total = hobbies.length;
+    const label = currentLang === 'en' ? hobby.labelEn : hobby.labelEs;
+
+    const coreEl = document.getElementById('orblyss-core');
+    if (coreEl) {
+      coreEl.style.setProperty('--core-color', hobby.color);
+      const glyphEl = coreEl.querySelector('.orblyss-core-glyph');
+      const indexEl = coreEl.querySelector('.orblyss-core-index');
+      const labelEl = coreEl.querySelector('.orblyss-core-label');
+      const subEl = coreEl.querySelector('.orblyss-core-sub');
+      if (glyphEl) glyphEl.innerHTML = hobby.glyphSvg;
+      if (indexEl) indexEl.textContent = `0${activeIndex + 1} / 0${total}`;
+      if (labelEl) labelEl.textContent = label;
+      if (subEl) subEl.textContent = dict.orblyssCoreTitle;
+    }
+
+    const svgRadius = 152;
+    const step = 360 / total;
+    const tetherEnd = polarToCartesian(200, 200, svgRadius, activeIndex * step);
+    const tetherEl = document.getElementById('orblyss-tether');
+    const tetherDotEl = document.getElementById('orblyss-tether-dot');
+    if (tetherEl) {
+      tetherEl.setAttribute('x2', tetherEnd.x.toFixed(2));
+      tetherEl.setAttribute('y2', tetherEnd.y.toFixed(2));
+      tetherEl.setAttribute('stroke', hobby.color);
+    }
+    if (tetherDotEl) {
+      tetherDotEl.setAttribute('cx', tetherEnd.x.toFixed(2));
+      tetherDotEl.setAttribute('cy', tetherEnd.y.toFixed(2));
+      tetherDotEl.setAttribute('fill', hobby.color);
+    }
+
+    ringEl.querySelectorAll('.orb-satellite').forEach((btn, idx) => {
+      const match = idx === activeIndex;
+      btn.classList.toggle('is-active', match);
+      btn.setAttribute('aria-pressed', String(match));
+    });
+
+    ringEl.querySelectorAll('.orblyss-arc').forEach((arc, idx) => {
+      const match = idx === activeIndex;
+      arc.setAttribute('stroke-width', match ? '7' : '4');
+      arc.setAttribute('stroke-opacity', match ? '0.96' : '0.36');
+    });
+  }
 
   function renderRing() {
     const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.es;
@@ -50,8 +105,7 @@ export function initOrblyssLife(initialLang = 'es') {
     const gap = 8;
     const svgRadius = 152;
     const activeHobby = hobbies[activeIndex];
-    const activeAngle = activeIndex * step;
-    const tetherEnd = polarToCartesian(200, 200, svgRadius, activeAngle);
+    const tetherEnd = polarToCartesian(200, 200, svgRadius, activeIndex * step);
 
     const arcsMarkup = hobbies
       .map((hobby, idx) => {
@@ -60,12 +114,13 @@ export function initOrblyssLife(initialLang = 'es') {
         const isActive = idx === activeIndex;
         return `
           <path
+            class="orblyss-arc"
             d="${describeArc(200, 200, svgRadius, start, end)}"
             fill="none"
             stroke="${escapeHtml(hobby.color)}"
             stroke-width="${isActive ? 7 : 4}"
             stroke-linecap="round"
-            stroke-opacity="${isActive ? '0.95' : '0.35'}"
+            stroke-opacity="${isActive ? '0.96' : '0.36'}"
           />
         `;
       })
@@ -87,10 +142,12 @@ export function initOrblyssLife(initialLang = 'es') {
             data-hobby-index="${idx}"
             aria-pressed="${isActive}"
             aria-label="${escapeHtml(label)}"
-            title="${escapeHtml(label)}"
             style="left: ${pctX.toFixed(2)}%; top: ${pctY.toFixed(2)}%; --sat-color: ${escapeHtml(hobby.color)};"
           >
-            <span class="orb-satellite-glyph">${hobby.glyphSvg}</span>
+            <span class="orb-satellite-inner">
+              <span class="orb-satellite-glyph">${hobby.glyphSvg}</span>
+              <span class="orb-tooltip font-mono" role="tooltip">${escapeHtml(label)}</span>
+            </span>
           </button>
         `;
       })
@@ -99,33 +156,37 @@ export function initOrblyssLife(initialLang = 'es') {
     const activeLabel = currentLang === 'en' ? activeHobby.labelEn : activeHobby.labelEs;
 
     ringEl.innerHTML = `
-      <svg class="orblyss-svg" viewBox="0 0 400 400" aria-hidden="true">
-        <defs>
-          <filter id="orblyss-glow">
-            <feGaussianBlur stdDeviation="3.5" result="blur"/>
-            <feMerge>
-              <feMergeNode in="blur"/>
-              <feMergeNode in="SourceGraphic"/>
-            </feMerge>
-          </filter>
-        </defs>
-        <circle cx="200" cy="200" r="152" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="1"/>
-        <circle cx="200" cy="200" r="106" fill="none" stroke="rgba(148,163,184,0.12)" stroke-dasharray="4 6" stroke-width="1"/>
-        ${arcsMarkup}
-        <line
-          id="orblyss-tether"
-          class="orblyss-tether"
-          x1="200"
-          y1="200"
-          x2="${tetherEnd.x.toFixed(2)}"
-          y2="${tetherEnd.y.toFixed(2)}"
-          stroke="${escapeHtml(activeHobby.color)}"
-          stroke-width="2.5"
-          stroke-linecap="round"
-          filter="url(#orblyss-glow)"
-        />
-        <circle cx="${tetherEnd.x.toFixed(2)}" cy="${tetherEnd.y.toFixed(2)}" r="5" fill="${escapeHtml(activeHobby.color)}" />
-      </svg>
+      <div class="orblyss-orbit-track">
+        <svg class="orblyss-svg" viewBox="0 0 400 400" aria-hidden="true">
+          <defs>
+            <filter id="orblyss-glow">
+              <feGaussianBlur stdDeviation="3.5" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <circle cx="200" cy="200" r="152" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="1"/>
+          <circle cx="200" cy="200" r="106" fill="none" stroke="rgba(148,163,184,0.14)" stroke-dasharray="4 6" stroke-width="1"/>
+          ${arcsMarkup}
+          <line
+            id="orblyss-tether"
+            class="orblyss-tether"
+            x1="200"
+            y1="200"
+            x2="${tetherEnd.x.toFixed(2)}"
+            y2="${tetherEnd.y.toFixed(2)}"
+            stroke="${escapeHtml(activeHobby.color)}"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            filter="url(#orblyss-glow)"
+          />
+          <circle id="orblyss-tether-dot" cx="${tetherEnd.x.toFixed(2)}" cy="${tetherEnd.y.toFixed(2)}" r="5" fill="${escapeHtml(activeHobby.color)}" />
+        </svg>
+
+        ${satellitesMarkup}
+      </div>
 
       <div class="orblyss-core" id="orblyss-core" style="--core-color: ${escapeHtml(activeHobby.color)};">
         <span class="orblyss-core-glyph">${activeHobby.glyphSvg}</span>
@@ -133,68 +194,123 @@ export function initOrblyssLife(initialLang = 'es') {
         <strong class="orblyss-core-label">${escapeHtml(activeLabel)}</strong>
         <span class="orblyss-core-sub font-mono">${escapeHtml(dict.orblyssCoreTitle)}</span>
       </div>
-
-      ${satellitesMarkup}
     `;
   }
 
-  function updatePhotoStage(animate = true) {
+  function populateLifeModal() {
     const hobby = hobbies[activeIndex];
-    if (!hobby) return;
-
+    if (!modalEl || !hobby) return;
+    const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.es;
     const label = currentLang === 'en' ? hobby.labelEn : hobby.labelEs;
     const tag = currentLang === 'en' ? hobby.tagEn : hobby.tagEs;
     const story = currentLang === 'en' ? hobby.storyEn : hobby.storyEs;
 
-    stageEl.style.setProperty('--life-color', hobby.color);
-
-    if (animate) {
-      stageEl.classList.remove('is-transitioning');
-      void stageEl.offsetWidth;
-      stageEl.classList.add('is-transitioning');
+    modalEl.style.setProperty('--life-color', hobby.color);
+    if (modalImgEl) {
+      modalImgEl.src = hobby.image;
+      modalImgEl.alt = label;
     }
-
-    if (photoImgEl) {
-      photoImgEl.src = hobby.image;
-      photoImgEl.alt = label;
-    }
-    if (tagEl) {
-      tagEl.textContent = tag;
-    }
-    if (titleEl) {
-      titleEl.textContent = label;
-    }
-    if (descEl) {
-      descEl.textContent = story;
-    }
+    if (modalTagEl) modalTagEl.textContent = tag;
+    if (modalTitleEl) modalTitleEl.textContent = label;
+    if (modalDescEl) modalDescEl.textContent = story;
+    if (modalIndexEl) modalIndexEl.textContent = `0${activeIndex + 1} / 0${hobbies.length}`;
+    if (modalPrevBtn) modalPrevBtn.textContent = `← ${dict.lifeModalPrev}`;
+    if (modalNextBtn) modalNextBtn.textContent = `${dict.lifeModalNext} →`;
+    if (modalCloseBtn) modalCloseBtn.textContent = dict.modalCloseLabel;
   }
 
-  function renderAll(lang = currentLang, animatePhoto = false) {
-    currentLang = lang === 'en' ? 'en' : 'es';
-    renderRing();
-    updatePhotoStage(animatePhoto);
+  function openLifeModal(index) {
+    if (!modalEl) return;
+    activeIndex = ((index % hobbies.length) + hobbies.length) % hobbies.length;
+    syncCoreDisplay();
+    populateLifeModal();
+
+    lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    isModalOpen = true;
+    modalEl.hidden = false;
+    modalEl.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    modalCloseBtn?.focus();
+    window.dispatchEvent(new CustomEvent('brand:sfx', { detail: { type: 'orb', id: hobbies[activeIndex]?.id } }));
   }
+
+  function closeLifeModal() {
+    if (!modalEl || !isModalOpen) return;
+    isModalOpen = false;
+    modalEl.classList.remove('is-open');
+    modalEl.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocusedEl) {
+      lastFocusedEl.focus();
+      lastFocusedEl = null;
+    }
+    window.dispatchEvent(new CustomEvent('brand:sfx', { detail: { type: 'modal-close' } }));
+  }
+
+  function stepLifeModal(delta) {
+    activeIndex = (activeIndex + delta + hobbies.length) % hobbies.length;
+    syncCoreDisplay();
+    populateLifeModal();
+    window.dispatchEvent(new CustomEvent('brand:sfx', { detail: { type: 'orb', id: hobbies[activeIndex]?.id } }));
+  }
+
+  ringEl.addEventListener('pointerover', (event) => {
+    const sat = event.target instanceof Element ? event.target.closest('[data-hobby-index]') : null;
+    if (!sat) return;
+    const idx = Number.parseInt(sat.getAttribute('data-hobby-index') || '0', 10);
+    if (!Number.isFinite(idx) || idx === activeIndex) return;
+    activeIndex = idx;
+    syncCoreDisplay();
+  });
+
+  ringEl.addEventListener('focusin', (event) => {
+    const sat = event.target instanceof Element ? event.target.closest('[data-hobby-index]') : null;
+    if (!sat) return;
+    const idx = Number.parseInt(sat.getAttribute('data-hobby-index') || '0', 10);
+    if (!Number.isFinite(idx) || idx === activeIndex) return;
+    activeIndex = idx;
+    syncCoreDisplay();
+  });
 
   ringEl.addEventListener('click', (event) => {
     const sat = event.target instanceof Element ? event.target.closest('[data-hobby-index]') : null;
     if (!sat) return;
     const idx = Number.parseInt(sat.getAttribute('data-hobby-index') || '0', 10);
-    if (!Number.isFinite(idx) || idx === activeIndex) return;
-
-    activeIndex = idx;
-    renderAll(currentLang, true);
-    window.dispatchEvent(
-      new CustomEvent('brand:sfx', {
-        detail: { type: 'orb', id: hobbies[activeIndex]?.id }
-      })
-    );
+    if (!Number.isFinite(idx)) return;
+    openLifeModal(idx);
   });
 
-  renderAll(currentLang, false);
+  modalCloseBtn?.addEventListener('click', closeLifeModal);
+  modalPrevBtn?.addEventListener('click', () => stepLifeModal(-1));
+  modalNextBtn?.addEventListener('click', () => stepLifeModal(1));
+
+  modalEl?.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (event.target === modalEl || target?.hasAttribute('data-life-modal-close')) {
+      closeLifeModal();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (!isModalOpen) return;
+    if (event.key === 'Escape') {
+      closeLifeModal();
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      stepLifeModal(-1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      stepLifeModal(1);
+    }
+  });
+
+  renderRing();
 
   return {
     render(lang) {
-      renderAll(lang, false);
+      currentLang = lang === 'en' ? 'en' : 'es';
+      renderRing();
+      if (isModalOpen) populateLifeModal();
     }
   };
 }

@@ -70,42 +70,42 @@ export function initDataFlowWave(canvasEl) {
 
   let time = 0;
 
-  // 3 harmonic wave definitions (back -> mid -> primary crest)
+  // 3 harmonic wave definitions (subtle fullscreen ambient spectrum)
   const harmonics = [
     {
-      ampRatio: 0.16,
+      ampRatio: 0.11,
       freq1: 2.1,
       freq2: 4.3,
       speed1: 0.85,
       speed2: -1.15,
       phase: 0.6,
-      fillAlphaTop: 0.14,
-      strokeAlpha: 0.28,
+      fillAlphaTop: 0.045,
+      strokeAlpha: 0.11,
       lineWidth: 1.0,
       colorMix: 0.92
     },
     {
-      ampRatio: 0.21,
+      ampRatio: 0.14,
       freq1: 3.1,
       freq2: 5.7,
       speed1: -1.1,
       speed2: 1.55,
       phase: 2.1,
-      fillAlphaTop: 0.19,
-      strokeAlpha: 0.44,
-      lineWidth: 1.25,
+      fillAlphaTop: 0.06,
+      strokeAlpha: 0.15,
+      lineWidth: 1.2,
       colorMix: 0.48
     },
     {
-      ampRatio: 0.27,
+      ampRatio: 0.18,
       freq1: 2.6,
       freq2: 6.4,
       speed1: 1.45,
       speed2: -2.05,
       phase: 0.0,
-      fillAlphaTop: 0.28,
-      strokeAlpha: 0.85,
-      lineWidth: 1.85,
+      fillAlphaTop: 0.085,
+      strokeAlpha: 0.24,
+      lineWidth: 1.5,
       colorMix: 0.0
     }
   ];
@@ -119,9 +119,8 @@ export function initDataFlowWave(canvasEl) {
   ];
 
   function resize() {
-    const rect = canvasEl.getBoundingClientRect();
-    width = Math.max(1, Math.round(rect.width || canvasEl.clientWidth || 320));
-    height = Math.max(1, Math.round(rect.height || canvasEl.clientHeight || 140));
+    width = Math.max(1, window.innerWidth);
+    height = Math.max(1, window.innerHeight);
     dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     canvasEl.width = Math.floor(width * dpr);
@@ -266,7 +265,9 @@ export function initDataFlowWave(canvasEl) {
     if (width <= 0 || height <= 0) return;
     ctx.clearRect(0, 0, width, height);
 
-    const baselineY = height * 0.56;
+    const baselineY = height * 0.62;
+    ctx.save();
+    ctx.globalAlpha = 0.28;
     drawTelemetryGrid(baselineY);
 
     for (let i = 0; i < harmonics.length; i += 1) {
@@ -274,6 +275,7 @@ export function initDataFlowWave(canvasEl) {
     }
 
     drawCrestPulses(harmonics[harmonics.length - 1], baselineY);
+    ctx.restore();
   }
 
   let rafId = 0;
@@ -338,10 +340,8 @@ export function initDataFlowWave(canvasEl) {
   }
 
   function handlePointerMove(event) {
-    const rect = canvasEl.getBoundingClientRect();
-    if (!rect.width) return;
     pointer.active = true;
-    pointer.x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+    pointer.x = Math.max(0, Math.min(1, event.clientX / Math.max(window.innerWidth, 1)));
   }
 
   function handlePointerLeave() {
@@ -395,8 +395,8 @@ export function initDataFlowWave(canvasEl) {
     intersectionObserver.observe(canvasEl);
   }
 
-  canvasEl.addEventListener('pointermove', handlePointerMove, { passive: true });
-  canvasEl.addEventListener('pointerleave', handlePointerLeave, { passive: true });
+  window.addEventListener('pointermove', handlePointerMove, { passive: true });
+  document.addEventListener('pointerleave', handlePointerLeave, { passive: true });
   window.addEventListener('brand:portalchange', handlePortalChange);
   document.addEventListener('visibilitychange', syncLoopState);
   motionQuery.addEventListener('change', handleMotionChange);
@@ -412,8 +412,8 @@ export function initDataFlowWave(canvasEl) {
       if (resizeObserver) resizeObserver.disconnect();
       else window.removeEventListener('resize', resize);
       if (intersectionObserver) intersectionObserver.disconnect();
-      canvasEl.removeEventListener('pointermove', handlePointerMove);
-      canvasEl.removeEventListener('pointerleave', handlePointerLeave);
+      window.removeEventListener('pointermove', handlePointerMove);
+      document.removeEventListener('pointerleave', handlePointerLeave);
       window.removeEventListener('brand:portalchange', handlePortalChange);
       document.removeEventListener('visibilitychange', syncLoopState);
       motionQuery.removeEventListener('change', handleMotionChange);
