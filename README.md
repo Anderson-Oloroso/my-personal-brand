@@ -24,7 +24,8 @@ Presentar el perfil ejecutivo y técnico en **Backend (Node.js/Express), Bases d
   - `portal-observer.js`: Barra de sincronización continua (`0%–100%`), `IntersectionObserver` por portales y *scroll reveal*.
   - `jump-orbs.js`: Medidores SVG circulares, filtros por dominio y *Jump Orbs* concéntricos con ondas expansivas.
   - `projects-showcase.js`: **Tríptico Holográfico Interactivo**, Matriz de **14 Sectores (repositorios reales de GitHub)** y modal técnico de arquitectura.
-  - `orblyss-life.js`: Anillo radial cromático de 8 intereses personales con proyección fotográfica cruzada.
+  - `github-chart.js`: Gráfica SVG interactiva de líneas con las **2,419 contribuciones** mensuales reales en GitHub.
+  - `orblyss-life.js`: Anillo radial cromático de 8 intereses personales con galería modal fotográfica.
 - **Internacionalización:** Soporte bilingüe completo (`ES` / `EN`) persistente en `localStorage`.
 
 ---

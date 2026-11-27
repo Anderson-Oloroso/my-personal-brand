@@ -37,9 +37,9 @@
   <!-- Header HUD Aerodinámico -->
   <header class="hud-header" id="hud-header">
     <div class="container hud-nav-inner">
-      <a class="brand-mark" href="#hero" aria-label="Henrik Anderson Oloroso García">
+      <a class="brand-mark" href="#hero" aria-label="Anderson-Oloroso">
         <span class="brand-glyph" aria-hidden="true">HA</span>
-        <span>ANDERSON<span class="brand-sub">//DEV</span></span>
+        <span class="brand-name">Anderson-Oloroso</span>
       </a>
 
       <nav aria-label="Navegación principal">
@@ -310,6 +310,33 @@
           <div class="sector-matrix" id="sector-matrix"></div>
         </div>
 
+        <article class="hud-card github-chart-panel" id="github-chart-panel" data-reveal>
+          <div class="github-chart-head">
+            <div>
+              <span class="font-mono github-chart-tag" data-i18n="ghChartTag">TELEMETRÍA DE ACTIVIDAD // GITHUB</span>
+              <h3 class="github-chart-title" data-i18n="ghChartTitle">Curva de Contribuciones 2026</h3>
+            </div>
+            <div class="github-chart-stats">
+              <div class="gh-stat-pill">
+                <strong id="gh-stat-total">2,419</strong>
+                <span data-i18n="ghChartTotalLabel">Contribuciones</span>
+              </div>
+              <div class="gh-stat-pill">
+                <strong id="gh-stat-peak">845 (Nov)</strong>
+                <span data-i18n="ghChartPeakLabel">Mes Pico</span>
+              </div>
+              <div class="gh-stat-pill">
+                <strong id="gh-stat-repos">51</strong>
+                <span data-i18n="ghChartReposLabel">Repositorios</span>
+              </div>
+            </div>
+          </div>
+          <div class="github-chart-stage">
+            <div class="gh-tooltip" id="github-chart-tooltip" aria-live="polite"></div>
+            <div class="github-contrib-chart" id="github-contrib-chart"></div>
+          </div>
+        </article>
+
         <div style="margin-top: 28px; display: flex; justify-content: center;">
           <a class="hud-btn hud-btn--ghost" href="https://github.com/Anderson-Oloroso?tab=repositories" target="_blank" rel="noopener noreferrer" data-i18n="btnMoreGithub">
             Ver los 51 repositorios en GitHub
@@ -350,37 +377,31 @@
           <span class="hud-divider-code">SEC-06 // UPLINK</span>
         </div>
 
-        <div class="contact-layout">
-          <article class="hud-card" data-reveal>
+        <article class="hud-card contact-unified-card" data-reveal>
+          <div class="contact-unified-head">
             <h2 class="section-title" data-i18n="contactTitle">Contacto &amp; Colaboración</h2>
             <p class="section-desc" data-i18n="contactDesc">Abierto a posiciones Backend, Datos, DevOps o Ciberseguridad, y desarrollo de software a medida.</p>
-            <div class="hero-actions" style="margin-top: 22px;">
-              <a class="hud-btn hud-btn--primary" href="mailto:o.and871@gmail.com">o.and871@gmail.com</a>
-              <a class="hud-btn hud-btn--ghost" href="assets/cv/CV_Personalizado_Henrik_Anderson_Oloroso.pdf" download data-i18n="btnDownloadCv">Descargar CV</a>
-            </div>
-          </article>
+          </div>
 
-          <aside class="hud-card" data-reveal>
-            <div class="contact-channels">
-              <a class="channel-tile" href="mailto:o.and871@gmail.com">
-                <span class="channel-label" data-i18n="contactEmailLabel">Correo Directo</span>
-                <span class="channel-value">o.and871@gmail.com</span>
-              </a>
-              <a class="channel-tile" href="https://github.com/Anderson-Oloroso" target="_blank" rel="noopener noreferrer">
-                <span class="channel-label">GitHub</span>
-                <span class="channel-value">@Anderson-Oloroso</span>
-              </a>
-              <a class="channel-tile" href="https://linkedin.com/in/Anderson-oloroso" target="_blank" rel="noopener noreferrer">
-                <span class="channel-label">LinkedIn</span>
-                <span class="channel-value">/in/Anderson-oloroso</span>
-              </a>
-              <a class="channel-tile" href="assets/cv/CV_Personalizado_Henrik_Anderson_Oloroso.pdf" download>
-                <span class="channel-label" data-i18n="contactCvLabel">Currículum Vitae</span>
-                <span class="channel-value" data-i18n="contactCvValue">Descargar PDF Actualizado</span>
-              </a>
-            </div>
-          </aside>
-        </div>
+          <div class="contact-channels">
+            <a class="channel-tile" href="mailto:o.and871@gmail.com">
+              <span class="channel-label" data-i18n="contactEmailLabel">Correo Directo</span>
+              <span class="channel-value">o.and871@gmail.com</span>
+            </a>
+            <a class="channel-tile" href="https://github.com/Anderson-Oloroso" target="_blank" rel="noopener noreferrer">
+              <span class="channel-label">GitHub</span>
+              <span class="channel-value">@Anderson-Oloroso</span>
+            </a>
+            <a class="channel-tile" href="https://linkedin.com/in/Anderson-oloroso" target="_blank" rel="noopener noreferrer">
+              <span class="channel-label">LinkedIn</span>
+              <span class="channel-value">/in/Anderson-oloroso</span>
+            </a>
+            <a class="channel-tile" href="assets/cv/CV_Personalizado_Henrik_Anderson_Oloroso.pdf" download>
+              <span class="channel-label" data-i18n="contactCvLabel">Currículum Vitae</span>
+              <span class="channel-value" data-i18n="contactCvValue">Descargar PDF Actualizado</span>
+            </a>
+          </div>
+        </article>
       </div>
     </section>
   </main>

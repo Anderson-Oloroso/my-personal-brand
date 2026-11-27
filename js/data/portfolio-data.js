@@ -591,6 +591,22 @@ export const PORTFOLIO_DATA = {
     }
   ],
 
+  githubContributions: {
+    total: 2419,
+    series: [
+      { month: '2026-02', labelEs: 'Feb', labelEn: 'Feb', count: 40 },
+      { month: '2026-03', labelEs: 'Mar', labelEn: 'Mar', count: 32 },
+      { month: '2026-04', labelEs: 'Abr', labelEn: 'Apr', count: 43 },
+      { month: '2026-05', labelEs: 'May', labelEn: 'May', count: 48 },
+      { month: '2026-06', labelEs: 'Jun', labelEn: 'Jun', count: 37 },
+      { month: '2026-07', labelEs: 'Jul', labelEn: 'Jul', count: 268 },
+      { month: '2026-08', labelEs: 'Ago', labelEn: 'Aug', count: 390 },
+      { month: '2026-09', labelEs: 'Sep', labelEn: 'Sep', count: 178 },
+      { month: '2026-10', labelEs: 'Oct', labelEn: 'Oct', count: 538 },
+      { month: '2026-11', labelEs: 'Nov', labelEn: 'Nov', count: 845 }
+    ]
+  },
+
   hobbies: [
     {
       id: 'futsal',
