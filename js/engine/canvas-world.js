@@ -48,17 +48,27 @@ function rgba(rgb, alpha) {
   return `rgba(${Math.round(rgb[0])}, ${Math.round(rgb[1])}, ${Math.round(rgb[2])}, ${alpha.toFixed(3)})`;
 }
 
-export function initCanvasWorld(canvasEl) {
+export function initCanvasWorld(canvasEl, options = {}) {
   if (!canvasEl) return null;
   const ctx = canvasEl.getContext('2d', { alpha: true });
   if (!ctx) return null;
+
+  const dataFlowLayer = options?.dataFlowLayer || null;
 
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   let prefersReducedMotion = motionQuery.matches;
 
   let width = window.innerWidth;
   let height = window.innerHeight;
-  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let lowFpsDowngraded = false;
+  let lowFpsStrikes = 0;
+
+  function computeDpr() {
+    if (lowFpsDowngraded) return 1;
+    return width > 1440 ? 1 : Math.min(window.devicePixelRatio || 1, 1.25);
+  }
+
+  let dpr = computeDpr();
 
   // Portal-synchronized palette with violet/cyan dual-tone balance
   let primaryRgb = parseRgbCssVar('--accent-primary-rgb', DEFAULT_PRIMARY);
@@ -77,6 +87,7 @@ export function initCanvasWorld(canvasEl) {
 
   refreshPortalColors();
   secondaryRgb = [...targetSecondaryRgb];
+  dataFlowLayer?.setColors(primaryRgb, secondaryRgb);
 
   const pointer = {
     normX: 0,
@@ -113,8 +124,60 @@ export function initCanvasWorld(canvasEl) {
   const obstacles = [];
   let spawnTimer = 0.85;
 
+  // Offscreen cached halo sprites for dust particles (zero createRadialGradient in draw loop)
+  function createDustHaloSprite(rgb) {
+    const off = document.createElement('canvas');
+    off.width = 16;
+    off.height = 16;
+    const octx = off.getContext('2d');
+    if (octx) {
+      const grad = octx.createRadialGradient(8, 8, 0, 8, 8, 8);
+      grad.addColorStop(0, rgba(rgb, ALPHA_PARTICLES * 0.95));
+      grad.addColorStop(1, rgba(rgb, 0));
+      octx.fillStyle = grad;
+      octx.fillRect(0, 0, 16, 16);
+    }
+    return off;
+  }
+
+  let dustSpriteKey = '';
+  let dustSpritePrimary = null;
+  let dustSpriteSecondary = null;
+
+  function ensureDustSprites() {
+    const key = `${Math.round(primaryRgb[0])},${Math.round(primaryRgb[1])},${Math.round(primaryRgb[2])}|${Math.round(secondaryRgb[0])},${Math.round(secondaryRgb[1])},${Math.round(secondaryRgb[2])}`;
+    if (key !== dustSpriteKey || !dustSpritePrimary) {
+      dustSpriteKey = key;
+      dustSpritePrimary = createDustHaloSprite(primaryRgb);
+      dustSpriteSecondary = createDustHaloSprite(secondaryRgb);
+    }
+  }
+
+  // Gradient caches invalidated only on size / horizon / color shifts
+  let cacheGlowKey = '';
+  let cacheGlowVx = 0;
+  let cacheGlowHy = 0;
+  let cachedGlowGrad = null;
+
+  let cacheRailKey = '';
+  let cacheRailHy = -1;
+  let cacheRailHeight = -1;
+  let cachedRailGrad = null;
+
+  let cacheFogHy = -1;
+  let cacheFogHeight = -1;
+  let cachedFogGrad = null;
+
+  let cacheHorizonKey = '';
+  let cacheHorizonWidth = -1;
+  let cachedHorizonLineGrad = null;
+
+  let cacheCubeKey = '';
+  let cacheCubeSize = -1;
+  let cachedCubeBodyGrad = null;
+
   // Layered parallax luminous dust (far, mid, near depth tiers)
-  const DUST_COUNT = prefersReducedMotion ? 20 : 54;
+  const DUST_COUNT = prefersReducedMotion ? 16 : 34;
   const dustParticles = Array.from({ length: DUST_COUNT }, (_, idx) => createDust(idx, true));
 
   function createDust(index, randomY = false) {
@@ -136,7 +199,7 @@ export function initCanvasWorld(canvasEl) {
   function resize() {
     width = window.innerWidth;
     height = window.innerHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = computeDpr();
 
     canvasEl.width = Math.floor(width * dpr);
     canvasEl.height = Math.floor(height * dpr);
@@ -201,6 +264,8 @@ export function initCanvasWorld(canvasEl) {
     const colorLerp = Math.min(1, dt * 4.5);
     lerpRgb(primaryRgb, targetPrimaryRgb, colorLerp);
     lerpRgb(secondaryRgb, targetSecondaryRgb, colorLerp);
+    dataFlowLayer?.setColors(primaryRgb, secondaryRgb);
+    dataFlowLayer?.step(dt, prefersReducedMotion);
 
     pointer.smoothX = lerp(pointer.smoothX, pointer.normX, Math.min(1, dt * 6));
     pointer.smoothY = lerp(pointer.smoothY, pointer.normY, Math.min(1, dt * 6));
@@ -304,31 +369,52 @@ export function initCanvasWorld(canvasEl) {
     const floorHeight = height - horizonY;
     if (floorHeight <= 10) return;
 
-    // Deep obsidian #020307 atmospheric horizon bloom
-    const glowGrad = ctx.createRadialGradient(
-      vanishX,
-      horizonY,
-      8,
-      vanishX,
-      horizonY,
-      Math.max(width * 0.58, 420)
-    );
-    glowGrad.addColorStop(0, rgba(primaryRgb, 0.14));
-    glowGrad.addColorStop(0.38, rgba(secondaryRgb, 0.09));
-    glowGrad.addColorStop(0.75, 'rgba(2, 3, 7, 0.35)');
-    glowGrad.addColorStop(1, 'rgba(2, 3, 7, 0)');
-    ctx.fillStyle = glowGrad;
-    ctx.fillRect(0, horizonY - 150, width, floorHeight + 150);
+    const colorKey = `${Math.round(primaryRgb[0])},${Math.round(primaryRgb[1])},${Math.round(primaryRgb[2])}|${Math.round(secondaryRgb[0])},${Math.round(secondaryRgb[1])},${Math.round(secondaryRgb[2])}`;
+    const horizonInt = Math.round(horizonY);
 
-    // Dual-tone perspective floor gradient for vertical rails
-    const railGrad = ctx.createLinearGradient(0, horizonY, 0, height);
-    railGrad.addColorStop(0, rgba(secondaryRgb, 0.03));
-    railGrad.addColorStop(0.28, rgba(secondaryRgb, ALPHA_GRID * 0.72));
-    railGrad.addColorStop(0.72, rgba(primaryRgb, ALPHA_GRID * 0.92));
-    railGrad.addColorStop(1, rgba(primaryRgb, ALPHA_GRID));
+    // Deep obsidian #020307 atmospheric horizon bloom (cached, circular bounds prevent seam)
+    const glowRadius = Math.max(width * 0.58, 420);
+    if (
+      !cachedGlowGrad ||
+      cacheGlowKey !== colorKey ||
+      Math.abs(vanishX - cacheGlowVx) > 3 ||
+      Math.abs(horizonY - cacheGlowHy) > 2
+    ) {
+      cacheGlowKey = colorKey;
+      cacheGlowVx = vanishX;
+      cacheGlowHy = horizonY;
+      cachedGlowGrad = ctx.createRadialGradient(
+        vanishX,
+        horizonY,
+        8,
+        vanishX,
+        horizonY,
+        glowRadius
+      );
+      cachedGlowGrad.addColorStop(0, rgba(primaryRgb, 0.14));
+      cachedGlowGrad.addColorStop(0.38, rgba(secondaryRgb, 0.08));
+      cachedGlowGrad.addColorStop(0.75, 'rgba(2, 3, 7, 0.22)');
+      cachedGlowGrad.addColorStop(1, 'rgba(2, 3, 7, 0)');
+    }
+    ctx.fillStyle = cachedGlowGrad;
+    ctx.beginPath();
+    ctx.arc(vanishX, horizonY, glowRadius, 0, TAU);
+    ctx.fill();
+
+    // Dual-tone perspective floor gradient for vertical rails (cached)
+    if (!cachedRailGrad || cacheRailKey !== colorKey || cacheRailHy !== horizonInt || cacheRailHeight !== height) {
+      cacheRailKey = colorKey;
+      cacheRailHy = horizonInt;
+      cacheRailHeight = height;
+      cachedRailGrad = ctx.createLinearGradient(0, horizonY, 0, height);
+      cachedRailGrad.addColorStop(0, rgba(secondaryRgb, 0.03));
+      cachedRailGrad.addColorStop(0.28, rgba(secondaryRgb, ALPHA_GRID * 0.72));
+      cachedRailGrad.addColorStop(0.72, rgba(primaryRgb, ALPHA_GRID * 0.92));
+      cachedRailGrad.addColorStop(1, rgba(primaryRgb, ALPHA_GRID));
+    }
 
     ctx.lineWidth = 1;
-    ctx.strokeStyle = railGrad;
+    ctx.strokeStyle = cachedRailGrad;
     ctx.beginPath();
     const columns = 18;
     for (let i = -columns; i <= columns; i += 1) {
@@ -356,21 +442,29 @@ export function initCanvasWorld(canvasEl) {
       ctx.stroke();
     }
 
-    // Obsidian #020307 fog band softening the vanishing horizon
-    const fogGrad = ctx.createLinearGradient(0, horizonY - 22, 0, horizonY + floorHeight * 0.36);
-    fogGrad.addColorStop(0, 'rgba(2, 3, 7, 0.88)');
-    fogGrad.addColorStop(0.32, 'rgba(2, 3, 7, 0.56)');
-    fogGrad.addColorStop(1, 'rgba(2, 3, 7, 0)');
-    ctx.fillStyle = fogGrad;
+    // Obsidian #020307 fog band softening the vanishing horizon (cached)
+    if (!cachedFogGrad || cacheFogHy !== horizonInt || cacheFogHeight !== height) {
+      cacheFogHy = horizonInt;
+      cacheFogHeight = height;
+      cachedFogGrad = ctx.createLinearGradient(0, horizonY - 22, 0, horizonY + floorHeight * 0.36);
+      cachedFogGrad.addColorStop(0, 'rgba(2, 3, 7, 0.88)');
+      cachedFogGrad.addColorStop(0.32, 'rgba(2, 3, 7, 0.56)');
+      cachedFogGrad.addColorStop(1, 'rgba(2, 3, 7, 0)');
+    }
+    ctx.fillStyle = cachedFogGrad;
     ctx.fillRect(0, horizonY - 22, width, floorHeight * 0.36 + 22);
 
-    // Crisp dual-tone horizon track rail
-    const horizonLineGrad = ctx.createLinearGradient(0, 0, width, 0);
-    horizonLineGrad.addColorStop(0, rgba(secondaryRgb, 0.16));
-    horizonLineGrad.addColorStop(0.5, rgba(primaryRgb, ALPHA_CUBE));
-    horizonLineGrad.addColorStop(1, rgba(secondaryRgb, 0.16));
+    // Crisp dual-tone horizon track rail (cached)
+    if (!cachedHorizonLineGrad || cacheHorizonKey !== colorKey || cacheHorizonWidth !== width) {
+      cacheHorizonKey = colorKey;
+      cacheHorizonWidth = width;
+      cachedHorizonLineGrad = ctx.createLinearGradient(0, 0, width, 0);
+      cachedHorizonLineGrad.addColorStop(0, rgba(secondaryRgb, 0.16));
+      cachedHorizonLineGrad.addColorStop(0.5, rgba(primaryRgb, ALPHA_CUBE));
+      cachedHorizonLineGrad.addColorStop(1, rgba(secondaryRgb, 0.16));
+    }
     ctx.lineWidth = 1.6;
-    ctx.strokeStyle = horizonLineGrad;
+    ctx.strokeStyle = cachedHorizonLineGrad;
     ctx.beginPath();
     ctx.moveTo(0, horizonY);
     ctx.lineTo(width, horizonY);
@@ -378,20 +472,22 @@ export function initCanvasWorld(canvasEl) {
   }
 
   function drawDust() {
+    ensureDustSprites();
+
     for (let i = 0; i < dustParticles.length; i += 1) {
       const p = dustParticles[i];
       const twinkle = 0.58 + 0.42 * Math.sin(p.phase);
-      const color = i % 3 === 0 ? secondaryRgb : primaryRgb;
+      const isSecondary = i % 3 === 0;
+      const color = isSecondary ? secondaryRgb : primaryRgb;
       const alpha = ALPHA_PARTICLES * p.alpha * twinkle;
 
-      if (p.layer === 2) {
-        const halo = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 2.8);
-        halo.addColorStop(0, rgba(color, alpha * 0.9));
-        halo.addColorStop(1, rgba(color, 0));
-        ctx.fillStyle = halo;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size * 2.8, 0, TAU);
-        ctx.fill();
+      if (p.layer === 2 && dustSpritePrimary && dustSpriteSecondary) {
+        const sprite = isSecondary ? dustSpriteSecondary : dustSpritePrimary;
+        const r = p.size * 2.8;
+        ctx.save();
+        ctx.globalAlpha = p.alpha * twinkle;
+        ctx.drawImage(sprite, p.x - r, p.y - r, r * 2, r * 2);
+        ctx.restore();
       }
 
       ctx.fillStyle = rgba(color, alpha);
@@ -402,6 +498,10 @@ export function initCanvasWorld(canvasEl) {
   function drawObstacles(horizonY) {
     if (prefersReducedMotion) return;
 
+    const fillStyle = rgba(secondaryRgb, 0.08);
+    const strokeStyle = rgba(secondaryRgb, ALPHA_OBSTACLES);
+    const specStyle = rgba([248, 250, 252], ALPHA_OBSTACLES * 0.55);
+
     for (let i = 0; i < obstacles.length; i += 1) {
       const obs = obstacles[i];
       for (let k = 0; k < obs.count; k += 1) {
@@ -410,27 +510,23 @@ export function initCanvasWorld(canvasEl) {
         const right = left + obs.spikeWidth;
         const top = horizonY - obs.spikeHeight;
 
-        const spikeFill = ctx.createLinearGradient(mid, top, mid, horizonY);
-        spikeFill.addColorStop(0, rgba(secondaryRgb, 0.14));
-        spikeFill.addColorStop(1, rgba(secondaryRgb, 0.02));
-
         ctx.beginPath();
         ctx.moveTo(left, horizonY);
         ctx.lineTo(mid, top);
         ctx.lineTo(right, horizonY);
         ctx.closePath();
-        ctx.fillStyle = spikeFill;
+        ctx.fillStyle = fillStyle;
         ctx.fill();
 
         ctx.lineWidth = 1.6;
-        ctx.strokeStyle = rgba(secondaryRgb, ALPHA_OBSTACLES);
+        ctx.strokeStyle = strokeStyle;
         ctx.stroke();
 
         // Crisp specular wireframe facet
         ctx.beginPath();
         ctx.moveTo(mid, top + 4);
         ctx.lineTo(mid, horizonY);
-        ctx.strokeStyle = rgba([248, 250, 252], ALPHA_OBSTACLES * 0.55);
+        ctx.strokeStyle = specStyle;
         ctx.lineWidth = 1;
         ctx.stroke();
       }
@@ -497,10 +593,15 @@ export function initCanvasWorld(canvasEl) {
     ctx.translate(cube.x, centerY);
     ctx.rotate(cube.angle);
 
-    const bodyGrad = ctx.createLinearGradient(-half, -half, half, half);
-    bodyGrad.addColorStop(0, rgba(primaryRgb, 0.14));
-    bodyGrad.addColorStop(1, rgba(secondaryRgb, 0.08));
-    ctx.fillStyle = bodyGrad;
+    const colorKey = `${Math.round(primaryRgb[0])},${Math.round(primaryRgb[1])},${Math.round(primaryRgb[2])}|${Math.round(secondaryRgb[0])},${Math.round(secondaryRgb[1])},${Math.round(secondaryRgb[2])}`;
+    if (!cachedCubeBodyGrad || cacheCubeKey !== colorKey || cacheCubeSize !== cube.size) {
+      cacheCubeKey = colorKey;
+      cacheCubeSize = cube.size;
+      cachedCubeBodyGrad = ctx.createLinearGradient(-half, -half, half, half);
+      cachedCubeBodyGrad.addColorStop(0, rgba(primaryRgb, 0.14));
+      cachedCubeBodyGrad.addColorStop(1, rgba(secondaryRgb, 0.08));
+    }
+    ctx.fillStyle = cachedCubeBodyGrad;
     ctx.fillRect(-half, -half, cube.size, cube.size);
 
     // Outer neon border
@@ -531,6 +632,7 @@ export function initCanvasWorld(canvasEl) {
 
   function render() {
     ctx.clearRect(0, 0, width, height);
+    dataFlowLayer?.render(ctx, width, height, prefersReducedMotion);
     const horizonY = getHorizonY();
     drawPerspectiveGrid(horizonY);
     drawDust();
@@ -540,7 +642,8 @@ export function initCanvasWorld(canvasEl) {
 
   let rafId = 0;
   let lastTimestamp = performance.now();
-  let running = true;
+  let running = false;
+  let isModalOpen = false;
   let fpsFrameCount = 0;
   let fpsAccumulator = 0;
   let currentFps = 60;
@@ -576,28 +679,52 @@ export function initCanvasWorld(canvasEl) {
       currentFps = Math.round(fpsFrameCount / fpsAccumulator);
       fpsFrameCount = 0;
       fpsAccumulator = 0;
+
+      if (currentFps < 45 && !lowFpsDowngraded && dpr > 1) {
+        lowFpsStrikes += 1;
+        if (lowFpsStrikes >= 2) {
+          lowFpsDowngraded = true;
+          resize();
+        }
+      } else {
+        lowFpsStrikes = 0;
+      }
     }
 
     updatePhysics(dt);
     render();
 
-    window.__CYBER_CANVAS_STATS__.fps = currentFps;
-    window.__CYBER_CANVAS_STATS__.activeObstacles = obstacles.length;
-    window.__CYBER_CANVAS_STATS__.reducedMotion = prefersReducedMotion;
-    window.__CYBER_CANVAS_STATS__.cube = {
-      onGround: cube.onGround,
-      jumps: cube.jumps,
-      yOffset: Math.round(cube.yOffset),
-      angleDeg: Math.round((cube.angle * 180) / Math.PI) % 360
-    };
+    const stats = window.__CYBER_CANVAS_STATS__;
+    stats.fps = currentFps;
+    stats.activeObstacles = obstacles.length;
+    stats.reducedMotion = prefersReducedMotion;
+    stats.cube.onGround = cube.onGround;
+    stats.cube.jumps = cube.jumps;
+    stats.cube.yOffset = Math.round(cube.yOffset);
+    stats.cube.angleDeg = Math.round((cube.angle * 180) / Math.PI) % 360;
 
     rafId = window.requestAnimationFrame(loop);
+  }
+
+  function syncLoopState() {
+    const shouldRun = !document.hidden && !isModalOpen;
+    if (!shouldRun) {
+      running = false;
+      window.cancelAnimationFrame(rafId);
+      return;
+    }
+    if (!running) {
+      running = true;
+      lastTimestamp = performance.now();
+      rafId = window.requestAnimationFrame(loop);
+    }
   }
 
   function handlePointerMove(event) {
     pointer.active = true;
     pointer.normX = (event.clientX / Math.max(width, 1) - 0.5) * 2;
     pointer.normY = (event.clientY / Math.max(height, 1) - 0.5) * 2;
+    dataFlowLayer?.setPointer(pointer.normX, true);
   }
 
   function handleScroll() {
@@ -607,15 +734,9 @@ export function initCanvasWorld(canvasEl) {
     scrollBoost = Math.min(260, scrollBoost + delta * 0.9);
   }
 
-  function handleVisibilityChange() {
-    if (document.hidden) {
-      running = false;
-      window.cancelAnimationFrame(rafId);
-    } else if (!running) {
-      running = true;
-      lastTimestamp = performance.now();
-      rafId = window.requestAnimationFrame(loop);
-    }
+  function handleModalState(event) {
+    isModalOpen = Boolean(event?.detail?.open);
+    syncLoopState();
   }
 
   function handleMotionChange(event) {
@@ -635,11 +756,12 @@ export function initCanvasWorld(canvasEl) {
   window.addEventListener('pointermove', handlePointerMove, { passive: true });
   window.addEventListener('scroll', handleScroll, { passive: true });
   window.addEventListener('brand:portalchange', refreshPortalColors);
-  document.addEventListener('visibilitychange', handleVisibilityChange);
+  window.addEventListener('brand:modalstate', handleModalState);
+  document.addEventListener('visibilitychange', syncLoopState);
   motionQuery.addEventListener('change', handleMotionChange);
 
   resize();
-  rafId = window.requestAnimationFrame(loop);
+  syncLoopState();
 
   return {
     refreshPortalColors,
@@ -650,7 +772,8 @@ export function initCanvasWorld(canvasEl) {
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('brand:portalchange', refreshPortalColors);
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('brand:modalstate', handleModalState);
+      document.removeEventListener('visibilitychange', syncLoopState);
       motionQuery.removeEventListener('change', handleMotionChange);
     }
   };

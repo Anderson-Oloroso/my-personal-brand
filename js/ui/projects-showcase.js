@@ -25,7 +25,7 @@ function renderProjectLogoBadge(project, title) {
   if (!project.logo) return '';
   return `
     <span class="project-logo-badge">
-      <img src="${escapeHtml(project.logo)}" alt="${escapeHtml(title)} logo" loading="lazy">
+      <img src="${escapeHtml(project.logo)}" alt="${escapeHtml(title)} logo" loading="lazy" decoding="async">
     </span>
   `;
 }
@@ -125,7 +125,7 @@ export function initProjectsShowcase(initialLang = 'es') {
         aria-label="${escapeHtml(title)}"
       >
         <div class="triptych-side-banner">
-          <img src="${escapeHtml(project.image)}" alt="${escapeHtml(title)}" data-fallback-img loading="lazy">
+          <img src="${escapeHtml(project.image)}" alt="${escapeHtml(title)}" data-fallback-img loading="lazy" decoding="async">
           ${renderProjectLogoBadge(project, title)}
         </div>
         <div class="triptych-side-body">
@@ -152,7 +152,7 @@ export function initProjectsShowcase(initialLang = 'es') {
     mainSlotEl.innerHTML = `
       <article class="hud-card project-card triptych-main-card">
         <div class="project-banner">
-          <img src="${escapeHtml(project.image)}" alt="${escapeHtml(title)}" data-fallback-img>
+          <img src="${escapeHtml(project.image)}" alt="${escapeHtml(title)}" data-fallback-img decoding="async">
           ${renderProjectLogoBadge(project, title)}
           <span class="triptych-sector-pill font-mono">${escapeHtml(project.sectorCode)}</span>
         </div>
@@ -327,6 +327,7 @@ export function initProjectsShowcase(initialLang = 'es') {
     modalEl.hidden = false;
     modalEl.classList.add('is-open');
     document.body.style.overflow = 'hidden';
+    window.dispatchEvent(new CustomEvent('brand:modalstate', { detail: { open: true } }));
     modalCloseBtn?.focus();
     window.dispatchEvent(new CustomEvent('brand:sfx', { detail: { type: 'modal-open', id: project.id } }));
   }
@@ -336,6 +337,7 @@ export function initProjectsShowcase(initialLang = 'es') {
     modalEl.classList.remove('is-open');
     modalEl.hidden = true;
     document.body.style.overflow = '';
+    window.dispatchEvent(new CustomEvent('brand:modalstate', { detail: { open: false } }));
     activeModalProjectId = null;
     if (lastFocusedEl) {
       lastFocusedEl.focus();
@@ -345,23 +347,49 @@ export function initProjectsShowcase(initialLang = 'es') {
   }
 
   if (!prefersReducedMotion) {
+    let tiltCard = null;
+    let tiltRect = null;
+    let tiltRafId = 0;
+    let tiltClientX = 0;
+    let tiltClientY = 0;
+
+    mainSlotEl.addEventListener('pointerenter', () => {
+      tiltCard = mainSlotEl.querySelector('.triptych-main-card');
+      tiltRect = mainSlotEl.getBoundingClientRect();
+    }, { passive: true });
+
     mainSlotEl.addEventListener('pointermove', (event) => {
-      const card = mainSlotEl.querySelector('.triptych-main-card');
-      if (!card) return;
-      const rect = mainSlotEl.getBoundingClientRect();
-      const nx = (event.clientX - rect.left) / Math.max(rect.width, 1) - 0.5;
-      const ny = (event.clientY - rect.top) / Math.max(rect.height, 1) - 0.5;
-      const rotateY = (nx * 9).toFixed(2);
-      const rotateX = (-ny * 7).toFixed(2);
-      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-    });
+      tiltClientX = event.clientX;
+      tiltClientY = event.clientY;
+      if (!tiltRafId) {
+        tiltRafId = window.requestAnimationFrame(() => {
+          tiltRafId = 0;
+          const card = tiltCard || mainSlotEl.querySelector('.triptych-main-card');
+          if (!card || !card.isConnected) return;
+          tiltCard = card;
+          const rect = tiltRect || mainSlotEl.getBoundingClientRect();
+          tiltRect = rect;
+          const nx = (tiltClientX - rect.left) / Math.max(rect.width, 1) - 0.5;
+          const ny = (tiltClientY - rect.top) / Math.max(rect.height, 1) - 0.5;
+          const rotateY = (nx * 9).toFixed(2);
+          const rotateX = (-ny * 7).toFixed(2);
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        });
+      }
+    }, { passive: true });
 
     mainSlotEl.addEventListener('pointerleave', () => {
-      const card = mainSlotEl.querySelector('.triptych-main-card');
+      if (tiltRafId) {
+        window.cancelAnimationFrame(tiltRafId);
+        tiltRafId = 0;
+      }
+      const card = tiltCard || mainSlotEl.querySelector('.triptych-main-card');
       if (card) {
         card.style.transform = '';
       }
-    });
+      tiltCard = null;
+      tiltRect = null;
+    }, { passive: true });
   }
 
   filtersEl?.addEventListener('click', (event) => {

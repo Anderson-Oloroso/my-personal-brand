@@ -5,10 +5,10 @@
 import { PORTFOLIO_DATA } from './data/portfolio-data.js';
 import { initI18n } from './data/i18n.js';
 import { initCanvasWorld } from './engine/canvas-world.js';
+import { createDataFlowLayer } from './engine/dataflow-wave.js';
 import { initPortalObserver } from './ui/portal-observer.js';
 import { initJumpOrbs } from './ui/jump-orbs.js';
 import { initProjectsShowcase } from './ui/projects-showcase.js';
-import { initGithubChart } from './ui/github-chart.js';
 import { initOrblyssLife } from './ui/orblyss-life.js';
 
 function escapeHtml(text) {
@@ -182,19 +182,18 @@ async function bootstrap() {
   const langSelect = document.getElementById('lang-select');
   const initialLang = initI18n(langSelect);
 
-  initCanvasWorld(document.getElementById('cyber-canvas'));
+  const dataFlowLayer = createDataFlowLayer();
+  initCanvasWorld(document.getElementById('cyber-canvas'), { dataFlowLayer });
   const portalObserver = initPortalObserver();
   const experienceController = initExperienceSelector(initialLang);
   const jumpOrbsController = initJumpOrbs(initialLang);
   const projectsController = initProjectsShowcase(initialLang);
-  const githubChartController = initGithubChart(initialLang);
   const orblyssController = initOrblyssLife(initialLang);
   initMobileNav();
 
-  const [audioMod, holoMod, waveMod, isoMod] = await Promise.all([
+  const [audioMod, holoMod, isoMod] = await Promise.all([
     loadOptionalEngine('./engine/audio-synth.js'),
     loadOptionalEngine('./engine/holo-core.js'),
-    loadOptionalEngine('./engine/dataflow-wave.js'),
     loadOptionalEngine('./engine/iso-scanner.js')
   ]);
 
@@ -207,9 +206,6 @@ async function bootstrap() {
   }
   if (holoMod?.initHoloCore) {
     holoMod.initHoloCore(document.getElementById('holo-core-canvas'), document.getElementById('poly-coords'));
-  }
-  if (waveMod?.initDataFlowWave) {
-    waveMod.initDataFlowWave(document.getElementById('dataflow-canvas'));
   }
   if (isoMod?.initIsoScanner) {
     isoMod.initIsoScanner(document.getElementById('iso-scanner-canvas'));
@@ -228,7 +224,6 @@ async function bootstrap() {
     experienceController?.render(nextLang);
     jumpOrbsController?.render(nextLang);
     projectsController?.render(nextLang);
-    githubChartController?.render(nextLang);
     orblyssController?.render(nextLang);
     portalObserver?.refreshReveals();
   });

@@ -9,9 +9,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: var(--bg-surface);
-  backdrop-filter: blur(var(--hud-blur));
-  -webkit-backdrop-filter: blur(var(--hud-blur));
+  background: linear-gradient(160deg, rgba(12, 17, 32, 0.88) 0%, rgba(5, 8, 17, 0.93) 100%);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-card);
   padding: 24px;
@@ -415,6 +413,7 @@ span.tactical-corners {
   transform-box: fill-box;
   transform-origin: center;
   animation: orbit-cw 28s linear infinite;
+  animation-play-state: paused;
 }
 
 .orbital-track-inner,
@@ -422,6 +421,14 @@ span.tactical-corners {
   transform-box: fill-box;
   transform-origin: center;
   animation: orbit-ccw 20s linear infinite;
+  animation-play-state: paused;
+}
+
+.portal-section.is-in-view .orbital-track,
+.portal-section.is-in-view .orbit-spin-cw,
+.portal-section.is-in-view .orbital-track-inner,
+.portal-section.is-in-view .orbit-spin-ccw {
+  animation-play-state: running;
 }
 
 @keyframes orbit-cw {
@@ -670,7 +677,6 @@ span.tactical-corners {
 }
 
 .stack-meter-arc {
-  filter: drop-shadow(0 0 6px var(--meter-color, var(--accent-primary)));
   transition: stroke-dashoffset 0.8s var(--ease-cyber);
 }
 
@@ -756,13 +762,17 @@ span.tactical-corners {
     inset 0 0 18px rgba(var(--accent-primary-rgb), 0.22);
 }
 
+.jump-orb:hover .jump-orb-svg,
+.jump-orb.is-selected .jump-orb-svg {
+  animation: orbit-cw 6s linear infinite;
+  will-change: transform;
+}
+
 .jump-orb:hover .orb-ring-outer {
-  animation-duration: 4.5s;
   opacity: 0.95;
 }
 
 .jump-orb:hover .orb-ring-inner {
-  animation-duration: 3.2s;
   opacity: 0.85;
 }
 
@@ -814,16 +824,10 @@ span.tactical-corners {
 }
 
 .orb-ring-outer {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: orbit-cw 18s linear infinite;
   opacity: 0.58;
 }
 
 .orb-ring-inner {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: orbit-ccw 12s linear infinite;
   opacity: 0.42;
 }
 
@@ -1143,6 +1147,13 @@ span.tactical-corners {
   pointer-events: none;
   z-index: 2;
   animation: holo-sweep 4.8s var(--ease-cyber) infinite;
+  animation-play-state: paused;
+}
+
+.portal-section.is-in-view .triptych-card--center .project-banner::after,
+.portal-section.is-in-view .triptych-main-card .project-banner::after,
+.portal-section.is-in-view .triptych-card--center .holo-sweep {
+  animation-play-state: running;
 }
 
 @keyframes holo-sweep {
@@ -1354,10 +1365,8 @@ span.tactical-corners {
   justify-content: center;
   padding: 6px 10px;
   border-radius: 8px;
-  background: rgba(2, 3, 7, 0.86);
+  background: rgba(2, 3, 7, 0.92);
   border: 1px solid rgba(248, 250, 252, 0.16);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
 }
 
@@ -1418,9 +1427,9 @@ span.tactical-corners {
   display: grid;
   place-items: center;
   padding: 20px;
-  background: rgba(2, 3, 7, 0.86);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(2, 3, 7, 0.90);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -1588,7 +1597,13 @@ span.tactical-corners {
   position: absolute;
   inset: 0;
   animation: orblyss-orbit 36s linear infinite;
+  animation-play-state: paused;
   will-change: transform;
+}
+
+.portal-section.is-in-view .orblyss-orbit-track,
+.portal-section.is-in-view .orb-satellite-inner {
+  animation-play-state: running;
 }
 
 #orblyss-ring:hover .orblyss-orbit-track,
@@ -1706,6 +1721,7 @@ span.tactical-corners {
   display: grid;
   place-items: center;
   animation: orblyss-counter-orbit 36s linear infinite;
+  animation-play-state: paused;
   will-change: transform;
 }
 
@@ -1717,7 +1733,6 @@ span.tactical-corners {
 .orb-satellite-glyph svg {
   width: 28px;
   height: 28px;
-  filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.6));
 }
 
 .orb-tooltip {
@@ -1858,114 +1873,6 @@ span.tactical-corners {
 .hobby-story {
   font-size: 0.9rem;
   color: var(--text-secondary);
-}
-
-/* ==========================================================================
-   GRÁFICA DE CONTRIBUCIONES GITHUB (LINE CHART)
-   ========================================================================== */
-.github-chart-panel {
-  margin-top: 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.github-chart-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.github-chart-tag {
-  display: block;
-  font-size: 0.72rem;
-  color: var(--accent-primary);
-  letter-spacing: 0.08em;
-  margin-bottom: 4px;
-}
-
-.github-chart-title {
-  font-size: clamp(1.1rem, 2vw, 1.38rem);
-  color: var(--text-primary);
-}
-
-.github-chart-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.gh-stat-pill {
-  display: flex;
-  flex-direction: column;
-  padding: 8px 14px;
-  border-radius: 8px;
-  background: rgba(2, 3, 7, 0.78);
-  border: 1px solid var(--border-subtle);
-}
-
-.gh-stat-pill strong {
-  font-family: var(--font-display);
-  font-size: 0.96rem;
-  color: var(--accent-primary);
-  font-variant-numeric: tabular-nums;
-}
-
-.gh-stat-pill span {
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  color: var(--text-muted);
-}
-
-.github-chart-stage {
-  position: relative;
-  width: 100%;
-  padding: 14px 12px 6px;
-  border-radius: 10px;
-  background: rgba(2, 3, 7, 0.76);
-  border: 1px solid var(--border-subtle);
-}
-
-.gh-tooltip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 6px 12px;
-  margin-bottom: 8px;
-  border-radius: 6px;
-  background: rgba(12, 16, 30, 0.85);
-  border: 1px solid var(--border-hud);
-  font-size: 0.78rem;
-}
-
-.gh-tip-month {
-  color: var(--text-secondary);
-}
-
-.gh-tip-count {
-  font-family: var(--font-mono);
-  color: var(--accent-primary);
-  font-variant-numeric: tabular-nums;
-}
-
-.gh-line-svg {
-  width: 100%;
-  height: auto;
-  display: block;
-  overflow: visible;
-}
-
-.gh-point-group {
-  cursor: pointer;
-  outline: none;
-}
-
-.gh-point-group:focus-visible .gh-point-dot {
-  stroke: #00F0FF;
-  stroke-width: 3;
 }
 
 /* ==========================================================================
