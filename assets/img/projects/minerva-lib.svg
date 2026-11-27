@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 350" width="700" height="350">
+  <!-- Minerva-lib Banner: Full Stack Library Management with Docker & MySQL -->
+  <defs>
+    <linearGradient id="bgMinerva" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a122c"/>
+      <stop offset="50%" stop-color="#142850"/>
+      <stop offset="100%" stop-color="#006699"/>
+    </linearGradient>
+    <pattern id="gridPattern" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(0, 240, 255, 0.08)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="700" height="350" fill="url(#bgMinerva)"/>
+  <rect width="700" height="350" fill="url(#gridPattern)"/>
+  <!-- Decorative Books and Container Geometry -->
+  <g transform="translate(60, 45)">
+    <!-- Container Badge -->
+    <rect x="0" y="0" width="130" height="34" rx="6" fill="#00f0ff" stroke="#000" stroke-width="3"/>
+    <text x="65" y="23" font-family="'Orbitron', sans-serif" font-weight="900" font-size="13" fill="#000" text-anchor="middle">FULL STACK</text>
+    
+    <!-- Title -->
+    <text x="0" y="90" font-family="'Orbitron', sans-serif" font-weight="900" font-size="34" fill="#ffffff" filter="drop-shadow(3px 3px 0 #000)">MINERVA-LIB</text>
+    <text x="0" y="125" font-family="'Fira Code', monospace" font-size="14" fill="#00f0ff">Sistema de Gestión Bibliotecaria</text>
+    <text x="0" y="160" font-family="'Fira Code', monospace" font-size="12" fill="#8ca3d4">Node.js · Express · MySQL · Docker Container</text>
+  </g>
+  <!-- Tech Graphics / Books / Docker whale shape stylized -->
+  <g transform="translate(450, 80)">
+    <!-- 3D Book Pile & Container -->
+    <rect x="20" y="80" width="160" height="110" rx="8" fill="rgba(8, 20, 56, 0.9)" stroke="#00f0ff" stroke-width="4" filter="drop-shadow(6px 6px 0 #000)"/>
+    <rect x="40" y="105" width="32" height="24" rx="3" fill="#0077ff" stroke="#000" stroke-width="2"/>
+    <rect x="80" y="105" width="32" height="24" rx="3" fill="#00f0ff" stroke="#000" stroke-width="2"/>
+    <rect x="120" y="105" width="32" height="24" rx="3" fill="#ffd400" stroke="#000" stroke-width="2"/>
+    <rect x="60" y="135" width="32" height="24" rx="3" fill="#39ff14" stroke="#000" stroke-width="2"/>
+    <rect x="100" y="135" width="32" height="24" rx="3" fill="#ff007f" stroke="#000" stroke-width="2"/>
+    <text x="100" y="60" font-family="'Orbitron', sans-serif" font-weight="900" font-size="20" fill="#ffd400" text-anchor="middle" filter="drop-shadow(2px 2px 0 #000)">DOCKERIZED</text>
+  </g>
+</svg>

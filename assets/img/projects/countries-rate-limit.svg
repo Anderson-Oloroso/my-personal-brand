@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 350" width="700" height="350">
+  <!-- Countries Rate Limit Banner: API REST & Rate Limiting -->
+  <defs>
+    <linearGradient id="bgCountries" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14021a"/>
+      <stop offset="50%" stop-color="#2d0a3d"/>
+      <stop offset="100%" stop-color="#550066"/>
+    </linearGradient>
+    <pattern id="gridPattern2" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(255, 0, 127, 0.1)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="700" height="350" fill="url(#bgCountries)"/>
+  <rect width="700" height="350" fill="url(#gridPattern2)"/>
+  <g transform="translate(60, 45)">
+    <rect x="0" y="0" width="125" height="34" rx="6" fill="#ff007f" stroke="#000" stroke-width="3"/>
+    <text x="62" y="23" font-family="'Orbitron', sans-serif" font-weight="900" font-size="13" fill="#ffffff" text-anchor="middle">API REST</text>
+    
+    <text x="0" y="90" font-family="'Orbitron', sans-serif" font-weight="900" font-size="34" fill="#ffffff" filter="drop-shadow(3px 3px 0 #000)">COUNTRIES API</text>
+    <text x="0" y="125" font-family="'Fira Code', monospace" font-size="14" fill="#ff007f">Express Rate Limiting &amp; CRUD</text>
+    <text x="0" y="160" font-family="'Fira Code', monospace" font-size="12" fill="#caa6ee">Validación robusta · Control de peticiones · Docker</text>
+  </g>
+  <g transform="translate(450, 75)">
+    <circle cx="100" cy="100" r="70" fill="none" stroke="#ff007f" stroke-width="4" stroke-dasharray="16 8"/>
+    <circle cx="100" cy="100" r="50" fill="rgba(0,0,0,0.6)" stroke="#00f0ff" stroke-width="3"/>
+    <path d="M 100 65 L 100 100 L 125 100" stroke="#ffd400" stroke-width="4" stroke-linecap="round"/>
+    <text x="100" y="195" font-family="'Orbitron', sans-serif" font-weight="900" font-size="15" fill="#00f0ff" text-anchor="middle">RATE LIMITER</text>
+  </g>
+</svg>
