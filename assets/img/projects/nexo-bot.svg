@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <defs>
+    <linearGradient id="bg-nb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06080F"/>
+      <stop offset="100%" stop-color="#1E1022"/>
+    </linearGradient>
+    <pattern id="grid-nb" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M 38 0 L 0 0 0 38" fill="none" stroke="#FF5E00" stroke-opacity="0.09" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="420" fill="url(#bg-nb)"/>
+  <rect width="800" height="420" fill="url(#grid-nb)"/>
+  <g fill="#0D1220" stroke-width="2">
+    <polygon points="150,120 630,120 650,140 650,260 150,260" stroke="#FF5E00"/>
+    <line x1="175" y1="158" x2="460" y2="158" stroke="#00F0FF" stroke-width="3"/>
+    <line x1="175" y1="186" x2="590" y2="186" stroke="#94A3B8" stroke-width="2" stroke-opacity="0.6"/>
+    <line x1="175" y1="212" x2="530" y2="212" stroke="#94A3B8" stroke-width="2" stroke-opacity="0.45"/>
+    <rect x="500" y="138" width="122" height="28" stroke="#00F0FF"/>
+  </g>
+  <text x="561" y="157" text-anchor="middle" fill="#00F0FF" font-family="monospace" font-size="12" font-weight="700">BYOK SAFE</text>
+  <rect x="40" y="34" width="225" height="28" fill="#0D1220" stroke="#FF5E00" stroke-opacity="0.6"/>
+  <text x="54" y="53" fill="#FF5E00" font-family="monospace" font-size="13" font-weight="700" letter-spacing="2">GEMINI CLIENT // ESM</text>
+  <text x="40" y="366" fill="#F8FAFC" font-family="sans-serif" font-size="34" font-weight="700" letter-spacing="2">NEXO-BOT</text>
+  <text x="40" y="392" fill="#94A3B8" font-family="monospace" font-size="14">GOOGLE GENERATIVE REST · SANITIZED MARKDOWN · ZERO DEPS</text>
+</svg>

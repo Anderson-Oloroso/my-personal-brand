@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es" data-portal="hero">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Henrik Anderson Oloroso García · Backend, Datos &amp; Ciberseguridad</title>
+  <meta name="description" content="Portafolio y marca personal de Henrik Anderson Oloroso García (Anderson-Oloroso): APIs REST en Node.js, PostgreSQL, MySQL, Qdrant, Docker y sistemas RAG en n8n.">
+  <meta name="theme-color" content="#020307">
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Henrik Anderson Oloroso García · Marca Personal &amp; Portafolio">
+  <meta property="og:description" content="Desarrollo Backend modular, bases de datos SQL y vectoriales, Docker Compose y ciberseguridad aplicada.">
+  <meta property="og:image" content="assets/img/Hnk.jpeg">
+
+  <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipToMain">Saltar al contenido principal</a>
+
+  <!-- Orbes ambientales reactivos por portal -->
+  <div class="ambient-orb orb-primary" aria-hidden="true"></div>
+  <div class="ambient-orb orb-secondary" aria-hidden="true"></div>
+
+  <!-- Motores Gráficos de Fondo (60 FPS) -->
+  <canvas id="cyber-canvas" aria-hidden="true"></canvas>
+  <canvas id="dataflow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Header HUD Aerodinámico -->
+  <header class="hud-header" id="hud-header">
+    <div class="container hud-nav-inner">
+      <a class="brand-mark" href="#hero" aria-label="Anderson-Oloroso">
+        <span class="brand-glyph" aria-hidden="true">HA</span>
+        <span class="brand-name">Anderson-Oloroso</span>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="hud-nav-links" id="nav-links">
+          <li><a class="hud-nav-link is-active" href="#hero" data-i18n="navHero">Inicio</a></li>
+          <li><a class="hud-nav-link" href="#profile" data-i18n="navProfile">Perfil</a></li>
+          <li><a class="hud-nav-link" href="#experience" data-i18n="navExperience">Experiencia</a></li>
+          <li><a class="hud-nav-link" href="#stack" data-i18n="navStack">Ecosistema</a></li>
+          <li><a class="hud-nav-link" href="#projects" data-i18n="navProjects">Proyectos</a></li>
+          <li><a class="hud-nav-link" href="#life" data-i18n="navLife">Vida</a></li>
+          <li><a class="hud-nav-link" href="#contact" data-i18n="navContact">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="hud-controls">
+        <span class="sync-telemetry-pill" aria-live="polite">
+          <span>SYNC</span>
+          <strong id="sync-percent">0%</strong>
+        </span>
+
+        <button
+          type="button"
+          class="hud-sfx-btn"
+          id="sfx-toggle"
+          aria-pressed="false"
+          aria-label="Activar o desactivar sintetizador de audio"
+        >
+          <span class="sfx-dot" id="sfx-dot" aria-hidden="true"></span>
+          <span id="sfx-label">SFX: OFF</span>
+        </button>
+
+        <label class="sr-only" for="lang-select">Idioma / Language</label>
+        <select class="hud-lang-select" id="lang-select" aria-label="Seleccionar idioma">
+          <option value="es">ES</option>
+          <option value="en">EN</option>
+        </select>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="nav-links"
+          aria-label="Abrir menú de navegación"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra continua de sincronización -->
+    <div class="sync-rail" aria-hidden="true">
+      <div class="sync-rail-fill" id="sync-progress-bar"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- PORTAL 0: HERO CON EFECTO HOLOGRÁFICO ORGÁNICO -->
+    <section id="hero" class="portal-section portal-section--hero" data-portal-section="hero">
+      <div class="hero-ambient-stage" aria-hidden="true">
+        <canvas id="holo-core-canvas"></canvas>
+      </div>
+
+      <div class="container hero-foreground">
+        <div class="hero-grid hero-grid--editorial">
+          <article class="hud-card hero-panel">
+            <div>
+              <div class="hero-eyebrow">
+                <span class="hero-dot" aria-hidden="true"></span>
+                <span data-i18n="heroStatus">DISPONIBLE // BACKEND · DEVOPS · CIBERSEGURIDAD</span>
+              </div>
+
+              <h1 class="hero-title" style="margin-top: 16px;">Henrik Anderson Oloroso García</h1>
+              <p class="hero-role" data-i18n="heroRole">Técnico en Desarrollo de Software · Backend, Datos &amp; Ciberseguridad</p>
+            </div>
+
+            <p class="hero-summary" data-i18n="heroSummary">
+              Construyo APIs REST modulares en Node.js y Express, bases de datos relacionales normalizadas (PostgreSQL / MySQL), entornos reproducibles con Docker Compose y asistentes RAG conectados a Qdrant, Google Gemini y n8n con seguridad en la frontera.
+            </p>
+
+            <div class="hero-actions">
+              <a class="hud-btn hud-btn--primary" href="#projects" data-i18n="btnExploreProjects">Explorar Proyectos</a>
+              <a class="hud-btn hud-btn--ghost" href="assets/cv/CV_Personalizado_Henrik_Anderson_Oloroso.pdf" download data-i18n="btnDownloadCv">Descargar CV</a>
+              <a class="hud-btn hud-btn--ghost" href="https://github.com/Anderson-Oloroso" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="hud-btn hud-btn--ghost" href="https://linkedin.com/in/Anderson-oloroso" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="hero-pillars">
+          <article class="hud-card pillar-card" data-reveal>
+            <h3 data-i18n="pillar1Title">APIs REST &amp; Capas ESM</h3>
+            <p data-i18n="pillar1Desc">Arquitecturas modulares en Node.js y Express con validación de frontera, JWT y manejo centralizado de errores.</p>
+          </article>
+          <article class="hud-card pillar-card" data-reveal>
+            <h3 data-i18n="pillar2Title">Datos SQL &amp; Vectoriales</h3>
+            <p data-i18n="pillar2Desc">Modelado relacional normalizado en PostgreSQL / MySQL y recuperación semántica híbrida con Qdrant.</p>
+          </article>
+          <article class="hud-card pillar-card" data-reveal>
+            <h3 data-i18n="pillar3Title">Docker, n8n &amp; Seguridad</h3>
+            <p data-i18n="pillar3Desc">Stacks reproducibles con Docker Compose, automatización n8n y protección defensiva contra abusos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTAL 1: PERFIL PROFESIONAL -->
+    <section id="profile" class="portal-section" data-portal-section="profile">
+      <div class="container">
+        <div class="hud-divider">
+          <span class="hud-divider-tag" data-i18n="profileDivider">// PORTAL 01 · IDENTIDAD &amp; PERFIL</span>
+          <span class="hud-divider-line" aria-hidden="true"></span>
+          <span class="hud-divider-code">SEC-01 // PROFILE</span>
+        </div>
+
+        <header class="section-header" data-reveal>
+          <h2 class="section-title" data-i18n="profileTitle">Perfil Profesional</h2>
+          <p class="section-desc" data-i18n="profileDesc">Trayectoria técnica orientada a sistemas backend confiables, bases de datos bien modeladas e IA fundamentada.</p>
+        </header>
+
+        <div class="profile-grid">
+          <article class="hud-card profile-visual" data-reveal>
+            <div class="octagonal-frame">
+              <svg class="orbital-ring-svg" viewBox="0 0 320 320" aria-hidden="true">
+                <circle class="orbital-track" cx="160" cy="160" r="146" fill="none" stroke="rgba(0, 240, 255, 0.28)" stroke-width="1.5" stroke-dasharray="14 8"/>
+                <circle class="orbital-track-inner" cx="160" cy="160" r="134" fill="none" stroke="rgba(0, 102, 255, 0.35)" stroke-width="1" stroke-dasharray="5 10"/>
+              </svg>
+              <div class="octagonal-clip portrait-frame">
+                <img src="assets/img/Hnk.jpeg" alt="Fotografía profesional de Henrik Anderson Oloroso García">
+                <div class="portrait-overlay">
+                  <span>GT // GTM-6</span>
+                  <span>ID: ANDERSON-OLOROSO</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <aside class="hud-card profile-details" data-reveal>
+            <p class="profile-bio" data-i18n="profileBio">
+              Técnico en desarrollo de software radicado en Ciudad de Guatemala con dominio de inglés C1. Me especializo en arquitecturas desacopladas por capas (routes → controllers → services → repositories), modelado relacional Data-First, búsqueda vectorial híbrida en Qdrant y automatización con n8n bajo estándares sólidos de seguridad y pruebas reproducibles.
+            </p>
+
+            <div class="telemetry-stats">
+              <div class="telemetry-stat">
+                <strong data-i18n="profileLocationValue">Ciudad de Guatemala, Guatemala</strong>
+                <span data-i18n="profileLocationLabel">Ubicación</span>
+              </div>
+              <div class="telemetry-stat">
+                <strong>C1</strong>
+                <span data-i18n="profileEnglishLabel">Inglés Técnico</span>
+              </div>
+              <div class="telemetry-stat">
+                <strong>51</strong>
+                <span data-i18n="profileReposLabel">Repositorios GitHub</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTAL 2: EXPERIENCIA LABORAL & INSPECTOR ISOMÉTRICO -->
+    <section id="experience" class="portal-section" data-portal-section="experience">
+      <div class="container">
+        <div class="hud-divider">
+          <span class="hud-divider-tag" data-i18n="expDivider">// PORTAL 02 · TRAYECTORIA OPERATIVA</span>
+          <span class="hud-divider-line" aria-hidden="true"></span>
+          <span class="hud-divider-code">SEC-02 // EXPERIENCE</span>
+        </div>
+
+        <header class="section-header" data-reveal>
+          <h2 class="section-title" data-i18n="expTitle">Experiencia Laboral</h2>
+          <p class="section-desc" data-i18n="expDesc">Participación activa en desarrollo backend, arquitectura de datos en tiempo real y coordinación ágil.</p>
+        </header>
+
+        <div class="experience-layout">
+          <div class="experience-list" id="experience-list" data-reveal></div>
+
+          <aside class="hud-card exp-telemetry-panel" data-reveal>
+            <div class="exp-telemetry-head">
+              <span class="project-badge" id="exp-status-badge">ACTIVO // OMS BACKEND</span>
+              <span class="font-mono exp-inspector-label" data-i18n="expInspectorLabel">INSPECTOR ISOMÉTRICO DE CAPAS</span>
+            </div>
+
+            <div class="iso-canvas-wrap">
+              <canvas id="iso-scanner-canvas" aria-hidden="true"></canvas>
+            </div>
+
+            <div class="exp-detail-body">
+              <span class="exp-meta" id="exp-detail-company"></span>
+              <h3 class="exp-role" id="exp-detail-role"></h3>
+              <p class="exp-desc" id="exp-detail-desc"></p>
+              <div class="tag-row" id="exp-detail-tags"></div>
+            </div>
+
+            <div class="exp-metrics-grid">
+              <div class="telemetry-stat">
+                <strong id="exp-m1-val">Redis + WS</strong>
+                <span id="exp-m1-label">Tiempo Real &amp; Caché</span>
+              </div>
+              <div class="telemetry-stat">
+                <strong id="exp-m2-val">Docker + SQL</strong>
+                <span id="exp-m2-label">Despliegue &amp; Datos</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTAL 3: ECOSISTEMA TECNOLÓGICO (JUMP ORBS & SVG METERS) -->
+    <section id="stack" class="portal-section" data-portal-section="stack">
+      <div class="container">
+        <div class="hud-divider">
+          <span class="hud-divider-tag" data-i18n="stackDivider">// PORTAL 03 · ECOSISTEMA TECNOLÓGICO</span>
+          <span class="hud-divider-line" aria-hidden="true"></span>
+          <span class="hud-divider-code">SEC-03 // JUMP ORBS</span>
+        </div>
+
+        <header class="section-header" data-reveal>
+          <h2 class="section-title" data-i18n="stackTitle">Stack &amp; Jump Orbs</h2>
+          <p class="section-desc" data-i18n="stackDesc">Herramientas consolidadas en repositorios públicos, bases de datos, contenedores e IA aplicada.</p>
+        </header>
+
+        <div class="stack-meters-grid" id="stack-meters" data-reveal></div>
+
+        <div class="hud-filters" id="stack-filters" role="group" aria-label="Filtrar tecnologías por categoría"></div>
+
+        <div class="stack-orbs-grid" id="stack-orbs-grid" data-reveal></div>
+
+        <div class="hud-card orb-telemetry-readout" id="orb-telemetry-readout" aria-live="polite" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- PORTAL 4: CUBIERTA DE MANDO HOLOGRÁFICA (14 PROYECTOS GITHUB) -->
+    <section id="projects" class="portal-section" data-portal-section="projects">
+      <div class="container">
+        <div class="hud-divider">
+          <span class="hud-divider-tag" data-i18n="projectsDivider">// PORTAL 04 · CUBIERTA DE MANDO HOLOGRÁFICA</span>
+          <span class="hud-divider-line" aria-hidden="true"></span>
+          <span class="hud-divider-code">SEC-04 // TRIPTYCH DECK</span>
+        </div>
+
+        <header class="section-header" data-reveal>
+          <h2 class="section-title" data-i18n="projectsTitle">Proyectos Destacados (14)</h2>
+          <p class="section-desc" data-i18n="projectsDesc">Soluciones reales extraídas de mi GitHub: APIs REST, sistemas RAG, criptografía aplicada y bases de datos.</p>
+        </header>
+
+        <div class="hud-filters" id="project-filters" role="group" aria-label="Filtrar proyectos por categoría"></div>
+
+        <div class="triptych-deck" data-reveal>
+          <div class="triptych-stage" id="triptych-stage">
+            <div class="triptych-slot triptych-slot--prev" id="triptych-prev"></div>
+            <div class="triptych-slot triptych-slot--main" id="triptych-main"></div>
+            <div class="triptych-slot triptych-slot--next" id="triptych-next"></div>
+          </div>
+
+          <div class="triptych-controls">
+            <button type="button" class="hud-btn hud-btn--ghost" id="triptych-prev-btn" data-i18n="btnPrevProject">Anterior</button>
+            <button type="button" class="hud-btn hud-btn--ghost" id="triptych-next-btn" data-i18n="btnNextProject">Siguiente</button>
+          </div>
+        </div>
+
+        <div class="sector-matrix-wrap" data-reveal>
+          <span class="font-mono sector-matrix-heading" data-i18n="sectorMatrixLabel">MATRIZ DE SECTORES (14 REPOSITORIOS)</span>
+          <div class="sector-matrix" id="sector-matrix"></div>
+        </div>
+
+        <article class="hud-card github-chart-panel" id="github-chart-panel" data-reveal>
+          <div class="github-chart-head">
+            <div>
+              <span class="font-mono github-chart-tag" data-i18n="ghChartTag">TELEMETRÍA DE ACTIVIDAD // GITHUB</span>
+              <h3 class="github-chart-title" data-i18n="ghChartTitle">Curva de Contribuciones 2026</h3>
+            </div>
+            <div class="github-chart-stats">
+              <div class="gh-stat-pill">
+                <strong id="gh-stat-total">2,419</strong>
+                <span data-i18n="ghChartTotalLabel">Contribuciones</span>
+              </div>
+              <div class="gh-stat-pill">
+                <strong id="gh-stat-peak">845 (Nov)</strong>
+                <span data-i18n="ghChartPeakLabel">Mes Pico</span>
+              </div>
+              <div class="gh-stat-pill">
+                <strong id="gh-stat-repos">51</strong>
+                <span data-i18n="ghChartReposLabel">Repositorios</span>
+              </div>
+            </div>
+          </div>
+          <div class="github-chart-stage">
+            <div class="gh-tooltip" id="github-chart-tooltip" aria-live="polite"></div>
+            <div class="github-contrib-chart" id="github-contrib-chart"></div>
+          </div>
+        </article>
+
+        <div style="margin-top: 28px; display: flex; justify-content: center;">
+          <a class="hud-btn hud-btn--ghost" href="https://github.com/Anderson-Oloroso?tab=repositories" target="_blank" rel="noopener noreferrer" data-i18n="btnMoreGithub">
+            Ver los 51 repositorios en GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTAL 5: NÚCLEO ORBLYSS (VIDA FUERA DEL CÓDIGO) -->
+    <section id="life" class="portal-section" data-portal-section="life">
+      <div class="container">
+        <div class="hud-divider">
+          <span class="hud-divider-tag" data-i18n="lifeDivider">// PORTAL 05 · NÚCLEO ORBLYSS</span>
+          <span class="hud-divider-line" aria-hidden="true"></span>
+          <span class="hud-divider-code">SEC-05 // ORBLYSS CORE</span>
+        </div>
+
+        <header class="section-header" data-reveal>
+          <h2 class="section-title" data-i18n="lifeTitle">Mi Vida Fuera del Código</h2>
+          <p class="section-desc" data-i18n="lifeDesc">Disciplina física, estrategia en equipo y espacios de claridad mental que sostienen mi ritmo técnico.</p>
+        </header>
+
+        <div class="orblyss-stage-center" data-reveal>
+          <div class="hud-card orblyss-ring-panel orblyss-ring-panel--centered">
+            <div class="orblyss-ring" id="orblyss-ring"></div>
+            <p class="orblyss-hint font-mono" data-i18n="orblyssHint">Pasa el cursor sobre un icono para identificarlo · Haz clic para abrir su galería</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTAL 6: CONTACTO -->
+    <section id="contact" class="portal-section" data-portal-section="life">
+      <div class="container">
+        <div class="hud-divider">
+          <span class="hud-divider-tag" data-i18n="contactDivider">// PORTAL 06 · CANALES DIRECTOS</span>
+          <span class="hud-divider-line" aria-hidden="true"></span>
+          <span class="hud-divider-code">SEC-06 // UPLINK</span>
+        </div>
+
+        <article class="hud-card contact-unified-card" data-reveal>
+          <div class="contact-unified-head">
+            <h2 class="section-title" data-i18n="contactTitle">Contacto &amp; Colaboración</h2>
+            <p class="section-desc" data-i18n="contactDesc">Abierto a posiciones Backend, Datos, DevOps o Ciberseguridad, y desarrollo de software a medida.</p>
+          </div>
+
+          <div class="contact-channels">
+            <a class="channel-tile" href="mailto:o.and871@gmail.com">
+              <span class="channel-label" data-i18n="contactEmailLabel">Correo Directo</span>
+              <span class="channel-value">o.and871@gmail.com</span>
+            </a>
+            <a class="channel-tile" href="https://github.com/Anderson-Oloroso" target="_blank" rel="noopener noreferrer">
+              <span class="channel-label">GitHub</span>
+              <span class="channel-value">@Anderson-Oloroso</span>
+            </a>
+            <a class="channel-tile" href="https://linkedin.com/in/Anderson-oloroso" target="_blank" rel="noopener noreferrer">
+              <span class="channel-label">LinkedIn</span>
+              <span class="channel-value">/in/Anderson-oloroso</span>
+            </a>
+            <a class="channel-tile" href="assets/cv/CV_Personalizado_Henrik_Anderson_Oloroso.pdf" download>
+              <span class="channel-label" data-i18n="contactCvLabel">Currículum Vitae</span>
+              <span class="channel-value" data-i18n="contactCvValue">Descargar PDF Actualizado</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de Inspección de Proyecto -->
+  <div class="project-modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="project-modal-backdrop" data-modal-close></div>
+    <div class="hud-card project-modal-dialog">
+      <div class="project-modal-header">
+        <span class="project-badge" id="modal-sector"></span>
+        <button type="button" class="hud-btn hud-btn--ghost project-modal-close" id="modal-close" data-i18n="modalCloseLabel">Cerrar</button>
+      </div>
+      <div class="project-modal-banner">
+        <img id="modal-banner" src="" alt="">
+      </div>
+      <div class="project-modal-body">
+        <h3 class="project-modal-title" id="modal-title"></h3>
+        <p class="project-modal-desc" id="modal-desc"></p>
+        <div class="project-modal-block">
+          <span class="modal-section-label font-mono" data-i18n="modalArchLabel">ARQUITECTURA DEL SISTEMA</span>
+          <p class="project-modal-arch" id="modal-arch"></p>
+        </div>
+        <div class="project-modal-diagram" id="modal-diagram-wrap" hidden>
+          <span class="modal-section-label font-mono" data-i18n="modalDiagramLabel">DIAGRAMA TÉCNICO DE ARQUITECTURA</span>
+          <img id="modal-diagram-img" src="" alt="" loading="lazy">
+        </div>
+        <div class="project-modal-block">
+          <span class="modal-section-label font-mono" data-i18n="modalStackLabel">STACK TECNOLÓGICO</span>
+          <div class="stack-items-list" id="modal-stack"></div>
+        </div>
+      </div>
+      <div class="project-modal-footer">
+        <a class="hud-btn hud-btn--primary" id="modal-repo" href="#" target="_blank" rel="noopener noreferrer">Ver Repositorio ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal para Núcleo Orblyss (Vida Fuera del Código) -->
+  <div class="project-modal life-modal" id="life-modal" role="dialog" aria-modal="true" aria-labelledby="life-modal-title" hidden>
+    <div class="project-modal-backdrop" data-life-modal-close></div>
+    <div class="hud-card project-modal-dialog life-modal-dialog">
+      <div class="project-modal-header">
+        <span class="hobby-tag" id="life-modal-tag"></span>
+        <div class="life-modal-head-actions">
+          <span class="font-mono life-modal-index" id="life-modal-index">01 / 08</span>
+          <button type="button" class="hud-btn hud-btn--ghost project-modal-close" id="life-modal-close" data-i18n="modalCloseLabel">Cerrar</button>
+        </div>
+      </div>
+      <div class="project-modal-banner life-modal-banner">
+        <img id="life-modal-img" src="" alt="">
+      </div>
+      <div class="project-modal-body">
+        <h3 class="project-modal-title" id="life-modal-title"></h3>
+        <p class="project-modal-desc" id="life-modal-desc"></p>
+      </div>
+      <div class="project-modal-footer life-modal-footer">
+        <button type="button" class="hud-btn hud-btn--ghost" id="life-modal-prev">← Anterior</button>
+        <button type="button" class="hud-btn hud-btn--primary" id="life-modal-next">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="hud-footer">
+    <div class="container hud-footer-inner">
+      <span data-i18n="footerLocation">© 2026 · Ciudad de Guatemala</span>
+      <div class="hud-footer-links">
+        <a href="https://github.com/Anderson-Oloroso" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/Anderson-oloroso" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:o.and871@gmail.com">Email</a>
+        <a href="#hero" data-i18n="footerTop">↑ Inicio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

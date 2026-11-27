@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 350" width="700" height="350">
-  <!-- HYDRA GYM CLI Banner: Gym Management System -->
+  <!-- HYDRA GYM Banner: Gym Management System -->
   <defs>
     <linearGradient id="bgHydra" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0a1a0d"/>
@@ -14,9 +14,9 @@
   <rect width="700" height="350" fill="url(#gridPattern3)"/>
   <g transform="translate(60, 45)">
     <rect x="0" y="0" width="130" height="34" rx="6" fill="#39ff14" stroke="#000" stroke-width="3"/>
-    <text x="65" y="23" font-family="'Orbitron', sans-serif" font-weight="900" font-size="13" fill="#000" text-anchor="middle">CLI &amp; MYSQL</text>
+    <text x="65" y="23" font-family="'Orbitron', sans-serif" font-weight="900" font-size="13" fill="#000" text-anchor="middle">NODE &amp; MYSQL</text>
     
-    <text x="0" y="90" font-family="'Orbitron', sans-serif" font-weight="900" font-size="34" fill="#ffffff" filter="drop-shadow(3px 3px 0 #000)">HYDRA GYM CLI</text>
+    <text x="0" y="90" font-family="'Orbitron', sans-serif" font-weight="900" font-size="34" fill="#ffffff" filter="drop-shadow(3px 3px 0 #000)">HYDRA GYM</text>
     <text x="0" y="125" font-family="'Fira Code', monospace" font-size="14" fill="#39ff14">Gestión Integral para Gimnasios</text>
     <text x="0" y="160" font-family="'Fira Code', monospace" font-size="12" fill="#a6eebb">Membresías · Planes · Nutrición · Flujo de Caja</text>
   </g>
@@ -25,6 +25,6 @@
     <rect x="40" y="90" width="120" height="20" rx="4" fill="#888" stroke="#000" stroke-width="3"/>
     <rect x="20" y="65" width="24" height="70" rx="6" fill="#39ff14" stroke="#000" stroke-width="3" filter="drop-shadow(3px 3px 0 #000)"/>
     <rect x="156" y="65" width="24" height="70" rx="6" fill="#39ff14" stroke="#000" stroke-width="3" filter="drop-shadow(3px 3px 0 #000)"/>
-    <text x="100" y="195" font-family="'Orbitron', sans-serif" font-weight="900" font-size="15" fill="#ffd400" text-anchor="middle">ACTIVE TERMINAL</text>
+    <text x="100" y="195" font-family="'Orbitron', sans-serif" font-weight="900" font-size="15" fill="#ffd400" text-anchor="middle">ACTIVE ENGINE</text>
   </g>
 </svg>
