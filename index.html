@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Henrik Anderson Oloroso García · Backend, Datos &amp; Ciberseguridad</title>
   <meta name="description" content="Portafolio y marca personal de Henrik Anderson Oloroso García (Anderson-Oloroso): APIs REST en Node.js, PostgreSQL, MySQL, Qdrant, Docker y sistemas RAG en n8n.">
-  <meta name="theme-color" content="#06080F">
+  <meta name="theme-color" content="#020307">
 
   <!-- OpenGraph -->
   <meta property="og:type" content="website">
@@ -30,8 +30,9 @@
   <div class="ambient-orb orb-primary" aria-hidden="true"></div>
   <div class="ambient-orb orb-secondary" aria-hidden="true"></div>
 
-  <!-- Motor Gráfico Interactivo de Fondo (60 FPS) -->
+  <!-- Motores Gráficos de Fondo (60 FPS) -->
   <canvas id="cyber-canvas" aria-hidden="true"></canvas>
+  <canvas id="dataflow-canvas" aria-hidden="true"></canvas>
 
   <!-- Header HUD Aerodinámico -->
   <header class="hud-header" id="hud-header">
@@ -98,10 +99,14 @@
   </header>
 
   <main id="main-content">
-    <!-- PORTAL 0: HERO & NÚCLEO HOLOGRÁFICO -->
+    <!-- PORTAL 0: HERO CON EFECTO HOLOGRÁFICO ORGÁNICO -->
     <section id="hero" class="portal-section portal-section--hero" data-portal-section="hero">
-      <div class="container">
-        <div class="hero-grid">
+      <div class="hero-ambient-stage" aria-hidden="true">
+        <canvas id="holo-core-canvas"></canvas>
+      </div>
+
+      <div class="container hero-foreground">
+        <div class="hero-grid hero-grid--editorial">
           <article class="hud-card hero-panel">
             <div>
               <div class="hero-eyebrow">
@@ -124,22 +129,6 @@
               <a class="hud-btn hud-btn--ghost" href="https://linkedin.com/in/Anderson-oloroso" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             </div>
           </article>
-
-          <aside class="hud-card portrait-panel holo-panel" aria-label="Núcleo holográfico 3D interactivo">
-            <div class="holo-panel-head">
-              <span class="font-mono holo-title" data-i18n="holoTitle">NÚCLEO HOLOGRÁFICO // 3D WIREFRAME</span>
-              <span class="font-mono holo-subtitle" data-i18n="holoSubtitle">ARRASTRA O DESPLAZA PARA ROTAR</span>
-            </div>
-
-            <div class="holo-canvas-wrap">
-              <canvas id="holo-core-canvas" aria-hidden="true"></canvas>
-            </div>
-
-            <div class="holo-coords-bar font-mono">
-              <span>POLY // 3D</span>
-              <code id="poly-coords">X: 0.00 | Y: 0.00 | Z: 0.00</code>
-            </div>
-          </aside>
         </div>
 
         <div class="hero-pillars">
@@ -159,17 +148,17 @@
       </div>
     </section>
 
-    <!-- PORTAL 1: PERFIL DE INGENIERÍA & FLUJO DE DATOS -->
+    <!-- PORTAL 1: PERFIL PROFESIONAL -->
     <section id="profile" class="portal-section" data-portal-section="profile">
       <div class="container">
         <div class="hud-divider">
-          <span class="hud-divider-tag" data-i18n="profileDivider">// PORTAL 01 · IDENTIDAD &amp; TELEMETRÍA</span>
+          <span class="hud-divider-tag" data-i18n="profileDivider">// PORTAL 01 · IDENTIDAD &amp; PERFIL</span>
           <span class="hud-divider-line" aria-hidden="true"></span>
           <span class="hud-divider-code">SEC-01 // PROFILE</span>
         </div>
 
         <header class="section-header" data-reveal>
-          <h2 class="section-title" data-i18n="profileTitle">Perfil de Ingeniería</h2>
+          <h2 class="section-title" data-i18n="profileTitle">Perfil Profesional</h2>
           <p class="section-desc" data-i18n="profileDesc">Trayectoria técnica orientada a sistemas backend confiables, bases de datos bien modeladas e IA fundamentada.</p>
         </header>
 
@@ -192,7 +181,7 @@
 
           <aside class="hud-card profile-details" data-reveal>
             <p class="profile-bio" data-i18n="profileBio">
-              Ingeniero en formación y técnico en desarrollo de software radicado en Ciudad de Guatemala con dominio de inglés C1. Me especializo en arquitecturas desacopladas por capas (routes → controllers → services → repositories), modelado relacional Data-First, búsqueda vectorial híbrida en Qdrant y automatización con n8n bajo prácticas sólidas de seguridad y pruebas reproducibles.
+              Técnico en desarrollo de software radicado en Ciudad de Guatemala con dominio de inglés C1. Me especializo en arquitecturas desacopladas por capas (routes → controllers → services → repositories), modelado relacional Data-First, búsqueda vectorial híbrida en Qdrant y automatización con n8n bajo estándares sólidos de seguridad y pruebas reproducibles.
             </p>
 
             <div class="telemetry-stats">
@@ -208,11 +197,6 @@
                 <strong>51</strong>
                 <span data-i18n="profileReposLabel">Repositorios GitHub</span>
               </div>
-            </div>
-
-            <div class="dataflow-wrap">
-              <span class="font-mono dataflow-label" data-i18n="dataflowLabel">FLUJO DE DATOS EN TIEMPO REAL</span>
-              <canvas id="dataflow-canvas" aria-hidden="true"></canvas>
             </div>
           </aside>
         </div>
@@ -348,22 +332,11 @@
           <p class="section-desc" data-i18n="lifeDesc">Disciplina física, estrategia en equipo y espacios de claridad mental que sostienen mi ritmo técnico.</p>
         </header>
 
-        <div class="orblyss-layout">
-          <div class="hud-card orblyss-ring-panel" data-reveal>
+        <div class="orblyss-stage-center" data-reveal>
+          <div class="hud-card orblyss-ring-panel orblyss-ring-panel--centered">
             <div class="orblyss-ring" id="orblyss-ring"></div>
-            <p class="orblyss-hint font-mono" data-i18n="orblyssHint">Selecciona un satélite para sintonizar la escena</p>
+            <p class="orblyss-hint font-mono" data-i18n="orblyssHint">Pasa el cursor sobre un icono para identificarlo · Haz clic para abrir su galería</p>
           </div>
-
-          <article class="hud-card life-photo-stage" id="life-photo-stage" data-reveal>
-            <div class="life-photo-media">
-              <img id="life-photo-img" src="assets/img/hobbies/futsal.jpg" alt="Futsal" loading="lazy">
-            </div>
-            <div class="life-photo-copy">
-              <span class="hobby-tag" id="life-tag">Deporte &amp; Sincronización</span>
-              <h3 class="hobby-title" id="life-title">Futsal</h3>
-              <p class="hobby-story" id="life-desc">Espacios dinámicos, toma de decisiones rápida y coordinación milimétrica en equipo.</p>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -380,7 +353,7 @@
         <div class="contact-layout">
           <article class="hud-card" data-reveal>
             <h2 class="section-title" data-i18n="contactTitle">Contacto &amp; Colaboración</h2>
-            <p class="section-desc" data-i18n="contactDesc">Abierto a posiciones Backend, Datos, DevOps o Ciberseguridad, y proyectos de ingeniería a medida.</p>
+            <p class="section-desc" data-i18n="contactDesc">Abierto a posiciones Backend, Datos, DevOps o Ciberseguridad, y desarrollo de software a medida.</p>
             <div class="hero-actions" style="margin-top: 22px;">
               <a class="hud-btn hud-btn--primary" href="mailto:o.and871@gmail.com">o.and871@gmail.com</a>
               <a class="hud-btn hud-btn--ghost" href="assets/cv/CV_Personalizado_Henrik_Anderson_Oloroso.pdf" download data-i18n="btnDownloadCv">Descargar CV</a>
@@ -445,10 +418,40 @@
     </div>
   </div>
 
+  <!-- Lightbox Modal para Núcleo Orblyss (Vida Fuera del Código) -->
+  <div class="project-modal life-modal" id="life-modal" role="dialog" aria-modal="true" aria-labelledby="life-modal-title" hidden>
+    <div class="project-modal-backdrop" data-life-modal-close></div>
+    <div class="hud-card project-modal-dialog life-modal-dialog">
+      <div class="project-modal-header">
+        <span class="hobby-tag" id="life-modal-tag"></span>
+        <div class="life-modal-head-actions">
+          <span class="font-mono life-modal-index" id="life-modal-index">01 / 08</span>
+          <button type="button" class="hud-btn hud-btn--ghost project-modal-close" id="life-modal-close" data-i18n="modalCloseLabel">Cerrar</button>
+        </div>
+      </div>
+      <div class="project-modal-banner life-modal-banner">
+        <img id="life-modal-img" src="" alt="">
+      </div>
+      <div class="project-modal-body">
+        <h3 class="project-modal-title" id="life-modal-title"></h3>
+        <p class="project-modal-desc" id="life-modal-desc"></p>
+      </div>
+      <div class="project-modal-footer life-modal-footer">
+        <button type="button" class="hud-btn hud-btn--ghost" id="life-modal-prev">← Anterior</button>
+        <button type="button" class="hud-btn hud-btn--primary" id="life-modal-next">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
   <footer class="hud-footer">
     <div class="container hud-footer-inner">
-      <span>© 2026 Henrik Anderson Oloroso García</span>
-      <span data-i18n="footerRole">Henrik Anderson Oloroso García · HTML5, CSS3 Dark-Only &amp; Vanilla JS ESM</span>
+      <span data-i18n="footerLocation">© 2026 · Ciudad de Guatemala</span>
+      <div class="hud-footer-links">
+        <a href="https://github.com/Anderson-Oloroso" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/Anderson-oloroso" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:o.and871@gmail.com">Email</a>
+        <a href="#hero" data-i18n="footerTop">↑ Inicio</a>
+      </div>
     </div>
   </footer>
 

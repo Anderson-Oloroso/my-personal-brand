@@ -6,7 +6,7 @@
 
 ## Objetivo
 
-Presentar el perfil ejecutivo y técnico de ingeniería en **Backend (Node.js/Express), Bases de Datos (PostgreSQL/MySQL/Qdrant), DevOps (Docker) y Ciberseguridad / IA aplicada (n8n + RAG)** mediante una experiencia visual madura de alto contraste, con animaciones físicas y volumétricas en tiempo real y cero dependencias externas de runtime.
+Presentar el perfil ejecutivo y técnico en **Backend (Node.js/Express), Bases de Datos (PostgreSQL/MySQL/Qdrant), DevOps (Docker) y Ciberseguridad / IA aplicada (n8n + RAG)** mediante una experiencia visual madura de alto contraste, con animaciones físicas y volumétricas en tiempo real y cero dependencias externas de runtime.
 
 ---
 

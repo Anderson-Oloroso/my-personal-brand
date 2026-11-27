@@ -219,8 +219,9 @@ textarea {
   }
 }
 
-/* Motor Canvas Principal 60 FPS */
-#cyber-canvas {
+/* Motores Canvas de Fondo 60 FPS */
+#cyber-canvas,
+#dataflow-canvas {
   position: fixed;
   inset: 0;
   width: 100%;
