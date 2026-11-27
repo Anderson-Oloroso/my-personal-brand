@@ -982,22 +982,39 @@
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 480px) {
+  .brand-mark {
+    gap: 6px;
+  }
+
   .brand-mark span:last-child {
-    font-size: 0.70rem;
+    font-size: 0.72rem;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .hud-controls {
+    gap: 5px;
   }
 
   #sfx-toggle,
   .hud-sfx-btn {
-    padding: 5px 8px;
-    font-size: 0.66rem;
-    gap: 5px;
+    padding: 5px 7px;
+    font-size: 0.65rem;
+    gap: 4px;
   }
 
   .hud-lang-select,
   #lang-select {
-    padding: 5px 8px;
-    font-size: 0.68rem;
+    padding: 5px 7px;
+    font-size: 0.66rem;
+  }
+
+  .sync-telemetry-pill {
+    padding: 4px 6px;
+    font-size: 0.66rem;
   }
 
   .sync-telemetry-pill span:first-child {
