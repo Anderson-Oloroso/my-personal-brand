@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 350" width="700" height="350">
-  <!-- Inventario Python CLI Banner -->
+  <!-- Inventario Python Banner -->
   <defs>
     <linearGradient id="bgInv" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#141400"/>
@@ -14,14 +14,14 @@
   <rect width="700" height="350" fill="url(#gridPattern5)"/>
   <g transform="translate(60, 45)">
     <rect x="0" y="0" width="130" height="34" rx="6" fill="#ffe600" stroke="#000" stroke-width="3"/>
-    <text x="65" y="23" font-family="'Orbitron', sans-serif" font-weight="900" font-size="13" fill="#000" text-anchor="middle">PYTHON CLI</text>
+    <text x="65" y="23" font-family="'Orbitron', sans-serif" font-weight="900" font-size="13" fill="#000" text-anchor="middle">PYTHON APP</text>
     
     <text x="0" y="90" font-family="'Orbitron', sans-serif" font-weight="900" font-size="34" fill="#ffffff" filter="drop-shadow(3px 3px 0 #000)">INVENTARIO TIENDA</text>
     <text x="0" y="125" font-family="'Fira Code', monospace" font-size="14" fill="#ffe600">Sistema Interactivo de Consola</text>
     <text x="0" y="160" font-family="'Fira Code', monospace" font-size="12" fill="#d4d48c">CRUD de Productos · Valoración total en tiempo real</text>
   </g>
   <g transform="translate(460, 80)">
-    <!-- Terminal Box & Python Symbol Stylized -->
+    <!-- Console Box & Python Symbol Stylized -->
     <rect x="20" y="40" width="140" height="100" rx="8" fill="rgba(0,0,0,0.7)" stroke="#ffe600" stroke-width="3" filter="drop-shadow(5px 5px 0 #000)"/>
     <text x="35" y="70" font-family="'Fira Code', monospace" font-size="14" fill="#39ff14">&gt; stock.val()</text>
     <text x="35" y="95" font-family="'Fira Code', monospace" font-size="12" fill="#fff">$ 14,250.00</text>
