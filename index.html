@@ -268,9 +268,9 @@
 
         <div class="hud-filters" id="stack-filters" role="group" aria-label="Filtrar tecnologías por categoría"></div>
 
-        <div class="stack-orbs-grid" id="stack-orbs-grid" data-reveal></div>
+        <p class="orblyss-hint stack-orbs-hint font-mono" data-i18n="orbSelectHint">Haz clic en cualquier tecnología para ver su descripción técnica</p>
 
-        <div class="hud-card orb-telemetry-readout" id="orb-telemetry-readout" aria-live="polite" data-reveal></div>
+        <div class="stack-orbs-grid" id="stack-orbs-grid" data-reveal></div>
       </div>
     </section>
 
@@ -431,6 +431,39 @@
       <div class="project-modal-footer life-modal-footer">
         <button type="button" class="hud-btn hud-btn--ghost" id="life-modal-prev">← Anterior</button>
         <button type="button" class="hud-btn hud-btn--primary" id="life-modal-next">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Inspección de Tecnología (Stack & Jump Orbs) -->
+  <div class="project-modal stack-modal" id="stack-modal" role="dialog" aria-modal="true" aria-labelledby="stack-modal-title" hidden>
+    <div class="project-modal-backdrop" data-stack-modal-close></div>
+    <div class="hud-card project-modal-dialog stack-modal-dialog">
+      <div class="project-modal-header">
+        <span class="hobby-tag stack-modal-cat" id="stack-modal-cat"></span>
+        <div class="life-modal-head-actions">
+          <span class="font-mono stack-modal-index" id="stack-modal-index">01 / 18</span>
+          <button type="button" class="hud-btn hud-btn--ghost project-modal-close" id="stack-modal-close" data-i18n="modalCloseLabel">Cerrar</button>
+        </div>
+      </div>
+      <div class="project-modal-body stack-modal-body">
+        <div class="stack-modal-hero">
+          <span class="stack-modal-icon" id="stack-modal-icon"></span>
+          <div class="stack-modal-title-wrap">
+            <h3 class="project-modal-title" id="stack-modal-title"></h3>
+            <span class="font-mono stack-modal-score" id="stack-modal-score"></span>
+          </div>
+        </div>
+        <div class="stack-modal-meter" aria-hidden="true">
+          <div class="stack-modal-meter-track">
+            <div class="stack-modal-meter-fill" id="stack-modal-meter-fill"></div>
+          </div>
+        </div>
+        <p class="project-modal-desc stack-modal-desc" id="stack-modal-desc"></p>
+      </div>
+      <div class="project-modal-footer life-modal-footer">
+        <button type="button" class="hud-btn hud-btn--ghost" id="stack-modal-prev">← Anterior</button>
+        <button type="button" class="hud-btn hud-btn--primary" id="stack-modal-next">Siguiente →</button>
       </div>
     </div>
   </div>

@@ -540,12 +540,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 22px;
-  margin-bottom: 28px;
-}
-
-#orb-telemetry-readout,
-.orb-telemetry-readout {
-  min-height: 132px;
+  margin-bottom: 0;
 }
 
 .stack-grid {

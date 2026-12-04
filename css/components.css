@@ -896,64 +896,97 @@ span.tactical-corners {
   }
 }
 
-/* Consola de Telemetría del Orbe Seleccionado (#orb-telemetry-readout) */
-.orb-readout-inner {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.stack-orbs-hint {
+  margin: -10px auto 22px;
+  text-align: center;
 }
 
-.orb-readout-head {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
+/* Modal de Inspección Técnica de Stack (#stack-modal) */
+.stack-modal-dialog {
+  width: min(100%, 560px);
+}
+
+.stack-modal-cat {
+  color: var(--orb-color, var(--accent-primary));
+}
+
+.stack-modal-index {
+  font-size: 0.74rem;
+  color: var(--orb-color, var(--accent-primary));
+  font-variant-numeric: tabular-nums;
+}
+
+.stack-modal-body {
   gap: 14px;
 }
 
-.orb-readout-icon {
-  width: 38px;
-  height: 38px;
+.stack-modal-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.stack-modal-icon {
+  width: 54px;
+  height: 54px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  padding: 7px;
-  background: rgba(13, 17, 23, 0.88);
-  border: 1px solid rgba(var(--accent-primary-rgb), 0.28);
-  border-radius: 8px;
+  padding: 10px;
+  background: rgba(13, 17, 23, 0.90);
+  border: 1px solid color-mix(in srgb, var(--orb-color, var(--accent-primary)) 45%, transparent);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
 }
 
-.orb-readout-icon img,
-.orb-readout-icon svg {
+.stack-modal-icon img,
+.stack-modal-icon svg {
   width: 100%;
   height: 100%;
 }
 
-.orb-readout-title {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  color: var(--text-primary);
+.stack-modal-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
 }
 
-.orb-readout-cat {
-  font-size: 0.72rem;
-  color: var(--orb-color, var(--accent-primary));
-}
-
-.orb-readout-score {
-  margin-left: auto;
-  padding: 5px 12px;
+.stack-modal-score {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 4px 10px;
   border-radius: 6px;
   background: rgba(var(--accent-primary-rgb), 0.12);
-  border: 1px solid var(--border-hud);
-  font-size: 0.74rem;
+  border: 1px solid color-mix(in srgb, var(--orb-color, var(--accent-primary)) 42%, transparent);
+  font-size: 0.72rem;
   font-weight: 700;
   color: var(--orb-color, var(--accent-primary));
 }
 
-.orb-readout-note {
-  color: var(--text-secondary);
-  font-size: 0.94rem;
+.stack-modal-meter-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.14);
+  overflow: hidden;
+}
+
+.stack-modal-meter-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: var(--orb-color, var(--accent-primary));
+  transition: width 0.35s var(--ease-cyber);
+}
+
+.project-modal-desc.stack-modal-desc,
+.stack-modal-desc {
+  text-align: left;
+  text-justify: auto;
+  hyphens: none;
+  font-size: 0.96rem;
+  line-height: 1.65;
 }
 
 /* Compatibilidad con Stack Preview & Barras */
@@ -1401,8 +1434,9 @@ span.tactical-corners {
   white-space: nowrap;
 }
 
-/* Modal de Detalle de Proyecto (#project-modal.is-open) y Galería Orblyss (#life-modal.is-open) */
+/* Modal de Detalle de Proyecto (#project-modal.is-open), Stack (#stack-modal.is-open) y Galería Orblyss (#life-modal.is-open) */
 #project-modal,
+#stack-modal,
 #life-modal {
   position: fixed;
   inset: 0;
@@ -1420,11 +1454,13 @@ span.tactical-corners {
 }
 
 #project-modal[hidden],
+#stack-modal[hidden],
 #life-modal[hidden] {
   display: none !important;
 }
 
 #project-modal.is-open,
+#stack-modal.is-open,
 #life-modal.is-open {
   opacity: 1;
   visibility: visible;
@@ -1439,6 +1475,7 @@ span.tactical-corners {
 
 #project-modal .modal-dialog,
 #project-modal .project-modal-dialog,
+#stack-modal .project-modal-dialog,
 #life-modal .project-modal-dialog {
   position: relative;
   z-index: 1;
@@ -1458,6 +1495,7 @@ span.tactical-corners {
 
 #project-modal.is-open .modal-dialog,
 #project-modal.is-open .project-modal-dialog,
+#stack-modal.is-open .project-modal-dialog,
 #life-modal.is-open .project-modal-dialog {
   transform: translateY(0) scale(1);
 }
@@ -1479,6 +1517,29 @@ span.tactical-corners {
 
 .life-modal-banner {
   aspect-ratio: 16 / 10;
+}
+
+.life-modal-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(13, 17, 23, 0) 68%, rgba(13, 17, 23, 0.45) 100%);
+  pointer-events: none;
+}
+
+#life-modal-img.is-switching {
+  animation: life-img-fade 0.32s var(--ease-cyber);
+}
+
+@keyframes life-img-fade {
+  from {
+    opacity: 0.35;
+    transform: scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .life-modal-footer {
