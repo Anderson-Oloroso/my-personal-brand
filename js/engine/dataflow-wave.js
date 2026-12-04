@@ -4,9 +4,9 @@
 
 const TAU = Math.PI * 2;
 const STEPS = 64;
-const DEFAULT_PRIMARY = [42, 143, 168];
-const DEFAULT_SECONDARY = [52, 168, 103];
-const WHITE_RGB = [230, 237, 243];
+const DEFAULT_PRIMARY = [245, 158, 11];
+const DEFAULT_SECONDARY = [251, 113, 133];
+const WHITE_RGB = [250, 243, 236];
 
 function lerp(a, b, t) {
   return a + (b - a) * t;

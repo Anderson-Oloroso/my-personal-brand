@@ -13,8 +13,8 @@ const ALPHA_TRAIL = 0.27;
 const ALPHA_PARTICLES = 0.25;
 const ALPHA_SPECULAR = 0.32;
 
-const DEFAULT_PRIMARY = [42, 143, 168];    // Calm Teal (#2A8FA8)
-const DEFAULT_SECONDARY = [52, 168, 103];  // Soft Emerald (#34A867)
+const DEFAULT_PRIMARY = [245, 158, 11];    // Amber Gold (#F59E0B)
+const DEFAULT_SECONDARY = [251, 113, 133]; // Sunset Coral (#FB7185)
 
 function parseRgbCssVar(varName, fallback) {
   const raw = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
@@ -372,7 +372,7 @@ export function initCanvasWorld(canvasEl, options = {}) {
     const colorKey = `${Math.round(primaryRgb[0])},${Math.round(primaryRgb[1])},${Math.round(primaryRgb[2])}|${Math.round(secondaryRgb[0])},${Math.round(secondaryRgb[1])},${Math.round(secondaryRgb[2])}`;
     const horizonInt = Math.round(horizonY);
 
-    // Deep GitHub Dark #0D1117 atmospheric horizon bloom (cached, circular bounds prevent seam)
+    // Warm Obsidian #14100E atmospheric horizon bloom (cached, circular bounds prevent seam)
     const glowRadius = Math.max(width * 0.58, 420);
     if (
       !cachedGlowGrad ||
@@ -393,8 +393,8 @@ export function initCanvasWorld(canvasEl, options = {}) {
       );
       cachedGlowGrad.addColorStop(0, rgba(primaryRgb, 0.12));
       cachedGlowGrad.addColorStop(0.38, rgba(secondaryRgb, 0.07));
-      cachedGlowGrad.addColorStop(0.75, 'rgba(13, 17, 23, 0.22)');
-      cachedGlowGrad.addColorStop(1, 'rgba(13, 17, 23, 0)');
+      cachedGlowGrad.addColorStop(0.75, 'rgba(20, 16, 14, 0.22)');
+      cachedGlowGrad.addColorStop(1, 'rgba(20, 16, 14, 0)');
     }
     ctx.fillStyle = cachedGlowGrad;
     ctx.beginPath();
@@ -442,14 +442,14 @@ export function initCanvasWorld(canvasEl, options = {}) {
       ctx.stroke();
     }
 
-    // GitHub Dark #0D1117 fog band softening the vanishing horizon (cached)
+    // Warm Obsidian #14100E fog band softening the vanishing horizon (cached)
     if (!cachedFogGrad || cacheFogHy !== horizonInt || cacheFogHeight !== height) {
       cacheFogHy = horizonInt;
       cacheFogHeight = height;
       cachedFogGrad = ctx.createLinearGradient(0, horizonY - 22, 0, horizonY + floorHeight * 0.36);
-      cachedFogGrad.addColorStop(0, 'rgba(13, 17, 23, 0.88)');
-      cachedFogGrad.addColorStop(0.32, 'rgba(13, 17, 23, 0.56)');
-      cachedFogGrad.addColorStop(1, 'rgba(13, 17, 23, 0)');
+      cachedFogGrad.addColorStop(0, 'rgba(20, 16, 14, 0.88)');
+      cachedFogGrad.addColorStop(0.32, 'rgba(20, 16, 14, 0.56)');
+      cachedFogGrad.addColorStop(1, 'rgba(20, 16, 14, 0)');
     }
     ctx.fillStyle = cachedFogGrad;
     ctx.fillRect(0, horizonY - 22, width, floorHeight * 0.36 + 22);

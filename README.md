@@ -1,6 +1,6 @@
 # Henrik Anderson Oloroso García — Personal Brand & Orbital HUD Portfolio
 
-> Portafolio profesional y marca personal de **Henrik Anderson Oloroso García (`Anderson-Oloroso`)**, construido con HTML5 semántico, CSS3 moderno (paleta unificada con mi perfil de GitHub en modo **Dark-Only**: `#0D1117`, `#0F172A`, `#161B22`, `#30363D`, `#0891B2`, `#2A8FA8`, `#34A867`, `#56D364` y `#79C0FF`, con gradientes especulares optimizados en GPU y `clip-path` biselado) y Vanilla JavaScript ES Modules con motor `<canvas>` unificado a 60 FPS.
+> Portafolio profesional y marca personal de **Henrik Anderson Oloroso García (`Anderson-Oloroso`)**, construido con HTML5 semántico, CSS3 moderno (paleta **Warm Sunset Obsidian** en modo **Dark-Only**: `#14100E`, `#1D1613`, `#261D19`, `#3D312B`, `#F59E0B`, `#FB7185`, `#F97316`, `#FBBF24` y `#14B8A6`, con gradientes especulares optimizados en GPU y `clip-path` biselado) y Vanilla JavaScript ES Modules con motor `<canvas>` unificado a 60 FPS.
 
 ---
 
@@ -103,6 +103,7 @@ Abrir luego `http://localhost:8095` en el navegador.
 - `release/v1.0.0` y `release/v1.1.0` — Cortes de lanzamiento versionados.
 - `feat/github-readme-palette-and-banners` y `release/v1.2.0` — Unificación visual con la paleta suavizada del perfil de GitHub (`#0D1117`, `#0F172A`, `#0891B2`, `#34A867`, `#56D364`, `#79C0FF`) y generación de 14 banners SVG con nombre sin badges duplicados.
 - `feat/hobby-images-and-stack-modal` y `release/v1.3.0` — Renovación de las 8 fotografías editoriales oscuras del núcleo Orblyss (`assets/img/hobbies/*.jpg`) y apertura inmediata de modal técnico (`#stack-modal`) al pulsar cualquier *Jump Orb* en lugar de mostrar la descripción al pie.
+- `feat/warm-lively-palette` y `release/v1.4.0` — Evolución a paleta cálida y animada **Warm Sunset Obsidian** (`#14100E`, `#1D1613`, ámbar `#F59E0B`, coral `#FB7185`, mandarina `#F97316`, oro `#FBBF24` y turquesa cálido `#14B8A6`) aplicada de forma consistente en tokens CSS, motores `<canvas>`, datos de portafolio y los 14 banners SVG.
 
 ---
 

@@ -1,71 +1,71 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="TechZone">
   <defs>
     <linearGradient id="bg-tech-zone" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0D1117"/>
-      <stop offset="55%" stop-color="#0F172A"/>
-      <stop offset="100%" stop-color="#0D1117"/>
+      <stop offset="0%" stop-color="#14100E"/>
+      <stop offset="55%" stop-color="#1D1613"/>
+      <stop offset="100%" stop-color="#14100E"/>
     </linearGradient>
     <linearGradient id="wave-tech-zone" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#0F172A" stop-opacity="0.25"/>
-      <stop offset="50%" stop-color="#0891B2" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#79C0FF" stop-opacity="0.26"/>
+      <stop offset="0%" stop-color="#1D1613" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#F97316" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#FB7185" stop-opacity="0.28"/>
     </linearGradient>
     <linearGradient id="bar-tech-zone" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0891B2"/>
-      <stop offset="100%" stop-color="#79C0FF"/>
+      <stop offset="0%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#FB7185"/>
     </linearGradient>
     <pattern id="grid-tech-zone" width="36" height="36" patternUnits="userSpaceOnUse">
-      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#21262D" stroke-width="1"/>
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#2B221D" stroke-width="1"/>
     </pattern>
   </defs>
 
   <rect width="800" height="450" fill="url(#bg-tech-zone)"/>
   <rect width="800" height="450" fill="url(#grid-tech-zone)" opacity="0.72"/>
 
-  <!-- Subtle README-style wave header & floor tint -->
+  <!-- Warm sunset wave header & floor tint -->
   <path d="M0,0 H800 V74 C640,104 510,36 330,68 C190,94 85,54 0,72 Z" fill="url(#wave-tech-zone)"/>
   <path d="M0,450 H800 V392 C660,364 520,420 320,394 C170,374 75,408 0,388 Z" fill="url(#wave-tech-zone)" opacity="0.65"/>
 
-  <!-- Outer subtle GitHub Dark border -->
-  <rect x="18" y="18" width="764" height="414" rx="14" fill="none" stroke="#30363D" stroke-width="1.2"/>
+  <!-- Outer subtle warm obsidian border -->
+  <rect x="18" y="18" width="764" height="414" rx="14" fill="none" stroke="#3D312B" stroke-width="1.2"/>
 
   <!-- Right-side architectural motif (top-right kept clear for SEC pill) -->
   
         <g transform="translate(638, 228)">
-          <ellipse cx="0" cy="-54" rx="64" ry="20" fill="#161B22" stroke="#0891B2" stroke-width="1.8"/>
-          <path d="M-64,-54 V46 C-64,57 -35,66 0,66 C35,66 64,57 64,46 V-54" fill="#161B22" fill-opacity="0.75" stroke="#0891B2" stroke-width="1.8"/>
-          <path d="M-64,-20 C-64,-9 -35,0 0,0 C35,0 64,-9 64,-20 M-64,14 C-64,25 -35,34 0,34 C35,34 64,25 64,14" fill="none" stroke="#79C0FF" stroke-opacity="0.68" stroke-width="1.6"/>
+          <ellipse cx="0" cy="-54" rx="64" ry="20" fill="#261D19" stroke="#F97316" stroke-width="1.8"/>
+          <path d="M-64,-54 V46 C-64,57 -35,66 0,66 C35,66 64,57 64,46 V-54" fill="#261D19" fill-opacity="0.75" stroke="#F97316" stroke-width="1.8"/>
+          <path d="M-64,-20 C-64,-9 -35,0 0,0 C35,0 64,-9 64,-20 M-64,14 C-64,25 -35,34 0,34 C35,34 64,25 64,14" fill="none" stroke="#FB7185" stroke-opacity="0.72" stroke-width="1.6"/>
         </g>
 
   <!-- Left vertical palette bar matching banner -->
   <rect x="44" y="138" width="4" height="168" rx="2" fill="url(#bar-tech-zone)"/>
 
   <!-- Domain code pill -->
-  <rect x="56" y="48" width="221.20000000000002" height="28" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1.1"/>
-  <circle cx="72" cy="62" r="4" fill="#79C0FF"/>
-  <text x="84" y="66" fill="#79C0FF" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="12" font-weight="600">SEC-10 · DATA FIRST SQL</text>
+  <rect x="56" y="48" width="221.20000000000002" height="28" rx="6" fill="#261D19" stroke="#3D312B" stroke-width="1.1"/>
+  <circle cx="72" cy="62" r="4" fill="#FB7185"/>
+  <text x="84" y="66" fill="#FBBF24" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="12" font-weight="600">SEC-10 · DATA FIRST SQL</text>
 
   <!-- Primary Project Name -->
-  <text x="60" y="206" fill="#E6EDF3" font-family="'Space Grotesk', 'Segoe UI', -apple-system, sans-serif" font-size="50" font-weight="700" letter-spacing="-0.6">TechZone</text>
-  <text x="60" y="246" fill="#8B949E" font-family="'Segoe UI', -apple-system, sans-serif" font-size="18.5" font-weight="500">Modelo Relacional &amp; Rutinas PL/pgSQL</text>
+  <text x="60" y="206" fill="#FAF3EC" font-family="'Space Grotesk', 'Segoe UI', -apple-system, sans-serif" font-size="50" font-weight="700" letter-spacing="-0.6">TechZone</text>
+  <text x="60" y="246" fill="#C8B6A6" font-family="'Segoe UI', -apple-system, sans-serif" font-size="18.5" font-weight="500">Modelo Relacional &amp; Rutinas PL/pgSQL</text>
 
   <!-- Subtle accent divider -->
-  <line x1="60" y1="274" x2="290" y2="274" stroke="#0891B2" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="60" y1="274" x2="290" y2="274" stroke="#F97316" stroke-opacity="0.48" stroke-width="1.5" stroke-linecap="round"/>
 
   <!-- Stack tags -->
   <g>
     
-      <rect x="56" y="352" width="118" height="32" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
-      <text x="115" y="372" text-anchor="middle" fill="#8B949E" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600">PostgreSQL</text>
+      <rect x="56" y="352" width="118" height="32" rx="7" fill="#261D19" stroke="#3D312B" stroke-width="1.2"/>
+      <text x="115" y="372" text-anchor="middle" fill="#C8B6A6" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600">PostgreSQL</text>
     
-      <rect x="184" y="352" width="100" height="32" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
-      <text x="234" y="372" text-anchor="middle" fill="#8B949E" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600">PL/pgSQL</text>
+      <rect x="184" y="352" width="100" height="32" rx="7" fill="#261D19" stroke="#3D312B" stroke-width="1.2"/>
+      <text x="234" y="372" text-anchor="middle" fill="#C8B6A6" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600">PL/pgSQL</text>
     
-      <rect x="294" y="352" width="100" height="32" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
-      <text x="344" y="372" text-anchor="middle" fill="#8B949E" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600">ER Model</text>
+      <rect x="294" y="352" width="100" height="32" rx="7" fill="#261D19" stroke="#3D312B" stroke-width="1.2"/>
+      <text x="344" y="372" text-anchor="middle" fill="#C8B6A6" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600">ER Model</text>
     
-      <rect x="404" y="352" width="76" height="32" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
-      <text x="442" y="372" text-anchor="middle" fill="#8B949E" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600">DQL</text>
+      <rect x="404" y="352" width="76" height="32" rx="7" fill="#261D19" stroke="#3D312B" stroke-width="1.2"/>
+      <text x="442" y="372" text-anchor="middle" fill="#C8B6A6" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600">DQL</text>
     
   </g>
 </svg>
