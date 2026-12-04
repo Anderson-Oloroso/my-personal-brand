@@ -102,6 +102,7 @@ Abrir luego `http://localhost:8095` en el navegador.
 - `fix/fps-optimization-and-cleanup` — Consolidación a canvas único, eliminación de blurs costosos de GPU, pausa por viewport/modal, eliminación de `Disponible` y retiro de gráfica GitHub hacia el perfil `Anderson-Oloroso`.
 - `release/v1.0.0` y `release/v1.1.0` — Cortes de lanzamiento versionados.
 - `feat/github-readme-palette-and-banners` y `release/v1.2.0` — Unificación visual con la paleta suavizada del perfil de GitHub (`#0D1117`, `#0F172A`, `#0891B2`, `#34A867`, `#56D364`, `#79C0FF`) y generación de 14 banners SVG con nombre sin badges duplicados.
+- `feat/hobby-images-and-stack-modal` y `release/v1.3.0` — Renovación de las 8 fotografías editoriales oscuras del núcleo Orblyss (`assets/img/hobbies/*.jpg`) y apertura inmediata de modal técnico (`#stack-modal`) al pulsar cualquier *Jump Orb* en lugar de mostrar la descripción al pie.
 
 ---
 

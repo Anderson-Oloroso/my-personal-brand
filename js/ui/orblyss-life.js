@@ -215,8 +215,12 @@ export function initOrblyssLife(initialLang = 'es') {
 
     modalEl.style.setProperty('--life-color', hobby.color);
     if (modalImgEl) {
+      modalImgEl.classList.remove('is-switching');
       modalImgEl.src = hobby.image;
       modalImgEl.alt = label;
+      window.requestAnimationFrame(() => {
+        modalImgEl.classList.add('is-switching');
+      });
     }
     if (modalTagEl) modalTagEl.textContent = tag;
     if (modalTitleEl) modalTitleEl.textContent = label;
