@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="MasterPass">
+  <defs>
+    <linearGradient id="bg-master-pass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="55%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#0D1117"/>
+    </linearGradient>
+    <linearGradient id="wave-master-pass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0F172A" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#56D364" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#2A8FA8" stop-opacity="0.26"/>
+    </linearGradient>
+    <linearGradient id="bar-master-pass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#56D364"/>
+      <stop offset="100%" stop-color="#2A8FA8"/>
+    </linearGradient>
+    <pattern id="grid-master-pass" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#21262D" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg-master-pass)"/>
+  <rect width="800" height="450" fill="url(#grid-master-pass)" opacity="0.72"/>
+
+  <!-- Subtle README-style wave header & floor tint -->
+  <path d="M0,0 H800 V74 C640,104 510,36 330,68 C190,94 85,54 0,72 Z" fill="url(#wave-master-pass)"/>
+  <path d="M0,450 H800 V392 C660,364 520,420 320,394 C170,374 75,408 0,388 Z" fill="url(#wave-master-pass)" opacity="0.65"/>
+
+  <!-- Outer subtle GitHub Dark border -->
+  <rect x="18" y="18" width="764" height="414" rx="14" fill="none" stroke="#30363D" stroke-width="1.2"/>
+
+  <!-- Right-side architectural motif (top-right kept clear for SEC pill) -->
+  
+        <g transform="translate(638, 228)">
+          <path d="M0,-82 L68,-52 L68,6 C68,52 34,78 0,92 C-34,78 -68,52 -68,6 L-68,-52 Z" fill="#161B22" fill-opacity="0.82" stroke="#56D364" stroke-width="2"/>
+          <path d="M0,-58 L46,-36 L46,4 C46,38 22,58 0,68 C-22,58 -46,38 -46,4 L-46,-36 Z" fill="none" stroke="#2A8FA8" stroke-opacity="0.55" stroke-width="1.4"/>
+          <rect x="-18" y="-12" width="36" height="28" rx="5" fill="#0D1117" stroke="#56D364" stroke-width="1.8"/>
+          <path d="M-10,-12 V-22 A10,10 0 0 1 10,-22 V-12" fill="none" stroke="#2A8FA8" stroke-width="2"/>
+          <circle cx="0" cy="2" r="3.5" fill="#2A8FA8"/>
+        </g>
+
+  <!-- Left vertical palette bar matching banner -->
+  <rect x="44" y="138" width="4" height="168" rx="2" fill="url(#bar-master-pass)"/>
+
+  <!-- Domain code pill -->
+  <rect x="56" y="48" width="212.8" height="28" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1.1"/>
+  <circle cx="72" cy="62" r="4" fill="#2A8FA8"/>
+  <text x="84" y="66" fill="#79C0FF" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="12" font-weight="600">SEC-07 · CYBERSECURITY</text>
+
+  <!-- Primary Project Name -->
+  <text x="60" y="206" fill="#E6EDF3" font-family="'Space Grotesk', 'Segoe UI', -apple-system, sans-serif" font-size="50" font-weight="700" letter-spacing="-0.6">MasterPass</text>
+  <text x="60" y="246" fill="#8B949E" font-family="'Segoe UI', -apple-system, sans-serif" font-size="18.5" font-weight="500">Bóveda Criptográfica AES-128 &amp; SHA-256</text>
+
+  <!-- Subtle accent divider -->
+  <line x1="60" y1="274" x2="290" y2="274" stroke="#56D364" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Stack tags -->
+  <g>
+    
+      <rect x="56" y="352" width="82" height="32" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+      <text x="97" y="372" text-anchor="middle" fill="#8B949E" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600">Python</text>
+    
+      <rect x="148" y="352" width="91" height="32" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+      <text x="193.5" y="372" text-anchor="middle" fill="#8B949E" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600">AES-128</text>
+    
+      <rect x="249" y="352" width="82" height="32" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+      <text x="290" y="372" text-anchor="middle" fill="#8B949E" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600">Fernet</text>
+    
+      <rect x="341" y="352" width="91" height="32" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+      <text x="386.5" y="372" text-anchor="middle" fill="#8B949E" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600">SHA-256</text>
+    
+  </g>
+</svg>

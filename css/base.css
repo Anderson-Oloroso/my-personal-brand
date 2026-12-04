@@ -26,9 +26,9 @@ body {
   min-height: 100vh;
   background-color: var(--bg-void);
   background-image:
-    radial-gradient(circle at 16% 10%, rgba(var(--accent-secondary-rgb), 0.10), transparent 44%),
-    radial-gradient(circle at 84% 78%, rgba(var(--accent-primary-rgb), 0.08), transparent 46%),
-    linear-gradient(180deg, rgba(4, 6, 13, 0.45) 0%, rgba(2, 3, 7, 0.92) 100%);
+    radial-gradient(circle at 16% 10%, rgba(var(--accent-secondary-rgb), 0.07), transparent 44%),
+    radial-gradient(circle at 84% 78%, rgba(var(--accent-primary-rgb), 0.06), transparent 46%),
+    linear-gradient(180deg, rgba(15, 23, 42, 0.38) 0%, rgba(13, 17, 23, 0.94) 100%);
   color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -166,9 +166,9 @@ textarea {
   height: clamp(320px, 42vw, 620px);
   background: radial-gradient(
     circle,
-    rgba(var(--accent-primary-rgb), 0.14) 0%,
-    rgba(var(--accent-primary-rgb), 0.06) 35%,
-    rgba(var(--accent-primary-rgb), 0.015) 68%,
+    rgba(var(--accent-primary-rgb), 0.09) 0%,
+    rgba(var(--accent-primary-rgb), 0.035) 35%,
+    rgba(var(--accent-primary-rgb), 0.01) 68%,
     transparent 76%
   );
   animation: orb-drift-primary 22s ease-in-out infinite alternate;
@@ -181,9 +181,9 @@ textarea {
   height: clamp(300px, 38vw, 560px);
   background: radial-gradient(
     circle,
-    rgba(var(--accent-secondary-rgb), 0.14) 0%,
-    rgba(var(--accent-secondary-rgb), 0.06) 35%,
-    rgba(var(--accent-secondary-rgb), 0.015) 68%,
+    rgba(var(--accent-secondary-rgb), 0.09) 0%,
+    rgba(var(--accent-secondary-rgb), 0.035) 35%,
+    rgba(var(--accent-secondary-rgb), 0.01) 68%,
     transparent 76%
   );
   animation: orb-drift-secondary 26s ease-in-out infinite alternate;

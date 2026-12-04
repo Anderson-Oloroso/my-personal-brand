@@ -17,17 +17,8 @@ function escapeHtml(text) {
 function createBannerFallbackUri(title, badge) {
   const safeTitle = String(title).slice(0, 32).replace(/[<>&"']/g, '');
   const safeBadge = String(badge).slice(0, 22).replace(/[<>&"']/g, '');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#020307"/><stop offset="100%" stop-color="#131B2E"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/><g stroke="#00F0FF" stroke-opacity="0.22" fill="none"><path d="M0 90h640M0 180h640M0 270h640M160 0v360M320 0v360M480 0v360"/></g><rect x="44" y="44" width="552" height="272" rx="8" fill="none" stroke="#8B2CF5" stroke-opacity="0.6" stroke-width="2"/><text x="72" y="138" fill="#00F0FF" font-family="monospace" font-size="18">${safeBadge}</text><text x="72" y="196" fill="#F8FAFC" font-family="sans-serif" font-weight="700" font-size="28">${safeTitle}</text></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0D1117"/><stop offset="100%" stop-color="#0F172A"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><rect x="24" y="24" width="752" height="402" rx="12" fill="none" stroke="#30363D" stroke-width="1.5"/><text x="64" y="180" fill="#79C0FF" font-family="monospace" font-size="18">${safeBadge}</text><text x="64" y="242" fill="#E6EDF3" font-family="sans-serif" font-weight="700" font-size="38">${safeTitle}</text></svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-}
-
-function renderProjectLogoBadge(project, title) {
-  if (!project.logo) return '';
-  return `
-    <span class="project-logo-badge">
-      <img src="${escapeHtml(project.logo)}" alt="${escapeHtml(title)} logo" loading="lazy" decoding="async">
-    </span>
-  `;
 }
 
 export function initProjectsShowcase(initialLang = 'es') {
@@ -126,7 +117,6 @@ export function initProjectsShowcase(initialLang = 'es') {
       >
         <div class="triptych-side-banner">
           <img src="${escapeHtml(project.image)}" alt="${escapeHtml(title)}" data-fallback-img loading="lazy" decoding="async">
-          ${renderProjectLogoBadge(project, title)}
         </div>
         <div class="triptych-side-body">
           <span class="project-badge">${escapeHtml(project.sectorCode)} · ${escapeHtml(project.badge)}</span>
@@ -153,7 +143,6 @@ export function initProjectsShowcase(initialLang = 'es') {
       <article class="hud-card project-card triptych-main-card">
         <div class="project-banner">
           <img src="${escapeHtml(project.image)}" alt="${escapeHtml(title)}" data-fallback-img decoding="async">
-          ${renderProjectLogoBadge(project, title)}
           <span class="triptych-sector-pill font-mono">${escapeHtml(project.sectorCode)}</span>
         </div>
         <div class="project-body">
@@ -273,9 +262,6 @@ export function initProjectsShowcase(initialLang = 'es') {
 
     if (modalBannerWrapEl) {
       modalBannerWrapEl.querySelectorAll('.project-logo-badge').forEach((el) => el.remove());
-      if (project.logo) {
-        modalBannerWrapEl.insertAdjacentHTML('beforeend', renderProjectLogoBadge(project, title));
-      }
     }
 
     if (modalDiagramWrapEl) {
