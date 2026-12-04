@@ -1,5 +1,5 @@
 /* ==========================================================================
-   JUMP ORBS & CIRCULAR METERING — STACK & DOMINIO TÉCNICO (PORTAL 03)
+   JUMP ORBS & MODAL DE INSPECCIÓN TÉCNICA — STACK & DOMINIO (PORTAL 03)
    ========================================================================== */
 
 import { PORTFOLIO_DATA, renderTechIcon } from '../data/portfolio-data.js';
@@ -18,13 +18,26 @@ export function initJumpOrbs(initialLang = 'es') {
   const filtersEl = document.getElementById('stack-filters');
   const metersEl = document.getElementById('stack-meters');
   const gridEl = document.getElementById('stack-orbs-grid');
-  const readoutEl = document.getElementById('orb-telemetry-readout');
+
+  const modalEl = document.getElementById('stack-modal');
+  const modalCloseBtn = document.getElementById('stack-modal-close');
+  const modalCatEl = document.getElementById('stack-modal-cat');
+  const modalIndexEl = document.getElementById('stack-modal-index');
+  const modalIconEl = document.getElementById('stack-modal-icon');
+  const modalTitleEl = document.getElementById('stack-modal-title');
+  const modalScoreEl = document.getElementById('stack-modal-score');
+  const modalMeterFillEl = document.getElementById('stack-modal-meter-fill');
+  const modalDescEl = document.getElementById('stack-modal-desc');
+  const modalPrevBtn = document.getElementById('stack-modal-prev');
+  const modalNextBtn = document.getElementById('stack-modal-next');
 
   if (!gridEl) return null;
 
   let currentLang = initialLang === 'en' ? 'en' : 'es';
   let activeFilter = 'all';
   let selectedOrbId = PORTFOLIO_DATA.stackItems[0]?.id || null;
+  let isModalOpen = false;
+  let lastFocusedEl = null;
 
   const FILTER_DEFS = [
     { id: 'all', key: 'stackFilterAll' },
@@ -32,6 +45,11 @@ export function initJumpOrbs(initialLang = 'es') {
     { id: 'data', key: 'stackFilterData' },
     { id: 'devops', key: 'stackFilterDevops' }
   ];
+
+  function getFilteredItems() {
+    if (activeFilter === 'all') return PORTFOLIO_DATA.stackItems;
+    return PORTFOLIO_DATA.stackItems.filter((item) => item.category === activeFilter);
+  }
 
   function renderMeters() {
     if (!metersEl) return;
@@ -93,40 +111,85 @@ export function initJumpOrbs(initialLang = 'es') {
     }).join('');
   }
 
-  function updateReadout(item) {
-    if (!readoutEl) return;
+  function syncSelectedOrbUI() {
+    gridEl.querySelectorAll('.jump-orb').forEach((el) => {
+      const match = el.getAttribute('data-orb-id') === selectedOrbId;
+      el.classList.toggle('is-selected', match);
+      el.setAttribute('aria-pressed', String(match));
+    });
+  }
+
+  function populateStackModal(item, items = getFilteredItems()) {
+    if (!modalEl || !item) return;
     const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.es;
-
-    if (!item) {
-      readoutEl.innerHTML = `<span class="font-mono">${escapeHtml(dict.orbSelectHint)}</span>`;
-      return;
-    }
-
     const note = currentLang === 'en' ? item.noteEn : item.noteEs;
     const catLabels = {
       backend: dict.stackFilterBackend,
       data: dict.stackFilterData,
       devops: dict.stackFilterDevops
     };
+    const itemIndex = Math.max(0, items.findIndex((entry) => entry.id === item.id));
+    const idxText = `${String(itemIndex + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
 
-    readoutEl.innerHTML = `
-      <div class="orb-readout-inner" style="--orb-color: ${escapeHtml(item.color)};">
-        <div class="orb-readout-head">
-          <span class="orb-readout-icon">${renderTechIcon(item.name)}</span>
-          <div>
-            <strong class="orb-readout-title">${escapeHtml(item.name)}</strong>
-            <span class="orb-readout-cat font-mono">${escapeHtml(catLabels[item.category] || item.category)}</span>
-          </div>
-          <span class="orb-readout-score font-mono">${escapeHtml(dict.orbMasteryLabel)} // ${item.mastery}%</span>
-        </div>
-        <p class="orb-readout-note">${escapeHtml(note)}</p>
-      </div>
-    `;
+    modalEl.style.setProperty('--orb-color', item.color);
+    if (modalCatEl) modalCatEl.textContent = catLabels[item.category] || item.category;
+    if (modalIndexEl) modalIndexEl.textContent = idxText;
+    if (modalIconEl) modalIconEl.innerHTML = renderTechIcon(item.name);
+    if (modalTitleEl) modalTitleEl.textContent = item.name;
+    if (modalScoreEl) modalScoreEl.textContent = `${dict.orbMasteryLabel} // ${item.mastery}%`;
+    if (modalMeterFillEl) modalMeterFillEl.style.width = `${item.mastery}%`;
+    if (modalDescEl) modalDescEl.textContent = note;
+    if (modalPrevBtn) modalPrevBtn.textContent = `← ${dict.lifeModalPrev}`;
+    if (modalNextBtn) modalNextBtn.textContent = `${dict.lifeModalNext} →`;
+    if (modalCloseBtn) modalCloseBtn.textContent = dict.modalCloseLabel;
   }
 
-  function getFilteredItems() {
-    if (activeFilter === 'all') return PORTFOLIO_DATA.stackItems;
-    return PORTFOLIO_DATA.stackItems.filter((item) => item.category === activeFilter);
+  function openStackModal(orbId) {
+    if (!modalEl) return;
+    const items = getFilteredItems();
+    const item = items.find((entry) => entry.id === orbId)
+      || PORTFOLIO_DATA.stackItems.find((entry) => entry.id === orbId);
+    if (!item) return;
+
+    selectedOrbId = item.id;
+    syncSelectedOrbUI();
+    populateStackModal(item, items);
+
+    lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    isModalOpen = true;
+    modalEl.hidden = false;
+    modalEl.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    window.dispatchEvent(new CustomEvent('brand:modalstate', { detail: { open: true } }));
+    modalCloseBtn?.focus();
+  }
+
+  function closeStackModal() {
+    if (!modalEl || !isModalOpen) return;
+    isModalOpen = false;
+    modalEl.classList.remove('is-open');
+    modalEl.hidden = true;
+    document.body.style.overflow = '';
+    window.dispatchEvent(new CustomEvent('brand:modalstate', { detail: { open: false } }));
+    if (lastFocusedEl) {
+      lastFocusedEl.focus();
+      lastFocusedEl = null;
+    }
+    window.dispatchEvent(new CustomEvent('brand:sfx', { detail: { type: 'modal-close' } }));
+  }
+
+  function stepStackModal(delta) {
+    const items = getFilteredItems();
+    if (!items.length) return;
+    const currentIndex = Math.max(0, items.findIndex((entry) => entry.id === selectedOrbId));
+    const nextIndex = (currentIndex + delta + items.length) % items.length;
+    const nextItem = items[nextIndex];
+    if (!nextItem) return;
+
+    selectedOrbId = nextItem.id;
+    syncSelectedOrbUI();
+    populateStackModal(nextItem, items);
+    window.dispatchEvent(new CustomEvent('brand:sfx', { detail: { type: 'orb', id: nextItem.id } }));
   }
 
   function triggerShockwave(btnEl) {
@@ -171,8 +234,10 @@ export function initJumpOrbs(initialLang = 'es') {
       })
       .join('');
 
-    const activeItem = items.find((item) => item.id === selectedOrbId) || items[0] || null;
-    updateReadout(activeItem);
+    if (isModalOpen) {
+      const activeItem = items.find((item) => item.id === selectedOrbId) || items[0] || null;
+      if (activeItem) populateStackModal(activeItem, items);
+    }
   }
 
   function renderAll(lang = currentLang) {
@@ -197,19 +262,11 @@ export function initJumpOrbs(initialLang = 'es') {
     const orbBtn = event.target instanceof Element ? event.target.closest('[data-orb-id]') : null;
     if (!orbBtn) return;
     const orbId = orbBtn.getAttribute('data-orb-id');
-    const item = PORTFOLIO_DATA.stackItems.find((entry) => entry.id === orbId);
-    if (!item) return;
-
-    selectedOrbId = item.id;
-    gridEl.querySelectorAll('.jump-orb').forEach((el) => {
-      const match = el.getAttribute('data-orb-id') === selectedOrbId;
-      el.classList.toggle('is-selected', match);
-      el.setAttribute('aria-pressed', String(match));
-    });
+    if (!orbId) return;
 
     triggerShockwave(orbBtn);
-    updateReadout(item);
-    window.dispatchEvent(new CustomEvent('brand:sfx', { detail: { type: 'orb', id: item.id } }));
+    openStackModal(orbId);
+    window.dispatchEvent(new CustomEvent('brand:sfx', { detail: { type: 'orb', id: orbId } }));
   });
 
   gridEl.addEventListener('pointerenter', (event) => {
@@ -218,6 +275,30 @@ export function initJumpOrbs(initialLang = 'es') {
       triggerShockwave(orbBtn);
     }
   }, true);
+
+  modalCloseBtn?.addEventListener('click', closeStackModal);
+  modalPrevBtn?.addEventListener('click', () => stepStackModal(-1));
+  modalNextBtn?.addEventListener('click', () => stepStackModal(1));
+
+  modalEl?.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (event.target === modalEl || target?.hasAttribute('data-stack-modal-close')) {
+      closeStackModal();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (!isModalOpen) return;
+    if (event.key === 'Escape') {
+      closeStackModal();
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      stepStackModal(-1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      stepStackModal(1);
+    }
+  });
 
   renderAll(currentLang);
 

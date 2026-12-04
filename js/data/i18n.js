@@ -60,7 +60,7 @@ export const TRANSLATIONS = {
     stackFilterBackend: 'Backend',
     stackFilterData: 'Datos & Vector',
     stackFilterDevops: 'DevOps & IA',
-    orbSelectHint: 'Pulsa un Jump Orb para inspeccionar telemetría técnica',
+    orbSelectHint: 'Haz clic en cualquier tecnología para ver su descripción técnica',
     orbMasteryLabel: 'DOMINIO',
 
     projectsDivider: '// PORTAL 04 · CUBIERTA DE MANDO HOLOGRÁFICA',
@@ -158,7 +158,7 @@ export const TRANSLATIONS = {
     stackFilterBackend: 'Backend',
     stackFilterData: 'Data & Vector',
     stackFilterDevops: 'DevOps & AI',
-    orbSelectHint: 'Click any Jump Orb to inspect live technical telemetry',
+    orbSelectHint: 'Click any technology orb to view its technical description',
     orbMasteryLabel: 'MASTERY',
 
     projectsDivider: '// PORTAL 04 · HOLOGRAPHIC COMMAND DECK',
