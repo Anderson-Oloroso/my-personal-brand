@@ -1,19 +1,19 @@
 # Henrik Anderson Oloroso García — Personal Brand & Orbital HUD Portfolio
 
-> Portafolio profesional y marca personal de **Henrik Anderson Oloroso García (`Anderson-Oloroso`)**, construido con HTML5 semántico, CSS3 moderno (tokens dinámicos por 6 portales, negro abisal `#020307`, Glassmorphism HUD con gradientes especulares optimizados en GPU, `clip-path` biselado) y Vanilla JavaScript ES Modules con motor `<canvas>` unificado a 60 FPS en modo **Dark-Only**.
+> Portafolio profesional y marca personal de **Henrik Anderson Oloroso García (`Anderson-Oloroso`)**, construido con HTML5 semántico, CSS3 moderno (paleta unificada con mi perfil de GitHub en modo **Dark-Only**: `#0D1117`, `#0F172A`, `#161B22`, `#30363D`, `#0891B2`, `#2A8FA8`, `#34A867`, `#56D364` y `#79C0FF`, con gradientes especulares optimizados en GPU y `clip-path` biselado) y Vanilla JavaScript ES Modules con motor `<canvas>` unificado a 60 FPS.
 
 ---
 
 ## Objetivo
 
-Presentar el perfil ejecutivo y técnico en **Backend (Node.js/Express), Bases de Datos (PostgreSQL/MySQL/Qdrant), DevOps (Docker) y Ciberseguridad / IA aplicada (n8n + RAG)** mediante una experiencia visual madura de alto contraste, con animaciones físicas y volumétricas en tiempo real y cero dependencias externas de runtime.
+Presentar el perfil ejecutivo y técnico en **Backend (Node.js/Express), Bases de Datos (PostgreSQL/MySQL/Qdrant), DevOps (Docker) y Ciberseguridad / IA aplicada (n8n + RAG)** mediante una experiencia visual madura alineada cromáticamente con el perfil de GitHub, con animaciones físicas y volumétricas en tiempo real y cero dependencias externas de runtime.
 
 ---
 
 ## Tecnologías & Motores Visuales
 
 - **HTML5 Semántico:** jerarquía única de `<h1>`, metadatos OpenGraph completos y 6 Portales HUD (`Hero`, `Perfil`, `Experiencia`, `Ecosistema`, `Proyectos`, `Vida & Contacto`).
-- **CSS3 Moderno (Dark-Only `#020307`):** Custom Properties dinámicas mutando entre 6 paletas de Portal, orbes ambientales por gradiente radial sin filtros costosos de CPU/GPU, pausa automática de animaciones CSS fuera de viewport (`.is-in-view`), barra `scaleX()` en compositor GPU, Tríptico Holográfico con perspectiva 3D y anillo radial *Orblyss*.
+- **CSS3 Moderno (GitHub Markdown Dark `#0D1117`):** Custom Properties dinámicas mutando entre 6 paletas suaves Cian/Esmeralda, orbes ambientales por gradiente radial sin filtros costosos de CPU/GPU, pausa automática de animaciones CSS fuera de viewport (`.is-in-view`), barra `scaleX()` en compositor GPU, Tríptico Holográfico con perspectiva 3D y anillo radial *Orblyss*.
 - **Motores `<canvas>` 60 FPS (`js/engine/`):**
   - `canvas-world.js`: Canvas unificado de fondo con DPR adaptativo, cuadrícula en perspectiva infinita, polvo con sprites cacheados y cubo con físicas parabólicas + salto predictivo.
   - `dataflow-wave.js`: Capa de flujo de telemetría multi-armónico (`createDataFlowLayer`) con buffers tipados `Float32Array` y pulsos de datos integrados en `#cyber-canvas`.
@@ -43,11 +43,15 @@ my-personal-brand/
 │       ├── Hnk.jpeg
 │       ├── favicon.ico
 │       ├── ia.svg
-│       ├── tutorbot.jpg
 │       ├── hobbies/            # 8 fotografías reales
-│       └── projects/           # Banners SVG y diagramas locales (14 proyectos)
+│       └── projects/
+│           ├── banners/        # 14 banners SVG limpios con el nombre de cada proyecto
+│           ├── minerva-diagram.png
+│           └── karenflix-diagram.png
+├── scripts/
+│   └── generate-project-banners.mjs
 ├── css/
-│   ├── tokens.css              # Tokens negro abisal Dark-Only y 6 paletas de Portal
+│   ├── tokens.css              # Tokens GitHub Dark (#0D1117 / #0891B2 / #34A867) y 6 portales
 │   ├── base.css                # Reset, orbes ambientales, scroll reveal y canvas base
 │   ├── layout.css              # Header HUD, Tríptico 3D, Orblyss Ring y layout responsivo
 │   └── components.css          # Tarjetas especulares, Jump Orbs, modales y barras HUD
@@ -97,6 +101,7 @@ Abrir luego `http://localhost:8095` en el navegador.
 - `feat/mature-orbital-redesign` — Rediseño negro abisal `#020307`, motores volumétricos 3D (`holo-core`, `dataflow-wave`, `iso-scanner`), `Jump Orbs`, `Tríptico Holográfico` (14 repositorios), anillo `Orblyss` y audio Web Audio API opt-in.
 - `fix/fps-optimization-and-cleanup` — Consolidación a canvas único, eliminación de blurs costosos de GPU, pausa por viewport/modal, eliminación de `Disponible` y retiro de gráfica GitHub hacia el perfil `Anderson-Oloroso`.
 - `release/v1.0.0` y `release/v1.1.0` — Cortes de lanzamiento versionados.
+- `feat/github-readme-palette-and-banners` y `release/v1.2.0` — Unificación visual con la paleta suavizada del perfil de GitHub (`#0D1117`, `#0F172A`, `#0891B2`, `#34A867`, `#56D364`, `#79C0FF`) y generación de 14 banners SVG con nombre sin badges duplicados.
 
 ---
 

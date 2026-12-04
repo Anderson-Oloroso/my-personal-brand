@@ -23,18 +23,18 @@ export const TECH_ICONS = {
   HTML5: '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" loading="lazy">',
   CSS3: '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" loading="lazy">',
   'C++': '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++" loading="lazy">',
-  Qdrant: '<svg viewBox="0 0 24 24" fill="none" stroke="#FF007A" stroke-width="2" aria-hidden="true"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7"/><circle cx="12" cy="12" r="3" fill="#00F0FF" stroke="none"/></svg>',
+  Qdrant: '<svg viewBox="0 0 24 24" fill="none" stroke="#4BA3C7" stroke-width="2" aria-hidden="true"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7"/><circle cx="12" cy="12" r="3" fill="#3FB950" stroke="none"/></svg>',
   GitHub: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>',
   Postman: '<svg viewBox="0 0 24 24" fill="none" stroke="#FF6C37" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l6-4-2 6-4-2z" fill="#FF6C37" stroke="none"/></svg>',
-  Bruno: '<svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8"/></svg>',
-  'JWT & Security': '<svg viewBox="0 0 24 24" fill="none" stroke="#00FF88" stroke-width="2" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><circle cx="12" cy="11" r="2.2" fill="#00F0FF" stroke="none"/></svg>',
-  JWT: '<svg viewBox="0 0 24 24" fill="none" stroke="#00FF88" stroke-width="2" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><circle cx="12" cy="11" r="2.2" fill="#00F0FF" stroke="none"/></svg>',
-  Security: '<svg viewBox="0 0 24 24" fill="none" stroke="#00FF88" stroke-width="2" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/></svg>',
+  Bruno: '<svg viewBox="0 0 24 24" fill="none" stroke="#D29922" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8"/></svg>',
+  'JWT & Security': '<svg viewBox="0 0 24 24" fill="none" stroke="#3FB950" stroke-width="2" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><circle cx="12" cy="11" r="2.2" fill="#4BA3C7" stroke="none"/></svg>',
+  JWT: '<svg viewBox="0 0 24 24" fill="none" stroke="#3FB950" stroke-width="2" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><circle cx="12" cy="11" r="2.2" fill="#4BA3C7" stroke="none"/></svg>',
+  Security: '<svg viewBox="0 0 24 24" fill="none" stroke="#3FB950" stroke-width="2" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/></svg>',
   n8n: '<svg viewBox="0 0 24 24" fill="#EA4B71" aria-hidden="true"><circle cx="12" cy="4.5" r="2.6"/><circle cx="5" cy="13" r="2.6"/><circle cx="19" cy="13" r="2.6"/><circle cx="12" cy="19.5" r="2.6"/></svg>',
-  'Gemini API': '<svg viewBox="0 0 24 24" fill="none" stroke="#00F0FF" stroke-width="2" aria-hidden="true"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z"/></svg>',
-  Gemini: '<svg viewBox="0 0 24 24" fill="none" stroke="#00F0FF" stroke-width="2" aria-hidden="true"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z"/></svg>',
+  'Gemini API': '<svg viewBox="0 0 24 24" fill="none" stroke="#79C0FF" stroke-width="2" aria-hidden="true"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z"/></svg>',
+  Gemini: '<svg viewBox="0 0 24 24" fill="none" stroke="#79C0FF" stroke-width="2" aria-hidden="true"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z"/></svg>',
   'Prompt Design & IA': '<img src="assets/img/ia.svg" alt="Prompt Design & IA" loading="lazy">',
-  WebSockets: '<svg viewBox="0 0 24 24" fill="none" stroke="#00F0FF" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7V15M4 12a8 8 0 0 1 8-8"/></svg>'
+  WebSockets: '<svg viewBox="0 0 24 24" fill="none" stroke="#2A8FA8" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7V15M4 12a8 8 0 0 1 8-8"/></svg>'
 };
 
 export function renderTechIcon(techName) {
@@ -75,7 +75,7 @@ export const PORTFOLIO_DATA = {
       roleEn: 'Backend Developer — OMS',
       badgeEs: 'ACTIVO // OMS BACKEND',
       badgeEn: 'ACTIVE // OMS BACKEND',
-      color: '#00F0FF',
+      color: '#2A8FA8',
       layers: ['Routes & Validation', 'OMS Core Services', 'Redis + WebSockets', 'SQL & Docker Stack'],
       m1LabelEs: 'Tiempo Real & Caché',
       m1LabelEn: 'Real-Time & Cache',
@@ -97,7 +97,7 @@ export const PORTFOLIO_DATA = {
       roleEn: 'Backend Developer & Scrum Master — ALBA',
       badgeEs: 'SALUD & AGILE // ALBA',
       badgeEn: 'HEALTH & AGILE // ALBA',
-      color: '#00FF88',
+      color: '#34A867',
       layers: ['QR Role Pairing', 'Firebase Auth', 'Medication Alerts', 'Scrum Sprint Sync'],
       m1LabelEs: 'Vinculación Segura',
       m1LabelEn: 'Secure Pairing',
@@ -119,21 +119,21 @@ export const PORTFOLIO_DATA = {
       labelEs: 'Backend & APIs',
       labelEn: 'Backend & APIs',
       percent: 90,
-      color: '#00F0FF'
+      color: '#2A8FA8'
     },
     {
       id: 'data',
       labelEs: 'Datos & Vectorial',
       labelEn: 'Data & Vector',
       percent: 89,
-      color: '#00FF88'
+      color: '#34A867'
     },
     {
       id: 'devops',
       labelEs: 'DevOps & IA Aplicada',
       labelEn: 'DevOps & Applied AI',
       percent: 86,
-      color: '#FF007A'
+      color: '#4BA3C7'
     }
   ],
 
@@ -143,7 +143,7 @@ export const PORTFOLIO_DATA = {
       name: 'Node.js',
       category: 'backend',
       mastery: 92,
-      color: '#00FF88',
+      color: '#3FB950',
       noteEs: 'Runtime principal v20+ ESM para APIs de alta concurrencia y servicios modulares.',
       noteEn: 'Primary v20+ ESM runtime for high-concurrency REST APIs and modular services.'
     },
@@ -152,7 +152,7 @@ export const PORTFOLIO_DATA = {
       name: 'Express',
       category: 'backend',
       mastery: 90,
-      color: '#00F0FF',
+      color: '#2A8FA8',
       noteEs: 'Enrutamiento desacoplado, middlewares de seguridad, DTOs y manejo centralizado de errores.',
       noteEn: 'Decoupled routing, boundary security middlewares, DTOs, and centralized error handling.'
     },
@@ -161,7 +161,7 @@ export const PORTFOLIO_DATA = {
       name: 'JavaScript',
       category: 'backend',
       mastery: 92,
-      color: '#FFD600',
+      color: '#D29922',
       noteEs: 'ES Modules nativos en backend y frontend Vanilla sin dependencias innecesarias.',
       noteEn: 'Native ES Modules across backend services and zero-bloat Vanilla frontend systems.'
     },
@@ -170,7 +170,7 @@ export const PORTFOLIO_DATA = {
       name: 'Python',
       category: 'backend',
       mastery: 85,
-      color: '#38BDF8',
+      color: '#4BA3C7',
       noteEs: 'Automatización, criptografía aplicada (Fernet/SHA-256) y lógica de datos.',
       noteEn: 'Automation scripting, applied cryptography (Fernet/SHA-256), and structured data logic.'
     },
@@ -179,7 +179,7 @@ export const PORTFOLIO_DATA = {
       name: 'TypeScript',
       category: 'backend',
       mastery: 78,
-      color: '#3B82F6',
+      color: '#79C0FF',
       noteEs: 'Tipado estricto para contratos de servicios y mantenibilidad de código.',
       noteEn: 'Strict static typing for service contracts and long-term maintainability.'
     },
@@ -188,7 +188,7 @@ export const PORTFOLIO_DATA = {
       name: 'JWT & Security',
       category: 'backend',
       mastery: 86,
-      color: '#00FF88',
+      color: '#34A867',
       noteEs: 'Autenticación stateless, bcrypt, RBAC, CORS, express-validator y express-rate-limit.',
       noteEn: 'Stateless auth, bcrypt hashing, RBAC, CORS, express-validator, and rate limiting.'
     },
@@ -197,7 +197,7 @@ export const PORTFOLIO_DATA = {
       name: 'PostgreSQL',
       category: 'data',
       mastery: 90,
-      color: '#00F0FF',
+      color: '#2A8FA8',
       noteEs: 'Modelado relacional normalizado, separación ddl/dml/dql e índices analíticos.',
       noteEn: 'Normalized relational modeling, strict ddl/dml/dql separation, and query indexing.'
     },
@@ -206,7 +206,7 @@ export const PORTFOLIO_DATA = {
       name: 'PL/pgSQL',
       category: 'data',
       mastery: 86,
-      color: '#38BDF8',
+      color: '#4BA3C7',
       noteEs: 'Procedimientos almacenados, funciones transaccionales y triggers de integridad.',
       noteEn: 'Stored procedures, transactional routines, and data integrity triggers.'
     },
@@ -215,7 +215,7 @@ export const PORTFOLIO_DATA = {
       name: 'MySQL',
       category: 'data',
       mastery: 90,
-      color: '#FF5E00',
+      color: '#0891B2',
       noteEs: 'Connection Pools con mysql2, transacciones ACID y consultas parametrizadas.',
       noteEn: 'Connection pools with mysql2, ACID transactions, and parameterized queries.'
     },
@@ -224,7 +224,7 @@ export const PORTFOLIO_DATA = {
       name: 'Qdrant',
       category: 'data',
       mastery: 85,
-      color: '#FF007A',
+      color: '#56D364',
       noteEs: 'Búsqueda semántica vectorial con filtrado híbrido por payload en sistemas RAG.',
       noteEn: 'Semantic vector retrieval with hybrid payload filtering for grounded RAG pipelines.'
     },
@@ -233,7 +233,7 @@ export const PORTFOLIO_DATA = {
       name: 'MongoDB',
       category: 'data',
       mastery: 80,
-      color: '#10B981',
+      color: '#34A867',
       noteEs: 'Persistencia documental y memoria conversacional para asistentes de IA.',
       noteEn: 'Document persistence and conversational memory stores for AI assistants.'
     },
@@ -242,7 +242,7 @@ export const PORTFOLIO_DATA = {
       name: 'Redis',
       category: 'data',
       mastery: 82,
-      color: '#EF4444',
+      color: '#D29922',
       noteEs: 'Caché en memoria, estados efímeros y soporte para eventos en tiempo real.',
       noteEn: 'In-memory caching, ephemeral state, and real-time event coordination.'
     },
@@ -251,7 +251,7 @@ export const PORTFOLIO_DATA = {
       name: 'Docker',
       category: 'devops',
       mastery: 88,
-      color: '#00F0FF',
+      color: '#0891B2',
       noteEs: 'Contenerización reproducible con Dockerfile y Docker Compose multi-servicio.',
       noteEn: 'Reproducible multi-service container orchestration via Dockerfile and Docker Compose.'
     },
@@ -260,7 +260,7 @@ export const PORTFOLIO_DATA = {
       name: 'n8n',
       category: 'devops',
       mastery: 86,
-      color: '#FF007A',
+      color: '#3FB950',
       noteEs: 'Orquestación de flujos webhook, pipelines RAG versionados y bots empresariales.',
       noteEn: 'Webhook workflow orchestration, versioned RAG pipelines, and enterprise bots.'
     },
@@ -269,7 +269,7 @@ export const PORTFOLIO_DATA = {
       name: 'Gemini API',
       category: 'devops',
       mastery: 85,
-      color: '#7000FF',
+      color: '#79C0FF',
       noteEs: 'Embeddings gemini-embedding-001 (@google/genai) y prompts con rol inalterable.',
       noteEn: 'gemini-embedding-001 (@google/genai) embeddings and immutable system-role prompts.'
     },
@@ -278,7 +278,7 @@ export const PORTFOLIO_DATA = {
       name: 'Git',
       category: 'devops',
       mastery: 90,
-      color: '#FF5E00',
+      color: '#4BA3C7',
       noteEs: 'Flujo Gitflow por ramas de feature, integración limpia e historial trazable.',
       noteEn: 'Clean Gitflow branching, atomic commits, and traceable release history.'
     },
@@ -287,7 +287,7 @@ export const PORTFOLIO_DATA = {
       name: 'Bruno',
       category: 'devops',
       mastery: 86,
-      color: '#FFD600',
+      color: '#D29922',
       noteEs: 'Colecciones HTTP versionadas junto al código fuente para pruebas reproducibles.',
       noteEn: 'Git-friendly HTTP request collections alongside source code for repeatable API testing.'
     },
@@ -296,7 +296,7 @@ export const PORTFOLIO_DATA = {
       name: 'Postman',
       category: 'devops',
       mastery: 88,
-      color: '#FF5E00',
+      color: '#2A8FA8',
       noteEs: 'Validación de contratos REST, variables de entorno y suites de endpoints.',
       noteEn: 'REST contract verification, environment variables, and endpoint test suites.'
     }
@@ -319,8 +319,7 @@ export const PORTFOLIO_DATA = {
       architectureEn:
         'Abstract OOP base layers, dual HttpOnly cookie + Bearer JWT with 4-role RBAC, MySQL triggers and stored procedures, Docker Compose, and Bruno test suites.',
       tags: ['Node.js', 'Express 5', 'MySQL', 'Docker'],
-      image: 'assets/img/projects/orion-link-cover.jpg',
-      logo: 'assets/img/projects/logos/orion-link-logo.png',
+      image: 'assets/img/projects/banners/orion-link-backend.svg',
       repoUrl: 'https://github.com/Anderson-Oloroso/orion-link-backend',
       syncPercent: 100
     },
@@ -340,7 +339,7 @@ export const PORTFOLIO_DATA = {
       architectureEn:
         'Strict layered architecture (routes → controllers → services → repositories) with centralized error handling and indexed semantic search.',
       tags: ['Node.js', 'Express 5', 'Qdrant', 'Gemini API'],
-      image: 'assets/img/projects/qtrail-cover.jpg',
+      image: 'assets/img/projects/banners/qtrail.svg',
       repoUrl: 'https://github.com/Anderson-Oloroso/qtrail',
       syncPercent: 100
     },
@@ -360,8 +359,7 @@ export const PORTFOLIO_DATA = {
       architectureEn:
         'MySQL connection pools, boundary validation via express-validator, versioned Bruno HTTP test collections, and containerized deployment.',
       tags: ['Node.js', 'MySQL', 'JWT', 'Docker'],
-      image: 'assets/img/projects/minerva-cover.jpg',
-      logo: 'assets/img/projects/logos/minerva-logo-dark.png',
+      image: 'assets/img/projects/banners/minerva-backend.svg',
       diagram: 'assets/img/projects/minerva-diagram.png',
       repoUrl: 'https://github.com/Anderson-Oloroso/minerva-backend',
       syncPercent: 100
@@ -382,7 +380,7 @@ export const PORTFOLIO_DATA = {
       architectureEn:
         'Relational MySQL2/promise schema with startup SemVer validation, express-rate-limit, interactive OpenAPI docs, and reproducible containers.',
       tags: ['Node.js', 'Express', 'MySQL', 'JWT'],
-      image: 'assets/img/projects/karenflix-cover.jpg',
+      image: 'assets/img/projects/banners/karenflix-backend.svg',
       diagram: 'assets/img/projects/karenflix-diagram.png',
       repoUrl: 'https://github.com/Anderson-Oloroso/karenflix-backend',
       syncPercent: 100
@@ -403,7 +401,7 @@ export const PORTFOLIO_DATA = {
       architectureEn:
         'Grounded RAG pipeline retrieving verified product and policy context from Qdrant to prevent out-of-domain hallucinations.',
       tags: ['n8n', 'Qdrant', 'Gemini', 'MongoDB'],
-      image: 'assets/img/projects/tessa-cover.jpg',
+      image: 'assets/img/projects/banners/tessa.svg',
       repoUrl: 'https://github.com/Anderson-Oloroso/tessa',
       syncPercent: 100
     },
@@ -423,8 +421,7 @@ export const PORTFOLIO_DATA = {
       architectureEn:
         'Domain-decoupled architecture isolating the RAG workflow and vector indexing layer from the transactional backend.',
       tags: ['n8n', 'Qdrant', 'Docker', 'RAG'],
-      image: 'assets/img/projects/lueurfle-cover.jpg',
-      logo: 'assets/img/projects/logos/lueur-logo-dark.svg',
+      image: 'assets/img/projects/banners/lueurfle-n8n-rag.svg',
       repoUrl: 'https://github.com/Anderson-Oloroso/lueurfle-n8n-rag',
       syncPercent: 100
     },
@@ -444,7 +441,7 @@ export const PORTFOLIO_DATA = {
       architectureEn:
         'Zero plaintext storage; OS secrets module generates high-entropy passwords with single-session visual exposure.',
       tags: ['Python', 'AES-128', 'SHA-256', 'Security'],
-      image: 'assets/img/projects/master-pass-cover.jpg',
+      image: 'assets/img/projects/banners/master-pass.svg',
       repoUrl: 'https://github.com/Anderson-Oloroso/master-pass',
       syncPercent: 100
     },
@@ -464,7 +461,7 @@ export const PORTFOLIO_DATA = {
       architectureEn:
         'Independently runnable Node.js 20 LTS ESM modules backed by versioned Bruno HTTP request collections.',
       tags: ['Node.js', 'Express', 'MySQL', 'Docker'],
-      image: 'assets/img/projects/node-express-core-cover.jpg',
+      image: 'assets/img/projects/banners/node-express-core.svg',
       repoUrl: 'https://github.com/Anderson-Oloroso/node-express-core',
       syncPercent: 100
     },
@@ -484,8 +481,7 @@ export const PORTFOLIO_DATA = {
       architectureEn:
         'Zero repository credentials: local browser key storage and clean modular ES6 components with zero runtime bloat.',
       tags: ['JavaScript', 'Gemini API', 'ESM', 'Security'],
-      image: 'assets/img/projects/nexo-night.png',
-      logo: 'assets/img/projects/logos/nexo-icon.png',
+      image: 'assets/img/projects/banners/nexo-bot.svg',
       repoUrl: 'https://github.com/Anderson-Oloroso/nexo-bot',
       syncPercent: 100
     },
@@ -505,7 +501,7 @@ export const PORTFOLIO_DATA = {
       architectureEn:
         'Built under a Data-First workflow starting from business requirements and ER modeling prior to stored procedures.',
       tags: ['PostgreSQL', 'PL/pgSQL', 'ER Model', 'SQL'],
-      image: 'assets/img/projects/tech-zone-cover.jpg',
+      image: 'assets/img/projects/banners/tech-zone.svg',
       repoUrl: 'https://github.com/Anderson-Oloroso/tech-zone',
       syncPercent: 100
     },
@@ -525,7 +521,7 @@ export const PORTFOLIO_DATA = {
       architectureEn:
         'Chained middlewares for payload validation, per-IP request throttling, and consistent HTTP error contracts.',
       tags: ['Express', 'Rate Limit', 'Docker', 'REST'],
-      image: 'assets/img/projects/countries-cover.jpg',
+      image: 'assets/img/projects/banners/countries-express-rate-limit.svg',
       repoUrl: 'https://github.com/Anderson-Oloroso/countries-express-rate-limit',
       syncPercent: 100
     },
@@ -545,7 +541,7 @@ export const PORTFOLIO_DATA = {
       architectureEn:
         'Event-driven webhook integration handling availability routing and real-time Telegram notifications.',
       tags: ['n8n', 'Telegram API', 'Webhooks', 'Automation'],
-      image: 'assets/img/tutorbot.jpg',
+      image: 'assets/img/projects/banners/proyecto-tutorbot.svg',
       repoUrl: 'https://github.com/Anderson-Oloroso/proyecto-tutorbot',
       syncPercent: 100
     },
@@ -565,7 +561,7 @@ export const PORTFOLIO_DATA = {
       architectureEn:
         'Feature-modular design with deterministic income/expense calculations and membership lifecycle persistence.',
       tags: ['Node.js', 'JavaScript', 'MySQL', 'Architecture'],
-      image: 'assets/img/projects/hydra-gym-cover.jpg',
+      image: 'assets/img/projects/banners/hydra-gym.svg',
       repoUrl: 'https://github.com/Anderson-Oloroso/hydra-gym',
       syncPercent: 100
     },
@@ -585,7 +581,7 @@ export const PORTFOLIO_DATA = {
       architectureEn:
         'Clean separation between input handling, inventory validation rules, and aggregate reporting.',
       tags: ['Python', 'CRUD', 'Data Structures'],
-      image: 'assets/img/projects/inventario-cover.jpg',
+      image: 'assets/img/projects/banners/inventario-tienda.svg',
       repoUrl: 'https://github.com/Anderson-Oloroso/inventario-tienda',
       syncPercent: 100
     }
@@ -601,9 +597,9 @@ export const PORTFOLIO_DATA = {
       storyEs: 'Espacios dinámicos, toma de decisiones rápida y coordinación milimétrica en equipo.',
       storyEn: 'Dynamic spaces, rapid decision-making, and tight squad coordination.',
       image: 'assets/img/hobbies/futsal.jpg',
-      color: '#00F0FF',
+      color: '#2A8FA8',
       glyphSvg:
-        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="hg-fut" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#F8FAFC"/><stop offset="65%" stop-color="#94A3B8"/><stop offset="100%" stop-color="#1E293B"/></radialGradient></defs><circle cx="16" cy="16" r="13" fill="url(#hg-fut)" stroke="#00F0FF" stroke-width="1.4"/><polygon points="16,9 21,13 19,19 13,19 11,13" fill="#0F172A"/><path d="M16 3v6M27 11l-6 2M23 25l-4-6M9 25l4-6M5 11l6 2" stroke="#0F172A" stroke-width="1.4" stroke-linecap="round"/></svg>'
+        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="hg-fut" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#E6EDF3"/><stop offset="65%" stop-color="#8B949E"/><stop offset="100%" stop-color="#1E293B"/></radialGradient></defs><circle cx="16" cy="16" r="13" fill="url(#hg-fut)" stroke="#2A8FA8" stroke-width="1.4"/><polygon points="16,9 21,13 19,19 13,19 11,13" fill="#0F172A"/><path d="M16 3v6M27 11l-6 2M23 25l-4-6M9 25l4-6M5 11l6 2" stroke="#0F172A" stroke-width="1.4" stroke-linecap="round"/></svg>'
     },
     {
       id: 'codm',
@@ -614,9 +610,9 @@ export const PORTFOLIO_DATA = {
       storyEs: 'Coordinación táctica, reflejos bajo presión y comunicación clara de escuadra.',
       storyEn: 'Tactical coordination, sharp reflexes under pressure, and clear squad comms.',
       image: 'assets/img/hobbies/codm.jpg',
-      color: '#FF007A',
+      color: '#58A6FF',
       glyphSvg:
-        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="hg-cod" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#FF007A" stop-opacity="0.45"/><stop offset="100%" stop-color="#090D16"/></radialGradient></defs><circle cx="16" cy="16" r="12" fill="url(#hg-cod)" stroke="#FF007A" stroke-width="1.5"/><circle cx="16" cy="16" r="7" fill="none" stroke="#F8FAFC" stroke-width="1.2" stroke-dasharray="3 2"/><path d="M16 2v6M16 24v6M2 16h6M24 16h6" stroke="#00F0FF" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#00F0FF"/></svg>'
+        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="hg-cod" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#4BA3C7" stop-opacity="0.38"/><stop offset="100%" stop-color="#0D1117"/></radialGradient></defs><circle cx="16" cy="16" r="12" fill="url(#hg-cod)" stroke="#58A6FF" stroke-width="1.5"/><circle cx="16" cy="16" r="7" fill="none" stroke="#E6EDF3" stroke-width="1.2" stroke-dasharray="3 2"/><path d="M16 2v6M16 24v6M2 16h6M24 16h6" stroke="#2A8FA8" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#79C0FF"/></svg>'
     },
     {
       id: 'calisthenics',
@@ -627,9 +623,9 @@ export const PORTFOLIO_DATA = {
       storyEs: 'Control corporal, constancia diaria y progresión técnica de fuerza.',
       storyEn: 'Body control, daily consistency, and progressive strength mastery.',
       image: 'assets/img/hobbies/calisthenics.jpg',
-      color: '#00FF88',
+      color: '#3FB950',
       glyphSvg:
-        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="hg-cal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00FF88"/><stop offset="100%" stop-color="#00F0FF"/></linearGradient></defs><path d="M5 7h22" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round"/><path d="M10 7v7M22 7v7" stroke="#CBD5E1" stroke-width="1.6"/><circle cx="10" cy="19" r="5" fill="none" stroke="url(#hg-cal)" stroke-width="2.6"/><circle cx="22" cy="19" r="5" fill="none" stroke="url(#hg-cal)" stroke-width="2.6"/></svg>'
+        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="hg-cal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3FB950"/><stop offset="100%" stop-color="#2A8FA8"/></linearGradient></defs><path d="M5 7h22" stroke="#8B949E" stroke-width="2.4" stroke-linecap="round"/><path d="M10 7v7M22 7v7" stroke="#CBD5E1" stroke-width="1.6"/><circle cx="10" cy="19" r="5" fill="none" stroke="url(#hg-cal)" stroke-width="2.6"/><circle cx="22" cy="19" r="5" fill="none" stroke="url(#hg-cal)" stroke-width="2.6"/></svg>'
     },
     {
       id: 'reading',
@@ -640,9 +636,9 @@ export const PORTFOLIO_DATA = {
       storyEs: 'Nuevas perspectivas, criterio técnico y aprendizaje continuo fuera de la rutina.',
       storyEn: 'Fresh perspectives, technical judgment, and continuous deep learning.',
       image: 'assets/img/hobbies/reading.jpg',
-      color: '#FFD600',
+      color: '#D29922',
       glyphSvg:
-        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="hg-bk1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FEF08A"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient></defs><path d="M4 8.5A3 3 0 0 1 7 6h9v19H7a3 3 0 0 0-3 3V8.5z" fill="url(#hg-bk1)" fill-opacity="0.22" stroke="#FFD600" stroke-width="1.6"/><path d="M28 8.5A3 3 0 0 0 25 6h-9v19h9a3 3 0 0 1 3 3V8.5z" fill="#0F172A" stroke="#FFD600" stroke-width="1.6"/><path d="M7.5 11h5M7.5 15h4M19.5 11h5M19.5 15h4" stroke="#F8FAFC" stroke-width="1.3" stroke-linecap="round"/></svg>'
+        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="hg-bk1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E3B341"/><stop offset="100%" stop-color="#D29922"/></linearGradient></defs><path d="M4 8.5A3 3 0 0 1 7 6h9v19H7a3 3 0 0 0-3 3V8.5z" fill="url(#hg-bk1)" fill-opacity="0.22" stroke="#D29922" stroke-width="1.6"/><path d="M28 8.5A3 3 0 0 0 25 6h-9v19h9a3 3 0 0 1 3 3V8.5z" fill="#0F172A" stroke="#D29922" stroke-width="1.6"/><path d="M7.5 11h5M7.5 15h4M19.5 11h5M19.5 15h4" stroke="#E6EDF3" stroke-width="1.3" stroke-linecap="round"/></svg>'
     },
     {
       id: 'walking',
@@ -653,9 +649,9 @@ export const PORTFOLIO_DATA = {
       storyEs: 'Movimiento pausado para ordenar ideas complejas de arquitectura y diseño.',
       storyEn: 'Paced movement to untangle and structure complex architecture decisions.',
       image: 'assets/img/hobbies/walking.jpg',
-      color: '#38BDF8',
+      color: '#4BA3C7',
       glyphSvg:
-        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="hg-cmp" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35"/><stop offset="100%" stop-color="#090D16"/></radialGradient></defs><circle cx="16" cy="16" r="12" fill="url(#hg-cmp)" stroke="#38BDF8" stroke-width="1.6"/><polygon points="16,6 19.5,16 16,14 12.5,16" fill="#00F0FF"/><polygon points="16,26 19.5,16 16,18 12.5,16" fill="#64748B"/><circle cx="16" cy="16" r="1.8" fill="#F8FAFC"/></svg>'
+        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="hg-cmp" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#4BA3C7" stop-opacity="0.35"/><stop offset="100%" stop-color="#0D1117"/></radialGradient></defs><circle cx="16" cy="16" r="12" fill="url(#hg-cmp)" stroke="#4BA3C7" stroke-width="1.6"/><polygon points="16,6 19.5,16 16,14 12.5,16" fill="#79C0FF"/><polygon points="16,26 19.5,16 16,18 12.5,16" fill="#6E7681"/><circle cx="16" cy="16" r="1.8" fill="#E6EDF3"/></svg>'
     },
     {
       id: 'family',
@@ -666,9 +662,9 @@ export const PORTFOLIO_DATA = {
       storyEs: 'El equilibrio real entre el desarrollo de software y las personas que importan.',
       storyEn: 'Authentic balance between software development and the people who matter.',
       image: 'assets/img/hobbies/family.jpg',
-      color: '#FF5E00',
+      color: '#79C0FF',
       glyphSvg:
-        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="hg-fam" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF9E00"/><stop offset="100%" stop-color="#FF5E00"/></linearGradient></defs><circle cx="11.5" cy="10" r="3.6" fill="url(#hg-fam)"/><circle cx="20.5" cy="10.5" r="3.2" fill="#F8FAFC" fill-opacity="0.85"/><path d="M5 24c0-3.6 2.9-6.2 6.5-6.2s6.5 2.6 6.5 6.2" fill="url(#hg-fam)" fill-opacity="0.85"/><path d="M15.5 24c0-3 2.3-5.2 5-5.2s5 2.2 5 5.2" fill="#F8FAFC" fill-opacity="0.65"/></svg>'
+        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="hg-fam" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#79C0FF"/><stop offset="100%" stop-color="#2A8FA8"/></linearGradient></defs><circle cx="11.5" cy="10" r="3.6" fill="url(#hg-fam)"/><circle cx="20.5" cy="10.5" r="3.2" fill="#E6EDF3" fill-opacity="0.85"/><path d="M5 24c0-3.6 2.9-6.2 6.5-6.2s6.5 2.6 6.5 6.2" fill="url(#hg-fam)" fill-opacity="0.85"/><path d="M15.5 24c0-3 2.3-5.2 5-5.2s5 2.2 5 5.2" fill="#E6EDF3" fill-opacity="0.65"/></svg>'
     },
     {
       id: 'nature',
@@ -679,9 +675,9 @@ export const PORTFOLIO_DATA = {
       storyEs: 'Desconexión consciente, calma y observación activa lejos de las pantallas.',
       storyEn: 'Intentional disconnection, stillness, and keen observation away from screens.',
       image: 'assets/img/hobbies/nature.jpg',
-      color: '#10B981',
+      color: '#34A867',
       glyphSvg:
-        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="hg-nat" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34D399"/><stop offset="100%" stop-color="#059669"/></linearGradient></defs><circle cx="23" cy="9" r="3" fill="#FFD600" fill-opacity="0.85"/><polygon points="14,6 23,23 5,23" fill="url(#hg-nat)"/><polygon points="21,11 28,23 14,23" fill="#047857" fill-opacity="0.9"/><path d="M4 25h24" stroke="#34D399" stroke-width="1.6" stroke-linecap="round"/></svg>'
+        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="hg-nat" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#56D364"/><stop offset="100%" stop-color="#238636"/></linearGradient></defs><circle cx="23" cy="9" r="3" fill="#D29922" fill-opacity="0.85"/><polygon points="14,6 23,23 5,23" fill="url(#hg-nat)"/><polygon points="21,11 28,23 14,23" fill="#1F6F3D" fill-opacity="0.9"/><path d="M4 25h24" stroke="#3FB950" stroke-width="1.6" stroke-linecap="round"/></svg>'
     },
     {
       id: 'adventure',
@@ -692,9 +688,9 @@ export const PORTFOLIO_DATA = {
       storyEs: 'Superación de límites, energía alta y retos fuera de la zona cómoda.',
       storyEn: 'Pushing limits, high energy, and bold challenges outside the comfort zone.',
       image: 'assets/img/hobbies/adventure.jpg',
-      color: '#A855F7',
+      color: '#56D364',
       glyphSvg:
-        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="hg-adv" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00F0FF"/><stop offset="50%" stop-color="#A855F7"/><stop offset="100%" stop-color="#E100FF"/></linearGradient></defs><polygon points="18,3 7,17 15,17 13,29 25,14 17,14" fill="url(#hg-adv)" stroke="#F8FAFC" stroke-width="1.1" stroke-linejoin="round"/></svg>'
+        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="hg-adv" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4BA3C7"/><stop offset="50%" stop-color="#34A867"/><stop offset="100%" stop-color="#79C0FF"/></linearGradient></defs><polygon points="18,3 7,17 15,17 13,29 25,14 17,14" fill="url(#hg-adv)" stroke="#E6EDF3" stroke-width="1.1" stroke-linejoin="round"/></svg>'
     }
   ]
 };
