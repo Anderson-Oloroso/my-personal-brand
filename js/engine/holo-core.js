@@ -5,9 +5,9 @@
 const TAU = Math.PI * 2;
 const PHI = (1 + Math.sqrt(5)) / 2;
 
-const CYAN_RGB = [0, 240, 255];
-const VIOLET_RGB = [139, 44, 245];
-const WHITE_RGB = [248, 250, 252];
+const CYAN_RGB = [42, 143, 168];
+const VIOLET_RGB = [52, 168, 103];
+const WHITE_RGB = [230, 237, 243];
 
 function parseRgbCssVar(varName, fallback) {
   const raw = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
@@ -367,9 +367,9 @@ export function initHoloCore(canvasEl, coordsEl) {
     if (!cachedFloorGrad || cacheFloorKey !== floorKey) {
       cacheFloorKey = floorKey;
       cachedFloorGrad = ctx.createRadialGradient(0, 0, 2, 0, 0, radius * 1.48);
-      cachedFloorGrad.addColorStop(0, rgba(primaryRgb, 0.32));
-      cachedFloorGrad.addColorStop(0.45, rgba(secondaryRgb, 0.16));
-      cachedFloorGrad.addColorStop(1, 'rgba(2, 3, 7, 0)');
+      cachedFloorGrad.addColorStop(0, rgba(primaryRgb, 0.28));
+      cachedFloorGrad.addColorStop(0.45, rgba(secondaryRgb, 0.14));
+      cachedFloorGrad.addColorStop(1, 'rgba(13, 17, 23, 0)');
     }
 
     ctx.save();
@@ -522,9 +522,9 @@ export function initHoloCore(canvasEl, coordsEl) {
     if (!cachedAmbientGrad || cacheAmbientKey !== ambientKey) {
       cacheAmbientKey = ambientKey;
       cachedAmbientGrad = ctx.createRadialGradient(centerX, centerY, 4, centerX, centerY, radius * 2.0);
-      cachedAmbientGrad.addColorStop(0, rgba(primaryRgb, 0.14));
-      cachedAmbientGrad.addColorStop(0.5, rgba(secondaryRgb, 0.08));
-      cachedAmbientGrad.addColorStop(1, 'rgba(2, 3, 7, 0)');
+      cachedAmbientGrad.addColorStop(0, rgba(primaryRgb, 0.12));
+      cachedAmbientGrad.addColorStop(0.5, rgba(secondaryRgb, 0.07));
+      cachedAmbientGrad.addColorStop(1, 'rgba(13, 17, 23, 0)');
     }
     ctx.fillStyle = cachedAmbientGrad;
     ctx.beginPath();

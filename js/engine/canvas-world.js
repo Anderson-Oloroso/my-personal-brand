@@ -13,8 +13,8 @@ const ALPHA_TRAIL = 0.27;
 const ALPHA_PARTICLES = 0.25;
 const ALPHA_SPECULAR = 0.32;
 
-const DEFAULT_PRIMARY = [0, 240, 255];     // Electric Cyan
-const DEFAULT_SECONDARY = [139, 44, 245];  // Luminous Violet
+const DEFAULT_PRIMARY = [42, 143, 168];    // Calm Teal (#2A8FA8)
+const DEFAULT_SECONDARY = [52, 168, 103];  // Soft Emerald (#34A867)
 
 function parseRgbCssVar(varName, fallback) {
   const raw = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
@@ -372,7 +372,7 @@ export function initCanvasWorld(canvasEl, options = {}) {
     const colorKey = `${Math.round(primaryRgb[0])},${Math.round(primaryRgb[1])},${Math.round(primaryRgb[2])}|${Math.round(secondaryRgb[0])},${Math.round(secondaryRgb[1])},${Math.round(secondaryRgb[2])}`;
     const horizonInt = Math.round(horizonY);
 
-    // Deep obsidian #020307 atmospheric horizon bloom (cached, circular bounds prevent seam)
+    // Deep GitHub Dark #0D1117 atmospheric horizon bloom (cached, circular bounds prevent seam)
     const glowRadius = Math.max(width * 0.58, 420);
     if (
       !cachedGlowGrad ||
@@ -391,10 +391,10 @@ export function initCanvasWorld(canvasEl, options = {}) {
         horizonY,
         glowRadius
       );
-      cachedGlowGrad.addColorStop(0, rgba(primaryRgb, 0.14));
-      cachedGlowGrad.addColorStop(0.38, rgba(secondaryRgb, 0.08));
-      cachedGlowGrad.addColorStop(0.75, 'rgba(2, 3, 7, 0.22)');
-      cachedGlowGrad.addColorStop(1, 'rgba(2, 3, 7, 0)');
+      cachedGlowGrad.addColorStop(0, rgba(primaryRgb, 0.12));
+      cachedGlowGrad.addColorStop(0.38, rgba(secondaryRgb, 0.07));
+      cachedGlowGrad.addColorStop(0.75, 'rgba(13, 17, 23, 0.22)');
+      cachedGlowGrad.addColorStop(1, 'rgba(13, 17, 23, 0)');
     }
     ctx.fillStyle = cachedGlowGrad;
     ctx.beginPath();
@@ -442,14 +442,14 @@ export function initCanvasWorld(canvasEl, options = {}) {
       ctx.stroke();
     }
 
-    // Obsidian #020307 fog band softening the vanishing horizon (cached)
+    // GitHub Dark #0D1117 fog band softening the vanishing horizon (cached)
     if (!cachedFogGrad || cacheFogHy !== horizonInt || cacheFogHeight !== height) {
       cacheFogHy = horizonInt;
       cacheFogHeight = height;
       cachedFogGrad = ctx.createLinearGradient(0, horizonY - 22, 0, horizonY + floorHeight * 0.36);
-      cachedFogGrad.addColorStop(0, 'rgba(2, 3, 7, 0.88)');
-      cachedFogGrad.addColorStop(0.32, 'rgba(2, 3, 7, 0.56)');
-      cachedFogGrad.addColorStop(1, 'rgba(2, 3, 7, 0)');
+      cachedFogGrad.addColorStop(0, 'rgba(13, 17, 23, 0.88)');
+      cachedFogGrad.addColorStop(0.32, 'rgba(13, 17, 23, 0.56)');
+      cachedFogGrad.addColorStop(1, 'rgba(13, 17, 23, 0)');
     }
     ctx.fillStyle = cachedFogGrad;
     ctx.fillRect(0, horizonY - 22, width, floorHeight * 0.36 + 22);
@@ -500,7 +500,7 @@ export function initCanvasWorld(canvasEl, options = {}) {
 
     const fillStyle = rgba(secondaryRgb, 0.08);
     const strokeStyle = rgba(secondaryRgb, ALPHA_OBSTACLES);
-    const specStyle = rgba([248, 250, 252], ALPHA_OBSTACLES * 0.55);
+    const specStyle = rgba([230, 237, 243], ALPHA_OBSTACLES * 0.55);
 
     for (let i = 0; i < obstacles.length; i += 1) {
       const obs = obstacles[i];
@@ -614,7 +614,7 @@ export function initCanvasWorld(canvasEl, options = {}) {
     ctx.moveTo(-half + 1, half - 2);
     ctx.lineTo(-half + 1, -half + 1);
     ctx.lineTo(half - 2, -half + 1);
-    ctx.strokeStyle = rgba([248, 250, 252], ALPHA_SPECULAR * 0.72);
+    ctx.strokeStyle = rgba([230, 237, 243], ALPHA_SPECULAR * 0.72);
     ctx.lineWidth = 1.1;
     ctx.stroke();
 

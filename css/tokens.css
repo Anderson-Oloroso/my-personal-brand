@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TOKENS DE DISEÑO — OBSIDIAN HOLOGRAPHIC HUD (DARK-ONLY)
+   TOKENS DE DISEÑO — GITHUB MARKDOWN DARK PALETTE (SLATE · CYAN · EMERALD)
    ========================================================================== */
 
 :root {
@@ -10,49 +10,49 @@
   --font-sans: 'Inter', 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, monospace;
 
-  /* Superficies Obsidiana Profunda (Dark-Only) */
-  --bg-void: #020307;
-  --bg-deep: #04060D;
-  --bg-surface: rgba(8, 12, 22, 0.90);
-  --bg-surface-elevated: rgba(12, 17, 32, 0.94);
+  /* Superficies GitHub Dark Suavizadas (Dark-Only) */
+  --bg-void: #0D1117;
+  --bg-deep: #0F172A;
+  --bg-surface: rgba(22, 27, 34, 0.90);
+  --bg-surface-elevated: rgba(22, 27, 34, 0.96);
   --bg-hud: var(--bg-surface);
   --bg-hud-solid: var(--bg-deep);
   --bg-hud-elevated: var(--bg-surface-elevated);
-  --bg-hud-glass: rgba(7, 10, 19, 0.72);
+  --bg-hud-glass: rgba(15, 23, 42, 0.72);
   --hud-blur: 8px;
 
-  /* Tipografía de Alto Contraste */
-  --text-primary: #F8FAFC;
-  --text-secondary: #94A3B8;
-  --text-muted: #64748B;
+  /* Tipografía Suave de Lectura Prolongada */
+  --text-primary: #E6EDF3;
+  --text-secondary: #8B949E;
+  --text-muted: #6E7681;
 
-  /* Colores Semánticos y Acentos Base */
-  --color-cyan: #00F0FF;
-  --color-violet: #8B2CF5;
-  --color-violet-bright: #9333EA;
-  --color-magenta: #E100FF;
-  --color-emerald: #00FF9D;
-  --color-amber: #FF9E00;
+  /* Colores Semánticos y Acentos Base (Alineados al perfil Anderson-Oloroso) */
+  --color-cyan: #2A8FA8;
+  --color-emerald: #3FB950;
+  --color-sky: #79C0FF;
+  --color-teal: #0891B2;
+  --color-slate: #0F172A;
+  --color-amber: #D29922;
 
-  /* Bordes, Reflejos Especulares y Líneas Capilares */
-  --border-subtle: rgba(148, 163, 184, 0.14);
-  --border-specular: rgba(248, 250, 252, 0.08);
-  --border-hud: rgba(var(--accent-primary-rgb), 0.30);
-  --border-hud-strong: rgba(var(--accent-primary-rgb), 0.68);
+  /* Bordes y Líneas Capilares GitHub Dark */
+  --border-subtle: #30363D;
+  --border-specular: rgba(230, 237, 243, 0.06);
+  --border-hud: rgba(var(--accent-primary-rgb), 0.34);
+  --border-hud-strong: rgba(var(--accent-primary-rgb), 0.56);
   --hairline-top: linear-gradient(
     90deg,
     transparent,
-    rgba(var(--accent-primary-rgb), 0.55),
+    rgba(var(--accent-primary-rgb), 0.38),
     transparent
   );
 
   /* Paleta Dinámica Activa (Default: Portal Hero) */
-  --accent-primary: #00F0FF;
-  --accent-secondary: #8B2CF5;
-  --accent-primary-rgb: 0, 240, 255;
-  --accent-secondary-rgb: 139, 44, 245;
-  --accent-glow: rgba(0, 240, 255, 0.34);
-  --accent-glow-secondary: rgba(139, 44, 245, 0.26);
+  --accent-primary: #2A8FA8;
+  --accent-secondary: #34A867;
+  --accent-primary-rgb: 42, 143, 168;
+  --accent-secondary-rgb: 52, 168, 103;
+  --accent-glow: rgba(42, 143, 168, 0.20);
+  --accent-glow-secondary: rgba(52, 168, 103, 0.18);
 
   /* Cortes Biselados y Octágono HUD */
   --clip-hud-xs: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
@@ -73,68 +73,68 @@
   --transition-fast: 0.22s var(--ease-cyber);
 }
 
-/* Portal 1: Hero — Cyan #00F0FF + Violet #8B2CF5 */
+/* Portal 1: Hero — Teal #2A8FA8 + Emerald #34A867 */
 :root[data-portal="hero"],
 body[data-portal="hero"] {
-  --accent-primary: #00F0FF;
-  --accent-secondary: #8B2CF5;
-  --accent-primary-rgb: 0, 240, 255;
-  --accent-secondary-rgb: 139, 44, 245;
-  --accent-glow: rgba(0, 240, 255, 0.34);
-  --accent-glow-secondary: rgba(139, 44, 245, 0.26);
+  --accent-primary: #2A8FA8;
+  --accent-secondary: #34A867;
+  --accent-primary-rgb: 42, 143, 168;
+  --accent-secondary-rgb: 52, 168, 103;
+  --accent-glow: rgba(42, 143, 168, 0.20);
+  --accent-glow-secondary: rgba(52, 168, 103, 0.18);
 }
 
-/* Portal 2: Profile — Cyan #00F0FF + Signal Emerald #00FF9D */
+/* Portal 2: Profile — Cyan #0891B2 + Emerald #3FB950 */
 :root[data-portal="profile"],
 body[data-portal="profile"] {
-  --accent-primary: #00F0FF;
-  --accent-secondary: #00FF9D;
-  --accent-primary-rgb: 0, 240, 255;
-  --accent-secondary-rgb: 0, 255, 157;
-  --accent-glow: rgba(0, 240, 255, 0.34);
-  --accent-glow-secondary: rgba(0, 255, 157, 0.26);
+  --accent-primary: #0891B2;
+  --accent-secondary: #3FB950;
+  --accent-primary-rgb: 8, 145, 178;
+  --accent-secondary-rgb: 63, 185, 80;
+  --accent-glow: rgba(8, 145, 178, 0.22);
+  --accent-glow-secondary: rgba(63, 185, 80, 0.18);
 }
 
-/* Portal 3: Experience — Cyan #00F0FF + Tactical Amber #FF9E00 */
+/* Portal 3: Experience — Sky Cyan #4BA3C7 + Emerald #34A867 */
 :root[data-portal="experience"],
 body[data-portal="experience"] {
-  --accent-primary: #00F0FF;
-  --accent-secondary: #FF9E00;
-  --accent-primary-rgb: 0, 240, 255;
-  --accent-secondary-rgb: 255, 158, 0;
-  --accent-glow: rgba(0, 240, 255, 0.34);
-  --accent-glow-secondary: rgba(255, 158, 0, 0.26);
+  --accent-primary: #4BA3C7;
+  --accent-secondary: #34A867;
+  --accent-primary-rgb: 75, 163, 199;
+  --accent-secondary-rgb: 52, 168, 103;
+  --accent-glow: rgba(75, 163, 199, 0.20);
+  --accent-glow-secondary: rgba(52, 168, 103, 0.18);
 }
 
-/* Portal 4: Stack — Signal Emerald #00FF9D + Magenta #E100FF */
+/* Portal 4: Stack — Emerald #3FB950 + Teal #2A8FA8 */
 :root[data-portal="stack"],
 body[data-portal="stack"] {
-  --accent-primary: #00FF9D;
-  --accent-secondary: #E100FF;
-  --accent-primary-rgb: 0, 255, 157;
-  --accent-secondary-rgb: 225, 0, 255;
-  --accent-glow: rgba(0, 255, 157, 0.34);
-  --accent-glow-secondary: rgba(225, 0, 255, 0.26);
+  --accent-primary: #3FB950;
+  --accent-secondary: #2A8FA8;
+  --accent-primary-rgb: 63, 185, 80;
+  --accent-secondary-rgb: 42, 143, 168;
+  --accent-glow: rgba(63, 185, 80, 0.20);
+  --accent-glow-secondary: rgba(42, 143, 168, 0.18);
 }
 
-/* Portal 5: Projects — Violet #9333EA + Cyan #00F0FF */
+/* Portal 5: Projects — Sky Cyan #4BA3C7 + Leaf Green #56D364 */
 :root[data-portal="projects"],
 body[data-portal="projects"] {
-  --accent-primary: #9333EA;
-  --accent-secondary: #00F0FF;
-  --accent-primary-rgb: 147, 51, 234;
-  --accent-secondary-rgb: 0, 240, 255;
-  --accent-glow: rgba(147, 51, 234, 0.38);
-  --accent-glow-secondary: rgba(0, 240, 255, 0.28);
+  --accent-primary: #4BA3C7;
+  --accent-secondary: #56D364;
+  --accent-primary-rgb: 75, 163, 199;
+  --accent-secondary-rgb: 86, 211, 100;
+  --accent-glow: rgba(75, 163, 199, 0.22);
+  --accent-glow-secondary: rgba(86, 211, 100, 0.18);
 }
 
-/* Portal 6: Life & Contact — Magenta #E100FF + Cyan #00F0FF */
+/* Portal 6: Life & Contact — Emerald #34A867 + Soft Sky #79C0FF */
 :root[data-portal="life"],
 body[data-portal="life"] {
-  --accent-primary: #E100FF;
-  --accent-secondary: #00F0FF;
-  --accent-primary-rgb: 225, 0, 255;
-  --accent-secondary-rgb: 0, 240, 255;
-  --accent-glow: rgba(225, 0, 255, 0.34);
-  --accent-glow-secondary: rgba(0, 240, 255, 0.28);
+  --accent-primary: #34A867;
+  --accent-secondary: #79C0FF;
+  --accent-primary-rgb: 52, 168, 103;
+  --accent-secondary-rgb: 121, 192, 255;
+  --accent-glow: rgba(52, 168, 103, 0.20);
+  --accent-glow-secondary: rgba(121, 192, 255, 0.18);
 }

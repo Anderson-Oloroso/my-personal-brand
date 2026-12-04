@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Inventario Tienda">
+  <defs>
+    <linearGradient id="bg-inventario-tienda" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="55%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#0D1117"/>
+    </linearGradient>
+    <linearGradient id="wave-inventario-tienda" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0F172A" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#79C0FF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#34A867" stop-opacity="0.26"/>
+    </linearGradient>
+    <linearGradient id="bar-inventario-tienda" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#79C0FF"/>
+      <stop offset="100%" stop-color="#34A867"/>
+    </linearGradient>
+    <pattern id="grid-inventario-tienda" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#21262D" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg-inventario-tienda)"/>
+  <rect width="800" height="450" fill="url(#grid-inventario-tienda)" opacity="0.72"/>
+
+  <!-- Subtle README-style wave header & floor tint -->
+  <path d="M0,0 H800 V74 C640,104 510,36 330,68 C190,94 85,54 0,72 Z" fill="url(#wave-inventario-tienda)"/>
+  <path d="M0,450 H800 V392 C660,364 520,420 320,394 C170,374 75,408 0,388 Z" fill="url(#wave-inventario-tienda)" opacity="0.65"/>
+
+  <!-- Outer subtle GitHub Dark border -->
+  <rect x="18" y="18" width="764" height="414" rx="14" fill="none" stroke="#30363D" stroke-width="1.2"/>
+
+  <!-- Right-side architectural motif (top-right kept clear for SEC pill) -->
+  
+        <g transform="translate(638, 228)">
+          <polygon points="0,-72 64,-36 0,0 -64,-36" fill="#161B22" stroke="#79C0FF" stroke-width="1.8"/>
+          <polygon points="-64,-36 0,0 0,72 -64,36" fill="#0F172A" stroke="#30363D" stroke-width="1.6"/>
+          <polygon points="64,-36 0,0 0,72 64,36" fill="#161B22" stroke="#34A867" stroke-width="1.8"/>
+        </g>
+
+  <!-- Left vertical palette bar matching banner -->
+  <rect x="44" y="138" width="4" height="168" rx="2" fill="url(#bar-inventario-tienda)"/>
+
+  <!-- Domain code pill -->
+  <rect x="56" y="48" width="187.6" height="28" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1.1"/>
+  <circle cx="72" cy="62" r="4" fill="#34A867"/>
+  <text x="84" y="66" fill="#79C0FF" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="12" font-weight="600">SEC-14 · PYTHON APP</text>
+
+  <!-- Primary Project Name -->
+  <text x="60" y="206" fill="#E6EDF3" font-family="'Space Grotesk', 'Segoe UI', -apple-system, sans-serif" font-size="40" font-weight="700" letter-spacing="-0.6">Inventario Tienda</text>
+  <text x="60" y="246" fill="#8B949E" font-family="'Segoe UI', -apple-system, sans-serif" font-size="18.5" font-weight="500">Gestión CRUD de Stock &amp; Valuación</text>
+
+  <!-- Subtle accent divider -->
+  <line x1="60" y1="274" x2="290" y2="274" stroke="#79C0FF" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Stack tags -->
+  <g>
+    
+      <rect x="56" y="352" width="82" height="32" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+      <text x="97" y="372" text-anchor="middle" fill="#8B949E" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600">Python</text>
+    
+      <rect x="148" y="352" width="76" height="32" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+      <text x="186" y="372" text-anchor="middle" fill="#8B949E" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600">CRUD</text>
+    
+      <rect x="234" y="352" width="163" height="32" rx="7" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+      <text x="315.5" y="372" text-anchor="middle" fill="#8B949E" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600">Data Structures</text>
+    
+  </g>
+</svg>
