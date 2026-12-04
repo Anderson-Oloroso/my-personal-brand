@@ -17,7 +17,7 @@ function escapeHtml(text) {
 function createBannerFallbackUri(title, badge) {
   const safeTitle = String(title).slice(0, 32).replace(/[<>&"']/g, '');
   const safeBadge = String(badge).slice(0, 22).replace(/[<>&"']/g, '');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0D1117"/><stop offset="100%" stop-color="#0F172A"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><rect x="24" y="24" width="752" height="402" rx="12" fill="none" stroke="#30363D" stroke-width="1.5"/><text x="64" y="180" fill="#79C0FF" font-family="monospace" font-size="18">${safeBadge}</text><text x="64" y="242" fill="#E6EDF3" font-family="sans-serif" font-weight="700" font-size="38">${safeTitle}</text></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#14100E"/><stop offset="100%" stop-color="#1D1613"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><rect x="24" y="24" width="752" height="402" rx="12" fill="none" stroke="#3D312B" stroke-width="1.5"/><text x="64" y="180" fill="#FBBF24" font-family="monospace" font-size="18">${safeBadge}</text><text x="64" y="242" fill="#FAF3EC" font-family="sans-serif" font-weight="700" font-size="38">${safeTitle}</text></svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
