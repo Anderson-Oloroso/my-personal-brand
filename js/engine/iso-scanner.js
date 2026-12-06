@@ -3,9 +3,9 @@
    ========================================================================== */
 
 const TAU = Math.PI * 2;
-const DEFAULT_PRIMARY = [251, 113, 133];
-const DEFAULT_SECONDARY = [245, 158, 11];
-const WHITE_RGB = [250, 243, 236];
+const DEFAULT_PRIMARY = [176, 38, 255];
+const DEFAULT_SECONDARY = [0, 245, 255];
+const WHITE_RGB = [255, 255, 255];
 
 function parseRgbCssVar(varName, fallback) {
   const raw = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
@@ -388,7 +388,7 @@ export function initIsoScanner(canvasEl) {
       cachedFloorGlowGrad = ctx.createRadialGradient(0, 0, 2, 0, 0, rx * 1.3);
       cachedFloorGlowGrad.addColorStop(0, rgba(laserRgb, 0.2));
       cachedFloorGlowGrad.addColorStop(0.55, rgba(secondaryRgb, 0.09));
-      cachedFloorGlowGrad.addColorStop(1, 'rgba(20, 16, 14, 0)');
+      cachedFloorGlowGrad.addColorStop(1, 'rgba(3, 4, 10, 0)');
     }
     ctx.save();
     ctx.translate(cx, floorY);
