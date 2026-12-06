@@ -75,7 +75,7 @@ export const PORTFOLIO_DATA = {
       roleEn: 'Backend Developer — OMS',
       badgeEs: 'ACTIVO // OMS BACKEND',
       badgeEn: 'ACTIVE // OMS BACKEND',
-      color: '#F97316',
+      color: '#00F5FF',
       layers: ['Routes & Validation', 'OMS Core Services', 'Redis + WebSockets', 'SQL & Docker Stack'],
       m1LabelEs: 'Tiempo Real & Caché',
       m1LabelEn: 'Real-Time & Cache',
@@ -97,7 +97,7 @@ export const PORTFOLIO_DATA = {
       roleEn: 'Backend Developer & Scrum Master — ALBA',
       badgeEs: 'SALUD & AGILE // ALBA',
       badgeEn: 'HEALTH & AGILE // ALBA',
-      color: '#FB7185',
+      color: '#FF007F',
       layers: ['QR Role Pairing', 'Firebase Auth', 'Medication Alerts', 'Scrum Sprint Sync'],
       m1LabelEs: 'Vinculación Segura',
       m1LabelEn: 'Secure Pairing',
@@ -119,21 +119,21 @@ export const PORTFOLIO_DATA = {
       labelEs: 'Backend & APIs',
       labelEn: 'Backend & APIs',
       percent: 90,
-      color: '#F59E0B'
+      color: '#00F5FF'
     },
     {
       id: 'data',
       labelEs: 'Datos & Vectorial',
       labelEn: 'Data & Vector',
       percent: 89,
-      color: '#FB7185'
+      color: '#00FF94'
     },
     {
       id: 'devops',
       labelEs: 'DevOps & IA Aplicada',
       labelEn: 'DevOps & Applied AI',
       percent: 86,
-      color: '#14B8A6'
+      color: '#FF007F'
     }
   ],
 
@@ -143,7 +143,7 @@ export const PORTFOLIO_DATA = {
       name: 'Node.js',
       category: 'backend',
       mastery: 92,
-      color: '#34D399',
+      color: '#00FF94',
       noteEs: 'Runtime principal v20+ ESM para APIs de alta concurrencia y servicios modulares.',
       noteEn: 'Primary v20+ ESM runtime for high-concurrency REST APIs and modular services.'
     },
@@ -152,7 +152,7 @@ export const PORTFOLIO_DATA = {
       name: 'Express',
       category: 'backend',
       mastery: 90,
-      color: '#F59E0B',
+      color: '#00F5FF',
       noteEs: 'Enrutamiento desacoplado, middlewares de seguridad, DTOs y manejo centralizado de errores.',
       noteEn: 'Decoupled routing, boundary security middlewares, DTOs, and centralized error handling.'
     },
@@ -161,7 +161,7 @@ export const PORTFOLIO_DATA = {
       name: 'JavaScript',
       category: 'backend',
       mastery: 92,
-      color: '#FBBF24',
+      color: '#FFE600',
       noteEs: 'ES Modules nativos en backend y frontend Vanilla sin dependencias innecesarias.',
       noteEn: 'Native ES Modules across backend services and zero-bloat Vanilla frontend systems.'
     },
@@ -170,7 +170,7 @@ export const PORTFOLIO_DATA = {
       name: 'Python',
       category: 'backend',
       mastery: 85,
-      color: '#FB923C',
+      color: '#00E5FF',
       noteEs: 'Automatización, criptografía aplicada (Fernet/SHA-256) y lógica de datos.',
       noteEn: 'Automation scripting, applied cryptography (Fernet/SHA-256), and structured data logic.'
     },
@@ -179,7 +179,7 @@ export const PORTFOLIO_DATA = {
       name: 'TypeScript',
       category: 'backend',
       mastery: 78,
-      color: '#60A5FA',
+      color: '#38BDF8',
       noteEs: 'Tipado estricto para contratos de servicios y mantenibilidad de código.',
       noteEn: 'Strict static typing for service contracts and long-term maintainability.'
     },
@@ -188,7 +188,7 @@ export const PORTFOLIO_DATA = {
       name: 'JWT & Security',
       category: 'backend',
       mastery: 86,
-      color: '#FB7185',
+      color: '#FF007F',
       noteEs: 'Autenticación stateless, bcrypt, RBAC, CORS, express-validator y express-rate-limit.',
       noteEn: 'Stateless auth, bcrypt hashing, RBAC, CORS, express-validator, and rate limiting.'
     },
@@ -197,7 +197,7 @@ export const PORTFOLIO_DATA = {
       name: 'PostgreSQL',
       category: 'data',
       mastery: 90,
-      color: '#38BDF8',
+      color: '#00F5FF',
       noteEs: 'Modelado relacional normalizado, separación ddl/dml/dql e índices analíticos.',
       noteEn: 'Normalized relational modeling, strict ddl/dml/dql separation, and query indexing.'
     },
@@ -206,7 +206,7 @@ export const PORTFOLIO_DATA = {
       name: 'PL/pgSQL',
       category: 'data',
       mastery: 86,
-      color: '#F97316',
+      color: '#B026FF',
       noteEs: 'Procedimientos almacenados, funciones transaccionales y triggers de integridad.',
       noteEn: 'Stored procedures, transactional routines, and data integrity triggers.'
     },
@@ -215,7 +215,7 @@ export const PORTFOLIO_DATA = {
       name: 'MySQL',
       category: 'data',
       mastery: 90,
-      color: '#F59E0B',
+      color: '#00E5FF',
       noteEs: 'Connection Pools con mysql2, transacciones ACID y consultas parametrizadas.',
       noteEn: 'Connection pools with mysql2, ACID transactions, and parameterized queries.'
     },
@@ -224,7 +224,7 @@ export const PORTFOLIO_DATA = {
       name: 'Qdrant',
       category: 'data',
       mastery: 85,
-      color: '#F43F5E',
+      color: '#FF007F',
       noteEs: 'Búsqueda semántica vectorial con filtrado híbrido por payload en sistemas RAG.',
       noteEn: 'Semantic vector retrieval with hybrid payload filtering for grounded RAG pipelines.'
     },
@@ -233,7 +233,7 @@ export const PORTFOLIO_DATA = {
       name: 'MongoDB',
       category: 'data',
       mastery: 80,
-      color: '#34D399',
+      color: '#39FF14',
       noteEs: 'Persistencia documental y memoria conversacional para asistentes de IA.',
       noteEn: 'Document persistence and conversational memory stores for AI assistants.'
     },
@@ -242,7 +242,7 @@ export const PORTFOLIO_DATA = {
       name: 'Redis',
       category: 'data',
       mastery: 82,
-      color: '#FB7185',
+      color: '#FF2E93',
       noteEs: 'Caché en memoria, estados efímeros y soporte para eventos en tiempo real.',
       noteEn: 'In-memory caching, ephemeral state, and real-time event coordination.'
     },
@@ -251,7 +251,7 @@ export const PORTFOLIO_DATA = {
       name: 'Docker',
       category: 'devops',
       mastery: 88,
-      color: '#14B8A6',
+      color: '#00F5FF',
       noteEs: 'Contenerización reproducible con Dockerfile y Docker Compose multi-servicio.',
       noteEn: 'Reproducible multi-service container orchestration via Dockerfile and Docker Compose.'
     },
@@ -260,7 +260,7 @@ export const PORTFOLIO_DATA = {
       name: 'n8n',
       category: 'devops',
       mastery: 86,
-      color: '#F472B6',
+      color: '#FF007F',
       noteEs: 'Orquestación de flujos webhook, pipelines RAG versionados y bots empresariales.',
       noteEn: 'Webhook workflow orchestration, versioned RAG pipelines, and enterprise bots.'
     },
@@ -269,7 +269,7 @@ export const PORTFOLIO_DATA = {
       name: 'Gemini API',
       category: 'devops',
       mastery: 85,
-      color: '#FBBF24',
+      color: '#B026FF',
       noteEs: 'Embeddings gemini-embedding-001 (@google/genai) y prompts con rol inalterable.',
       noteEn: 'gemini-embedding-001 (@google/genai) embeddings and immutable system-role prompts.'
     },
@@ -278,7 +278,7 @@ export const PORTFOLIO_DATA = {
       name: 'Git',
       category: 'devops',
       mastery: 90,
-      color: '#F97316',
+      color: '#FFE600',
       noteEs: 'Flujo Gitflow por ramas de feature, integración limpia e historial trazable.',
       noteEn: 'Clean Gitflow branching, atomic commits, and traceable release history.'
     },
@@ -287,7 +287,7 @@ export const PORTFOLIO_DATA = {
       name: 'Bruno',
       category: 'devops',
       mastery: 86,
-      color: '#FB923C',
+      color: '#00FF94',
       noteEs: 'Colecciones HTTP versionadas junto al código fuente para pruebas reproducibles.',
       noteEn: 'Git-friendly HTTP request collections alongside source code for repeatable API testing.'
     },
@@ -296,7 +296,7 @@ export const PORTFOLIO_DATA = {
       name: 'Postman',
       category: 'devops',
       mastery: 88,
-      color: '#2DD4BF',
+      color: '#FF5E00',
       noteEs: 'Validación de contratos REST, variables de entorno y suites de endpoints.',
       noteEn: 'REST contract verification, environment variables, and endpoint test suites.'
     }
@@ -597,9 +597,9 @@ export const PORTFOLIO_DATA = {
       storyEs: 'Espacios dinámicos, toma de decisiones rápida y coordinación milimétrica en equipo.',
       storyEn: 'Dynamic spaces, rapid decision-making, and tight squad coordination.',
       image: 'assets/img/hobbies/futsal.jpg',
-      color: '#F59E0B',
+      color: '#00F5FF',
       glyphSvg:
-        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="hg-fut" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FAF3EC"/><stop offset="65%" stop-color="#C8B6A6"/><stop offset="100%" stop-color="#261D19"/></radialGradient></defs><circle cx="16" cy="16" r="13" fill="url(#hg-fut)" stroke="#F59E0B" stroke-width="1.4"/><polygon points="16,9 21,13 19,19 13,19 11,13" fill="#1D1613"/><path d="M16 3v6M27 11l-6 2M23 25l-4-6M9 25l4-6M5 11l6 2" stroke="#1D1613" stroke-width="1.4" stroke-linecap="round"/></svg>'
+        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="hg-fut" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="65%" stop-color="#94A3B8"/><stop offset="100%" stop-color="#0A0E1C"/></radialGradient></defs><circle cx="16" cy="16" r="13" fill="url(#hg-fut)" stroke="#00F5FF" stroke-width="1.5"/><polygon points="16,9 21,13 19,19 13,19 11,13" fill="#03040A"/><path d="M16 3v6M27 11l-6 2M23 25l-4-6M9 25l4-6M5 11l6 2" stroke="#03040A" stroke-width="1.4" stroke-linecap="round"/></svg>'
     },
     {
       id: 'codm',
@@ -610,9 +610,9 @@ export const PORTFOLIO_DATA = {
       storyEs: 'Coordinación táctica, reflejos bajo presión y comunicación clara de escuadra.',
       storyEn: 'Tactical coordination, sharp reflexes under pressure, and clear squad comms.',
       image: 'assets/img/hobbies/codm.jpg',
-      color: '#FB7185',
+      color: '#FF007F',
       glyphSvg:
-        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="hg-cod" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#FB7185" stop-opacity="0.38"/><stop offset="100%" stop-color="#14100E"/></radialGradient></defs><circle cx="16" cy="16" r="12" fill="url(#hg-cod)" stroke="#FB7185" stroke-width="1.5"/><circle cx="16" cy="16" r="7" fill="none" stroke="#FAF3EC" stroke-width="1.2" stroke-dasharray="3 2"/><path d="M16 2v6M16 24v6M2 16h6M24 16h6" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#FBBF24"/></svg>'
+        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="hg-cod" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#FF007F" stop-opacity="0.45"/><stop offset="100%" stop-color="#03040A"/></radialGradient></defs><circle cx="16" cy="16" r="12" fill="url(#hg-cod)" stroke="#FF007F" stroke-width="1.6"/><circle cx="16" cy="16" r="7" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-dasharray="3 2"/><path d="M16 2v6M16 24v6M2 16h6M24 16h6" stroke="#00F5FF" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#FFE600"/></svg>'
     },
     {
       id: 'calisthenics',
@@ -623,9 +623,9 @@ export const PORTFOLIO_DATA = {
       storyEs: 'Control corporal, constancia diaria y progresión técnica de fuerza.',
       storyEn: 'Body control, daily consistency, and progressive strength mastery.',
       image: 'assets/img/hobbies/calisthenics.jpg',
-      color: '#34D399',
+      color: '#00FF94',
       glyphSvg:
-        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="hg-cal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34D399"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient></defs><path d="M5 7h22" stroke="#C8B6A6" stroke-width="2.4" stroke-linecap="round"/><path d="M10 7v7M22 7v7" stroke="#FAF3EC" stroke-width="1.6"/><circle cx="10" cy="19" r="5" fill="none" stroke="url(#hg-cal)" stroke-width="2.6"/><circle cx="22" cy="19" r="5" fill="none" stroke="url(#hg-cal)" stroke-width="2.6"/></svg>'
+        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="hg-cal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00FF94"/><stop offset="100%" stop-color="#00F5FF"/></linearGradient></defs><path d="M5 7h22" stroke="#D4DEEE" stroke-width="2.4" stroke-linecap="round"/><path d="M10 7v7M22 7v7" stroke="#FFFFFF" stroke-width="1.6"/><circle cx="10" cy="19" r="5" fill="none" stroke="url(#hg-cal)" stroke-width="2.6"/><circle cx="22" cy="19" r="5" fill="none" stroke="url(#hg-cal)" stroke-width="2.6"/></svg>'
     },
     {
       id: 'reading',
@@ -636,9 +636,9 @@ export const PORTFOLIO_DATA = {
       storyEs: 'Nuevas perspectivas, criterio técnico y aprendizaje continuo fuera de la rutina.',
       storyEn: 'Fresh perspectives, technical judgment, and continuous deep learning.',
       image: 'assets/img/hobbies/reading.jpg',
-      color: '#FBBF24',
+      color: '#FFE600',
       glyphSvg:
-        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="hg-bk1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FDE68A"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient></defs><path d="M4 8.5A3 3 0 0 1 7 6h9v19H7a3 3 0 0 0-3 3V8.5z" fill="url(#hg-bk1)" fill-opacity="0.24" stroke="#FBBF24" stroke-width="1.6"/><path d="M28 8.5A3 3 0 0 0 25 6h-9v19h9a3 3 0 0 1 3 3V8.5z" fill="#1D1613" stroke="#FBBF24" stroke-width="1.6"/><path d="M7.5 11h5M7.5 15h4M19.5 11h5M19.5 15h4" stroke="#FAF3EC" stroke-width="1.3" stroke-linecap="round"/></svg>'
+        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="hg-bk1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF066"/><stop offset="100%" stop-color="#FFE600"/></linearGradient></defs><path d="M4 8.5A3 3 0 0 1 7 6h9v19H7a3 3 0 0 0-3 3V8.5z" fill="url(#hg-bk1)" fill-opacity="0.28" stroke="#FFE600" stroke-width="1.6"/><path d="M28 8.5A3 3 0 0 0 25 6h-9v19h9a3 3 0 0 1 3 3V8.5z" fill="#070A16" stroke="#FFE600" stroke-width="1.6"/><path d="M7.5 11h5M7.5 15h4M19.5 11h5M19.5 15h4" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round"/></svg>'
     },
     {
       id: 'walking',
@@ -649,9 +649,9 @@ export const PORTFOLIO_DATA = {
       storyEs: 'Movimiento pausado para ordenar ideas complejas de arquitectura y diseño.',
       storyEn: 'Paced movement to untangle and structure complex architecture decisions.',
       image: 'assets/img/hobbies/walking.jpg',
-      color: '#FB923C',
+      color: '#B026FF',
       glyphSvg:
-        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="hg-cmp" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#FB923C" stop-opacity="0.38"/><stop offset="100%" stop-color="#14100E"/></radialGradient></defs><circle cx="16" cy="16" r="12" fill="url(#hg-cmp)" stroke="#FB923C" stroke-width="1.6"/><polygon points="16,6 19.5,16 16,14 12.5,16" fill="#FBBF24"/><polygon points="16,26 19.5,16 16,18 12.5,16" fill="#988577"/><circle cx="16" cy="16" r="1.8" fill="#FAF3EC"/></svg>'
+        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="hg-cmp" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#B026FF" stop-opacity="0.45"/><stop offset="100%" stop-color="#03040A"/></radialGradient></defs><circle cx="16" cy="16" r="12" fill="url(#hg-cmp)" stroke="#B026FF" stroke-width="1.6"/><polygon points="16,6 19.5,16 16,14 12.5,16" fill="#00F5FF"/><polygon points="16,26 19.5,16 16,18 12.5,16" fill="#93A4C4"/><circle cx="16" cy="16" r="1.8" fill="#FFFFFF"/></svg>'
     },
     {
       id: 'family',
@@ -662,9 +662,9 @@ export const PORTFOLIO_DATA = {
       storyEs: 'El equilibrio real entre el desarrollo de software y las personas que importan.',
       storyEn: 'Authentic balance between software development and the people who matter.',
       image: 'assets/img/hobbies/family.jpg',
-      color: '#F472B6',
+      color: '#FF2E93',
       glyphSvg:
-        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="hg-fam" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F472B6"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient></defs><circle cx="11.5" cy="10" r="3.6" fill="url(#hg-fam)"/><circle cx="20.5" cy="10.5" r="3.2" fill="#FAF3EC" fill-opacity="0.88"/><path d="M5 24c0-3.6 2.9-6.2 6.5-6.2s6.5 2.6 6.5 6.2" fill="url(#hg-fam)" fill-opacity="0.88"/><path d="M15.5 24c0-3 2.3-5.2 5-5.2s5 2.2 5 5.2" fill="#FAF3EC" fill-opacity="0.68"/></svg>'
+        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="hg-fam" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF2E93"/><stop offset="100%" stop-color="#00F5FF"/></linearGradient></defs><circle cx="11.5" cy="10" r="3.6" fill="url(#hg-fam)"/><circle cx="20.5" cy="10.5" r="3.2" fill="#FFFFFF" fill-opacity="0.92"/><path d="M5 24c0-3.6 2.9-6.2 6.5-6.2s6.5 2.6 6.5 6.2" fill="url(#hg-fam)" fill-opacity="0.92"/><path d="M15.5 24c0-3 2.3-5.2 5-5.2s5 2.2 5 5.2" fill="#FFFFFF" fill-opacity="0.72"/></svg>'
     },
     {
       id: 'nature',
@@ -675,9 +675,9 @@ export const PORTFOLIO_DATA = {
       storyEs: 'Desconexión consciente, calma y observación activa lejos de las pantallas.',
       storyEn: 'Intentional disconnection, stillness, and keen observation away from screens.',
       image: 'assets/img/hobbies/nature.jpg',
-      color: '#2DD4BF',
+      color: '#39FF14',
       glyphSvg:
-        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="hg-nat" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34D399"/><stop offset="100%" stop-color="#14B8A6"/></linearGradient></defs><circle cx="23" cy="9" r="3" fill="#FBBF24" fill-opacity="0.9"/><polygon points="14,6 23,23 5,23" fill="url(#hg-nat)"/><polygon points="21,11 28,23 14,23" fill="#0F766E" fill-opacity="0.92"/><path d="M4 25h24" stroke="#34D399" stroke-width="1.6" stroke-linecap="round"/></svg>'
+        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="hg-nat" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#39FF14"/><stop offset="100%" stop-color="#00FF94"/></linearGradient></defs><circle cx="23" cy="9" r="3" fill="#FFE600"/><polygon points="14,6 23,23 5,23" fill="url(#hg-nat)"/><polygon points="21,11 28,23 14,23" fill="#00C878"/><path d="M4 25h24" stroke="#00FF94" stroke-width="1.6" stroke-linecap="round"/></svg>'
     },
     {
       id: 'adventure',
@@ -688,9 +688,9 @@ export const PORTFOLIO_DATA = {
       storyEs: 'Superación de límites, energía alta y retos fuera de la zona cómoda.',
       storyEn: 'Pushing limits, high energy, and bold challenges outside the comfort zone.',
       image: 'assets/img/hobbies/adventure.jpg',
-      color: '#F97316',
+      color: '#00E5FF',
       glyphSvg:
-        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="hg-adv" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FBBF24"/><stop offset="50%" stop-color="#F97316"/><stop offset="100%" stop-color="#FB7185"/></linearGradient></defs><polygon points="18,3 7,17 15,17 13,29 25,14 17,14" fill="url(#hg-adv)" stroke="#FAF3EC" stroke-width="1.1" stroke-linejoin="round"/></svg>'
+        '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="hg-adv" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFE600"/><stop offset="50%" stop-color="#FF007F"/><stop offset="100%" stop-color="#00F5FF"/></linearGradient></defs><polygon points="18,3 7,17 15,17 13,29 25,14 17,14" fill="url(#hg-adv)" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"/></svg>'
     }
   ]
 };
