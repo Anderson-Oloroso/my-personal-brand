@@ -1,73 +1,73 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Minerva Lib">
   <defs>
     <linearGradient id="bg-minerva-backend" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#14100E"/>
-      <stop offset="55%" stop-color="#1D1613"/>
-      <stop offset="100%" stop-color="#14100E"/>
+      <stop offset="0%" stop-color="#03040A"/>
+      <stop offset="55%" stop-color="#070A16"/>
+      <stop offset="100%" stop-color="#03040A"/>
     </linearGradient>
     <linearGradient id="wave-minerva-backend" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#1D1613" stop-opacity="0.28"/>
-      <stop offset="50%" stop-color="#FB7185" stop-opacity="0.26"/>
-      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.28"/>
+      <stop offset="0%" stop-color="#070A16" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#FFE600" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#FF007F" stop-opacity="0.34"/>
     </linearGradient>
     <linearGradient id="bar-minerva-backend" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FB7185"/>
-      <stop offset="100%" stop-color="#F59E0B"/>
+      <stop offset="0%" stop-color="#FFE600"/>
+      <stop offset="100%" stop-color="#FF007F"/>
     </linearGradient>
     <pattern id="grid-minerva-backend" width="36" height="36" patternUnits="userSpaceOnUse">
-      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#2B221D" stroke-width="1"/>
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#182038" stroke-width="1"/>
     </pattern>
   </defs>
 
   <rect width="800" height="450" fill="url(#bg-minerva-backend)"/>
-  <rect width="800" height="450" fill="url(#grid-minerva-backend)" opacity="0.72"/>
+  <rect width="800" height="450" fill="url(#grid-minerva-backend)" opacity="0.80"/>
 
-  <!-- Warm sunset wave header & floor tint -->
+  <!-- High-contrast neon wave header & floor tint -->
   <path d="M0,0 H800 V74 C640,104 510,36 330,68 C190,94 85,54 0,72 Z" fill="url(#wave-minerva-backend)"/>
-  <path d="M0,450 H800 V392 C660,364 520,420 320,394 C170,374 75,408 0,388 Z" fill="url(#wave-minerva-backend)" opacity="0.65"/>
+  <path d="M0,450 H800 V392 C660,364 520,420 320,394 C170,374 75,408 0,388 Z" fill="url(#wave-minerva-backend)" opacity="0.72"/>
 
-  <!-- Outer subtle warm obsidian border -->
-  <rect x="18" y="18" width="764" height="414" rx="14" fill="none" stroke="#3D312B" stroke-width="1.2"/>
+  <!-- Outer high-contrast neon frame -->
+  <rect x="18" y="18" width="764" height="414" rx="14" fill="none" stroke="#FFE600" stroke-opacity="0.45" stroke-width="1.4"/>
 
   <!-- Right-side architectural motif (top-right kept clear for SEC pill) -->
   
         <g transform="translate(566, 156)">
-          <rect x="0" y="0" width="144" height="144" rx="14" fill="#261D19" fill-opacity="0.72" stroke="#3D312B" stroke-width="1.5"/>
-          <rect x="20" y="24" width="22" height="96" rx="4" fill="none" stroke="#FB7185" stroke-width="1.8"/>
-          <rect x="52" y="34" width="24" height="86" rx="4" fill="#FB7185" fill-opacity="0.16" stroke="#FB7185" stroke-width="1.8"/>
-          <rect x="86" y="20" width="22" height="100" rx="4" fill="none" stroke="#F59E0B" stroke-width="1.8"/>
-          <path d="M16 124h112" stroke="#F59E0B" stroke-opacity="0.58" stroke-width="2" stroke-linecap="round"/>
+          <rect x="0" y="0" width="144" height="144" rx="14" fill="#0D1224" fill-opacity="0.80" stroke="#FFE600" stroke-opacity="0.38" stroke-width="1.5"/>
+          <rect x="20" y="24" width="22" height="96" rx="4" fill="none" stroke="#FFE600" stroke-width="2"/>
+          <rect x="52" y="34" width="24" height="86" rx="4" fill="#FFE600" fill-opacity="0.22" stroke="#FFE600" stroke-width="2"/>
+          <rect x="86" y="20" width="22" height="100" rx="4" fill="none" stroke="#FF007F" stroke-width="2"/>
+          <path d="M16 124h112" stroke="#FF007F" stroke-opacity="0.82" stroke-width="2.2" stroke-linecap="round"/>
         </g>
 
-  <!-- Left vertical palette bar matching banner -->
-  <rect x="44" y="138" width="4" height="168" rx="2" fill="url(#bar-minerva-backend)"/>
+  <!-- Left vertical neon bar -->
+  <rect x="44" y="138" width="5" height="168" rx="2.5" fill="url(#bar-minerva-backend)"/>
 
   <!-- Domain code pill -->
-  <rect x="56" y="48" width="221.20000000000002" height="28" rx="6" fill="#261D19" stroke="#3D312B" stroke-width="1.1"/>
-  <circle cx="72" cy="62" r="4" fill="#F59E0B"/>
-  <text x="84" y="66" fill="#FBBF24" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="12" font-weight="600">SEC-03 · ENTERPRISE API</text>
+  <rect x="56" y="48" width="221.20000000000002" height="28" rx="6" fill="#0D1224" stroke="#FFE600" stroke-opacity="0.55" stroke-width="1.2"/>
+  <circle cx="72" cy="62" r="4" fill="#FF007F"/>
+  <text x="84" y="66" fill="#FFE600" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="12" font-weight="700">SEC-03 · ENTERPRISE API</text>
 
   <!-- Primary Project Name -->
-  <text x="60" y="206" fill="#FAF3EC" font-family="'Space Grotesk', 'Segoe UI', -apple-system, sans-serif" font-size="50" font-weight="700" letter-spacing="-0.6">Minerva Lib</text>
-  <text x="60" y="246" fill="#C8B6A6" font-family="'Segoe UI', -apple-system, sans-serif" font-size="18.5" font-weight="500">API Empresarial de Biblioteca &amp; Ventas</text>
+  <text x="60" y="206" fill="#FFFFFF" font-family="'Space Grotesk', 'Segoe UI', -apple-system, sans-serif" font-size="50" font-weight="700" letter-spacing="-0.6">Minerva Lib</text>
+  <text x="60" y="246" fill="#D4DEEE" font-family="'Segoe UI', -apple-system, sans-serif" font-size="18.5" font-weight="500">API Empresarial de Biblioteca &amp; Ventas</text>
 
-  <!-- Subtle accent divider -->
-  <line x1="60" y1="274" x2="290" y2="274" stroke="#FB7185" stroke-opacity="0.48" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Neon accent divider -->
+  <line x1="60" y1="274" x2="290" y2="274" stroke="#FFE600" stroke-opacity="0.80" stroke-width="2" stroke-linecap="round"/>
 
   <!-- Stack tags -->
   <g>
     
-      <rect x="56" y="352" width="91" height="32" rx="7" fill="#261D19" stroke="#3D312B" stroke-width="1.2"/>
-      <text x="101.5" y="372" text-anchor="middle" fill="#C8B6A6" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600">Node.js</text>
+      <rect x="56" y="352" width="91" height="32" rx="7" fill="#0D1224" stroke="#FFE600" stroke-opacity="0.46" stroke-width="1.2"/>
+      <text x="101.5" y="372" text-anchor="middle" fill="#FFFFFF" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600">Node.js</text>
     
-      <rect x="157" y="352" width="82" height="32" rx="7" fill="#261D19" stroke="#3D312B" stroke-width="1.2"/>
-      <text x="198" y="372" text-anchor="middle" fill="#C8B6A6" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600">MySQL2</text>
+      <rect x="157" y="352" width="82" height="32" rx="7" fill="#0D1224" stroke="#FFE600" stroke-opacity="0.46" stroke-width="1.2"/>
+      <text x="198" y="372" text-anchor="middle" fill="#FFFFFF" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600">MySQL2</text>
     
-      <rect x="249" y="352" width="76" height="32" rx="7" fill="#261D19" stroke="#3D312B" stroke-width="1.2"/>
-      <text x="287" y="372" text-anchor="middle" fill="#C8B6A6" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600">JWT</text>
+      <rect x="249" y="352" width="76" height="32" rx="7" fill="#0D1224" stroke="#FFE600" stroke-opacity="0.46" stroke-width="1.2"/>
+      <text x="287" y="372" text-anchor="middle" fill="#FFFFFF" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600">JWT</text>
     
-      <rect x="335" y="352" width="82" height="32" rx="7" fill="#261D19" stroke="#3D312B" stroke-width="1.2"/>
-      <text x="376" y="372" text-anchor="middle" fill="#C8B6A6" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600">Docker</text>
+      <rect x="335" y="352" width="82" height="32" rx="7" fill="#0D1224" stroke="#FFE600" stroke-opacity="0.46" stroke-width="1.2"/>
+      <text x="376" y="372" text-anchor="middle" fill="#FFFFFF" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="13" font-weight="600">Docker</text>
     
   </g>
 </svg>
