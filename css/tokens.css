@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TOKENS DE DISEÑO — WARM SUNSET OBSIDIAN PALETTE (AMBER · CORAL · TEAL)
+   TOKENS DE DISEÑO — HIGH-CONTRAST NEON OBSIDIAN (CYAN · MAGENTA · ACID MINT)
    ========================================================================== */
 
 :root {
@@ -10,52 +10,53 @@
   --font-sans: 'Inter', 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, monospace;
 
-  /* Superficies Obsidiana Cálida (Dark-Only) */
-  --bg-void: #14100E;
-  --bg-deep: #1D1613;
-  --bg-surface: rgba(31, 24, 21, 0.90);
-  --bg-surface-elevated: rgba(38, 29, 25, 0.96);
+  /* Superficies Obsidiana Abisal de Alto Contraste (Dark-Only) */
+  --bg-void: #03040A;
+  --bg-deep: #070A16;
+  --bg-surface: rgba(10, 14, 28, 0.92);
+  --bg-surface-elevated: rgba(13, 18, 36, 0.97);
   --bg-hud: var(--bg-surface);
   --bg-hud-solid: var(--bg-deep);
   --bg-hud-elevated: var(--bg-surface-elevated);
-  --bg-hud-glass: rgba(29, 22, 19, 0.78);
+  --bg-hud-glass: rgba(7, 10, 22, 0.84);
   --hud-blur: 8px;
 
-  /* Tipografía Cálida de Alta Legibilidad */
-  --text-primary: #FAF3EC;
-  --text-secondary: #C8B6A6;
-  --text-muted: #988577;
+  /* Tipografía de Máximo Contraste (WCAG AAA) */
+  --text-primary: #FFFFFF;
+  --text-secondary: #D4DEEE;
+  --text-muted: #93A4C4;
 
-  /* Colores Semánticos y Acentos Base */
-  --color-cyan: #F59E0B;
-  --color-emerald: #34D399;
-  --color-sky: #FBBF24;
-  --color-teal: #14B8A6;
-  --color-slate: #1D1613;
-  --color-amber: #F59E0B;
-  --color-coral: #FB7185;
-  --color-tangerine: #F97316;
-  --color-gold: #FBBF24;
+  /* Acentos Neón Eléctricos */
+  --color-cyan: #00F5FF;
+  --color-emerald: #00FF94;
+  --color-sky: #00E5FF;
+  --color-teal: #00F5FF;
+  --color-slate: #070A16;
+  --color-amber: #FFE600;
+  --color-magenta: #FF007F;
+  --color-violet: #B026FF;
+  --color-lime: #39FF14;
 
-  /* Bordes y Líneas Capilares Cálidas */
-  --border-subtle: #3D312B;
-  --border-specular: rgba(255, 232, 214, 0.08);
-  --border-hud: rgba(var(--accent-primary-rgb), 0.38);
-  --border-hud-strong: rgba(var(--accent-primary-rgb), 0.62);
+  /* Bordes y Líneas Capilares de Alto Contraste */
+  --border-subtle: rgba(148, 163, 208, 0.24);
+  --border-specular: rgba(255, 255, 255, 0.12);
+  --border-hud: rgba(var(--accent-primary-rgb), 0.54);
+  --border-hud-strong: rgba(var(--accent-primary-rgb), 0.84);
   --hairline-top: linear-gradient(
     90deg,
     transparent,
-    rgba(var(--accent-primary-rgb), 0.44),
+    rgba(var(--accent-primary-rgb), 0.78),
+    rgba(var(--accent-secondary-rgb), 0.68),
     transparent
   );
 
-  /* Paleta Dinámica Activa (Default: Portal Hero) */
-  --accent-primary: #F59E0B;
-  --accent-secondary: #FB7185;
-  --accent-primary-rgb: 245, 158, 11;
-  --accent-secondary-rgb: 251, 113, 133;
-  --accent-glow: rgba(245, 158, 11, 0.24);
-  --accent-glow-secondary: rgba(251, 113, 133, 0.20);
+  /* Paleta Dinámica Activa (Default: Portal Hero — Cyan Neón + Magenta Neón) */
+  --accent-primary: #00F5FF;
+  --accent-secondary: #FF007F;
+  --accent-primary-rgb: 0, 245, 255;
+  --accent-secondary-rgb: 255, 0, 127;
+  --accent-glow: rgba(0, 245, 255, 0.36);
+  --accent-glow-secondary: rgba(255, 0, 127, 0.30);
 
   /* Cortes Biselados y Octágono HUD */
   --clip-hud-xs: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
@@ -76,68 +77,68 @@
   --transition-fast: 0.22s var(--ease-cyber);
 }
 
-/* Portal 1: Hero — Amber Gold #F59E0B + Sunset Coral #FB7185 */
+/* Portal 1: Hero — Electric Cyan #00F5FF + Hyper Magenta #FF007F */
 :root[data-portal="hero"],
 body[data-portal="hero"] {
-  --accent-primary: #F59E0B;
-  --accent-secondary: #FB7185;
-  --accent-primary-rgb: 245, 158, 11;
-  --accent-secondary-rgb: 251, 113, 133;
-  --accent-glow: rgba(245, 158, 11, 0.24);
-  --accent-glow-secondary: rgba(251, 113, 133, 0.20);
+  --accent-primary: #00F5FF;
+  --accent-secondary: #FF007F;
+  --accent-primary-rgb: 0, 245, 255;
+  --accent-secondary-rgb: 255, 0, 127;
+  --accent-glow: rgba(0, 245, 255, 0.36);
+  --accent-glow-secondary: rgba(255, 0, 127, 0.30);
 }
 
-/* Portal 2: Profile — Vibrant Tangerine #F97316 + Warm Gold #FBBF24 */
+/* Portal 2: Profile — Electric Cyan #00E5FF + Acid Mint #00FF94 */
 :root[data-portal="profile"],
 body[data-portal="profile"] {
-  --accent-primary: #F97316;
-  --accent-secondary: #FBBF24;
-  --accent-primary-rgb: 249, 115, 22;
-  --accent-secondary-rgb: 251, 191, 36;
-  --accent-glow: rgba(249, 115, 22, 0.24);
-  --accent-glow-secondary: rgba(251, 191, 36, 0.20);
+  --accent-primary: #00E5FF;
+  --accent-secondary: #00FF94;
+  --accent-primary-rgb: 0, 229, 255;
+  --accent-secondary-rgb: 0, 255, 148;
+  --accent-glow: rgba(0, 229, 255, 0.36);
+  --accent-glow-secondary: rgba(0, 255, 148, 0.30);
 }
 
-/* Portal 3: Experience — Sunset Coral #FB7185 + Amber Gold #F59E0B */
+/* Portal 3: Experience — Electric Violet #B026FF + Electric Cyan #00F5FF */
 :root[data-portal="experience"],
 body[data-portal="experience"] {
-  --accent-primary: #FB7185;
-  --accent-secondary: #F59E0B;
-  --accent-primary-rgb: 251, 113, 133;
-  --accent-secondary-rgb: 245, 158, 11;
-  --accent-glow: rgba(251, 113, 133, 0.24);
-  --accent-glow-secondary: rgba(245, 158, 11, 0.20);
+  --accent-primary: #B026FF;
+  --accent-secondary: #00F5FF;
+  --accent-primary-rgb: 176, 38, 255;
+  --accent-secondary-rgb: 0, 245, 255;
+  --accent-glow: rgba(176, 38, 255, 0.38);
+  --accent-glow-secondary: rgba(0, 245, 255, 0.30);
 }
 
-/* Portal 4: Stack — Sunburst Gold #FBBF24 + Tropical Teal #14B8A6 */
+/* Portal 4: Stack — Acid Neon Green #00FF94 + Electric Cyan #00F5FF */
 :root[data-portal="stack"],
 body[data-portal="stack"] {
-  --accent-primary: #FBBF24;
-  --accent-secondary: #14B8A6;
-  --accent-primary-rgb: 251, 191, 36;
-  --accent-secondary-rgb: 20, 184, 166;
-  --accent-glow: rgba(251, 191, 36, 0.24);
-  --accent-glow-secondary: rgba(20, 184, 166, 0.20);
+  --accent-primary: #00FF94;
+  --accent-secondary: #00F5FF;
+  --accent-primary-rgb: 0, 255, 148;
+  --accent-secondary-rgb: 0, 245, 255;
+  --accent-glow: rgba(0, 255, 148, 0.36);
+  --accent-glow-secondary: rgba(0, 245, 255, 0.30);
 }
 
-/* Portal 5: Projects — Vivid Apricot #FB923C + Berry Rose #F43F5E */
+/* Portal 5: Projects — Hyper Magenta #FF007F + Electric Cyan #00F5FF */
 :root[data-portal="projects"],
 body[data-portal="projects"] {
-  --accent-primary: #FB923C;
-  --accent-secondary: #F43F5E;
-  --accent-primary-rgb: 251, 146, 60;
-  --accent-secondary-rgb: 244, 63, 94;
-  --accent-glow: rgba(251, 146, 60, 0.24);
-  --accent-glow-secondary: rgba(244, 63, 94, 0.20);
+  --accent-primary: #FF007F;
+  --accent-secondary: #00F5FF;
+  --accent-primary-rgb: 255, 0, 127;
+  --accent-secondary-rgb: 0, 245, 255;
+  --accent-glow: rgba(255, 0, 127, 0.36);
+  --accent-glow-secondary: rgba(0, 245, 255, 0.30);
 }
 
-/* Portal 6: Life & Contact — Golden Amber #F59E0B + Warm Tangerine #FB923C */
+/* Portal 6: Life & Contact — Neon Gold #FFE600 + Hyper Magenta #FF007F */
 :root[data-portal="life"],
 body[data-portal="life"] {
-  --accent-primary: #F59E0B;
-  --accent-secondary: #FB923C;
-  --accent-primary-rgb: 245, 158, 11;
-  --accent-secondary-rgb: 251, 146, 60;
-  --accent-glow: rgba(245, 158, 11, 0.24);
-  --accent-glow-secondary: rgba(251, 146, 60, 0.20);
+  --accent-primary: #FFE600;
+  --accent-secondary: #FF007F;
+  --accent-primary-rgb: 255, 230, 0;
+  --accent-secondary-rgb: 255, 0, 127;
+  --accent-glow: rgba(255, 230, 0, 0.34);
+  --accent-glow-secondary: rgba(255, 0, 127, 0.30);
 }
